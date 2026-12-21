@@ -1,0 +1,714 @@
+[
+ [
+  "Ação",
+  "35, 284, 288"
+ ],
+ [
+  "Ação Bônus",
+  "35, 285"
+ ],
+ [
+  "Ação de Combate",
+  "314, 315"
+ ],
+ [
+  "Ação de Manobra",
+  "314"
+ ],
+ [
+  "Ação Poderosa",
+  "35, 284"
+ ],
+ [
+  "Acerto Crítico",
+  "290, 292"
+ ],
+ [
+  "Acuidade",
+  "251"
+ ],
+ [
+  "Ajudar",
+  "288"
+ ],
+ [
+  "Akuma no Mi",
+  "191"
+ ],
+ [
+  "Alcance",
+  "267, 268, 290"
+ ],
+ [
+  "Alvo",
+  "267, 290"
+ ],
+ [
+  "Ancestralidade",
+  "15"
+ ],
+ [
+  "Antecedente",
+  "170"
+ ],
+ [
+  "Aptidão para Haki",
+  "232"
+ ],
+ [
+  "Área de Efeito",
+  "269"
+ ],
+ [
+  "Arma Favorita",
+  "37"
+ ],
+ [
+  "Aspecto Inato",
+  "211"
+ ],
+ [
+  "Atacar",
+  "288"
+ ],
+ [
+  "Ataque à Distância",
+  "290"
+ ],
+ [
+  "Ataque Combinado (AC)",
+  "36"
+ ],
+ [
+  "Ataque Comum",
+  "35, 288, 290"
+ ],
+ [
+  "Ataque Corpo a Corpo",
+  "291"
+ ],
+ [
+  "Ataque de Oportunidade",
+  "39"
+ ],
+ [
+  "Ataque Desarmado",
+  "291"
+ ],
+ [
+  "Ataque Especial",
+  "35, 267"
+ ],
+ [
+  "Atributo",
+  "11, 258"
+ ],
+ [
+  "Atributo Primário",
+  "36, 37"
+ ],
+ [
+  "Aumento no Valor de Atributo (AVA)",
+  "13, 38, 69"
+ ],
+ [
+  "Belly",
+  "244"
+ ],
+ [
+  "Bênção Épica",
+  "116"
+ ],
+ [
+  "Bônus de Proficiência",
+  "13, 259"
+ ],
+ [
+  "Bônus de Resistência (BR)",
+  "317"
+ ],
+ [
+  "Caminho",
+  "161"
+ ],
+ [
+  "Capacidade de Carga",
+  "12"
+ ],
+ [
+  "Característica de Combate",
+  "34"
+ ],
+ [
+  "Categoria de Tamanho",
+  "287, 308"
+ ],
+ [
+  "Classe de Dificuldade (CD)",
+  "8, 259, 261"
+ ],
+ [
+  "Classe de Resistência (CR)",
+  "12, 290"
+ ],
+ [
+  "Cobertura",
+  "291"
+ ],
+ [
+  "Código de Honra",
+  "189"
+ ],
+ [
+  "Concentração",
+  "267"
+ ],
+ [
+  "Condição",
+  "269"
+ ],
+ [
+  "Constituição",
+  "13, 258"
+ ],
+ [
+  "Crítico Induzido",
+  "292"
+ ],
+ [
+  "Crítico Natural",
+  "290, 292"
+ ],
+ [
+  "Cura",
+  "293"
+ ],
+ [
+  "Custo em PP",
+  "36, 192"
+ ],
+ [
+  "Dados",
+  "8"
+ ],
+ [
+  "Dados de Vida",
+  "37, 278"
+ ],
+ [
+  "Dano",
+  "292"
+ ],
+ [
+  "Dano Brutal",
+  "294"
+ ],
+ [
+  "Dano Verdadeiro",
+  "292"
+ ],
+ [
+  "Defeito",
+  "161"
+ ],
+ [
+  "Den-Den Mushi",
+  "249"
+ ],
+ [
+  "Descanso Curto",
+  "278"
+ ],
+ [
+  "Descanso Longo",
+  "278"
+ ],
+ [
+  "Deslocamento",
+  "35, 286"
+ ],
+ [
+  "Despertar da Akuma no Mi",
+  "215, 216, 223, 226"
+ ],
+ [
+  "Destreza",
+  "258"
+ ],
+ [
+  "Desvantagem",
+  "9, 258"
+ ],
+ [
+  "Disparada",
+  "288"
+ ],
+ [
+  "Duração",
+  "267"
+ ],
+ [
+  "Efeito de Técnica",
+  "196, 200, 203"
+ ],
+ [
+  "Efetivo",
+  "299, 300"
+ ],
+ [
+  "Emanação",
+  "269"
+ ],
+ [
+  "Esconder",
+  "288"
+ ],
+ [
+  "Espécie",
+  "10, 15"
+ ],
+ [
+  "Esquivar",
+  "288"
+ ],
+ [
+  "Estágio do Haki",
+  "232"
+ ],
+ [
+  "Estilo de Combate",
+  "10, 34"
+ ],
+ [
+  "Estudar",
+  "288"
+ ],
+ [
+  "Eternal Pose",
+  "249"
+ ],
+ [
+  "Expertise",
+  "251"
+ ],
+ [
+  "Fator Linhagem",
+  "141"
+ ],
+ [
+  "Ferramentas",
+  "131"
+ ],
+ [
+  "Força",
+  "258"
+ ],
+ [
+  "Forma Alternativa",
+  "194"
+ ],
+ [
+  "Forma Aperfeiçoada",
+  "193"
+ ],
+ [
+  "Forma Avançada",
+  "234"
+ ],
+ [
+  "Forma Dominada",
+  "234"
+ ],
+ [
+  "Formas de Zoan",
+  "219"
+ ],
+ [
+  "Gatilho",
+  "285, 289"
+ ],
+ [
+  "Golpe Grave",
+  "295"
+ ],
+ [
+  "Graduação Profissional",
+  "131, 132"
+ ],
+ [
+  "Grau da Técnica",
+  "35, 194, 195"
+ ],
+ [
+  "Habilidade Básica (HB)",
+  "38"
+ ],
+ [
+  "Haki",
+  "231"
+ ],
+ [
+  "Haki Desperto",
+  "232"
+ ],
+ [
+  "Haki Latente",
+  "232"
+ ],
+ [
+  "Haki Principal",
+  "232"
+ ],
+ [
+  "Haki Secundário",
+  "232"
+ ],
+ [
+  "Inação",
+  "208"
+ ],
+ [
+  "Individualidades",
+  "161"
+ ],
+ [
+  "Influenciar",
+  "289"
+ ],
+ [
+  "Iniciativa",
+  "284, 314"
+ ],
+ [
+  "Inimigo Natural",
+  "191, 211"
+ ],
+ [
+  "Intangibilidade",
+  "211"
+ ],
+ [
+  "Invulnerabilidade",
+  "209, 292"
+ ],
+ [
+  "Jogada de Ataque",
+  "290"
+ ],
+ [
+  "Jogada de Dano",
+  "292"
+ ],
+ [
+  "Jolly Roger",
+  "298"
+ ],
+ [
+  "Kairoseki",
+  "191"
+ ],
+ [
+  "Klabautermann",
+  "313"
+ ],
+ [
+  "Logia",
+  "211"
+ ],
+ [
+  "Log Pose",
+  "249"
+ ],
+ [
+  "Maestria",
+  "117"
+ ],
+ [
+  "Manifestação de Poder (MP)",
+  "208, 209"
+ ],
+ [
+  "Mestiço",
+  "27"
+ ],
+ [
+  "Modificador de Atributo",
+  "258"
+ ],
+ [
+  "Morte Instantânea",
+  "293"
+ ],
+ [
+  "Multiestilo",
+  "113, 114, 115"
+ ],
+ [
+  "Narrador",
+  "8, 282"
+ ],
+ [
+  "Nível de Desafio (ND)",
+  "268, 301, 303, 304"
+ ],
+ [
+  "Nível de Estilo",
+  "114, 115"
+ ],
+ [
+  "Nível de Personagem",
+  "13, 114"
+ ],
+ [
+  "Nível Épico",
+  "116"
+ ],
+ [
+  "Paramecia",
+  "211"
+ ],
+ [
+  "Passiva",
+  "208"
+ ],
+ [
+  "Percepção às Cegas",
+  "279"
+ ],
+ [
+  "Perícia",
+  "260"
+ ],
+ [
+  "Point",
+  "219, 220"
+ ],
+ [
+  "Ponto de Origem",
+  "269"
+ ],
+ [
+  "Pontos de Ambição (PA)",
+  "231, 232, 234"
+ ],
+ [
+  "Pontos de Experiência (PE)",
+  "13"
+ ],
+ [
+  "Pontos de Poder (PP)",
+  "36"
+ ],
+ [
+  "Pontos de Treinamento (PT)",
+  "176, 177"
+ ],
+ [
+  "Pontos de Vida (PV)",
+  "37, 292"
+ ],
+ [
+  "Pontos de Vida Base",
+  "10, 15"
+ ],
+ [
+  "Pontos de Vida Negativos",
+  "293"
+ ],
+ [
+  "Pontos de Vida Temporários",
+  "294"
+ ],
+ [
+  "Pontos de Vida Virtuais",
+  "69, 70"
+ ],
+ [
+  "Pontos Virtuais",
+  "208, 219, 220"
+ ],
+ [
+  "Preparar",
+  "289"
+ ],
+ [
+  "Presença",
+  "258"
+ ],
+ [
+  "Procurar",
+  "289"
+ ],
+ [
+  "Proficiência",
+  "36, 259, 260"
+ ],
+ [
+  "Profissão",
+  "131, 132"
+ ],
+ [
+  "Reação",
+  "35, 285"
+ ],
+ [
+  "Recompensa",
+  "301"
+ ],
+ [
+  "Resistência a Dano",
+  "293"
+ ],
+ [
+  "Rodada",
+  "284"
+ ],
+ [
+  "Sabedoria",
+  "258"
+ ],
+ [
+  "Salvaguarda",
+  "261"
+ ],
+ [
+  "Salvaguarda de Estrutura",
+  "317"
+ ],
+ [
+  "Singularidade",
+  "161"
+ ],
+ [
+  "Skeleton Crew",
+  "299, 300"
+ ],
+ [
+  "Sobrecarga",
+  "37"
+ ],
+ [
+  "Sonho",
+  "160"
+ ],
+ [
+  "Surpresa",
+  "284"
+ ],
+ [
+  "Talento de Haki",
+  "234"
+ ],
+ [
+  "Técnica",
+  "35, 267"
+ ],
+ [
+  "Técnica Auxiliar",
+  "35, 195"
+ ],
+ [
+  "Técnica de Combate",
+  "35, 194, 195"
+ ],
+ [
+  "Terreno Difícil",
+  "286"
+ ],
+ [
+  "Teste de Atributo",
+  "259"
+ ],
+ [
+  "Teste de Guerra",
+  "301, 303, 304"
+ ],
+ [
+  "Teste em Grupo",
+  "261"
+ ],
+ [
+  "Teste Passivo",
+  "260"
+ ],
+ [
+  "Teste Resistido",
+  "259"
+ ],
+ [
+  "Tipos de Dano",
+  "292"
+ ],
+ [
+  "Traço Cultural",
+  "15"
+ ],
+ [
+  "Traço da Espécie",
+  "15"
+ ],
+ [
+  "Traço de Maestria",
+  "117"
+ ],
+ [
+  "Traço Realçado",
+  "219, 220"
+ ],
+ [
+  "Treinamento",
+  "176, 177"
+ ],
+ [
+  "Tripulação",
+  "298, 299, 300"
+ ],
+ [
+  "Turno",
+  "284, 285"
+ ],
+ [
+  "Usar um Objeto",
+  "289"
+ ],
+ [
+  "Usuário Avançado",
+  "211, 212"
+ ],
+ [
+  "Usuário Simples",
+  "211, 212"
+ ],
+ [
+  "Vantagem",
+  "9, 258"
+ ],
+ [
+  "Variante da Espécie",
+  "15"
+ ],
+ [
+  "Visão no Escuro",
+  "279"
+ ],
+ [
+  "Visão Verdadeira",
+  "279"
+ ],
+ [
+  "Vivre Card",
+  "138, 249"
+ ],
+ [
+  "Vontade",
+  "258"
+ ],
+ [
+  "Vulnerabilidade",
+  "293"
+ ],
+ [
+  "Zoan",
+  "217, 219, 225"
+ ]
+]

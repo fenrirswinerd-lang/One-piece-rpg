@@ -1,0 +1,102 @@
+{
+ "Adestrador": {
+  "testes": "Intimidar uma fera; prestar primeiros socorros em um animal; identificar a causa de um comportamento estranho em criaturas.",
+  "pericias": "Escolha 2 entre Acrobacia, Atuação, Intuição, Percepção, Persuasão e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, 30 rações para animais, livros de veterinária, nutrição animal e de treinamento animal, chicote, apito, 1 kit médico e 3 kits de primeiros socorros."
+ },
+ "Arqueólogo": {
+  "testes": "Decifrar ou transcrever uma língua antiga; lembrar informações sobre a cultura ou o local de uma civilização; identificar ou restaurar artefatos encontrados.",
+  "pericias": "Escolha 2 entre História, Intuição, Investigação, Percepção, Persuasão e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, 1 lanterna, 1 corda, 1 tenda, livros de história, geografia e culturas antigas, 1 chicote, 1 porta mapas, 1 caderno e caneta e 1 kit de escalada."
+ },
+ "Botânico": {
+  "testes": "Identificar espécies vegetais raras ou tóxicas; descobrir propriedades medicinais ou venenosas de plantas; analisar ecossistemas para determinar se um ambiente é seguro ou hostil.",
+  "pericias": "Escolha 2 entre História, Intuição, Investigação, Natureza, Percepção e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, 1 lupa de análise, ferramentas de coleta de plantas, livros de botânica e ecossistemas, 5 frascos de armazenamento, 1 pequeno estilete de poda."
+ },
+ "Carpinteiro": {
+  "testes": "Executar trabalhos manuais de marcenaria para criar ou reforçar objetos; replicar perfeitamente uma peça de madeira; compreender mecanismos simples ou complexos de engenharia.",
+  "pericias": "Escolha 2 entre Acrobacia, Atletismo, História, Investigação, Persuasão e Prestidigitação.",
+  "ferramentas": "1 mochila pequena, livros de marcenaria, 10 plantas de construção, 1 serrote, 1 martelo, 1 kit de construção."
+ },
+ "Caçador de Recompensas": {
+  "testes": "Encontrar pistas ou pegadas em uma floresta; negociar com agentes do governo ou da Marinha; lembrar informações relacionadas a crimes ou segurança pública.",
+  "pericias": "Escolha 2 entre Furtividade, Intimidação, Investigação, Percepção, Persuasão e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, livros de comportamento e outros temas diversos, 3 kits de primeiros socorros, 2 cordas, 2 pares de algemas e 1 tipo de bússola à sua escolha (bússola ou log pose)."
+ },
+ "Cientista": {
+  "testes": "Compreender fenômenos naturais complexos; analisar substâncias desconhecidas; identificar padrões biológicos, físicos ou químicos; deduzir o funcionamento de tecnologias avançadas.",
+  "pericias": "Escolha 2 entre Investigação, Intuição, Medicina, Percepção, Prestidigitação e Natureza.",
+  "ferramentas": "1 mochila pequena, 1 kit médico, 1 kit de pesquisa, 1 kit de primeiros socorros, 1 kit de chaves, 1 kit de construção, livros científicos diversos, 1 mini computador."
+ },
+ "Contrabandista": {
+  "testes": "Encontrar rotas alternativas ou passagens secretas; ocultar contrabando de inspeções oficiais; avaliar rapidamente o risco de uma negociação ilegal.",
+  "pericias": "Escolha 2 entre Enganação, Furtividade, Intimidação, Intuição, Persuasão e Provocação.",
+  "ferramentas": "1 mochila pequena, 1 capa ou casaco com bolsos falsos, 1 kit de falsificação, 1 registro codificado de contatos, 1 mapa de rotas clandestinas."
+ },
+ "Cozinheiro": {
+  "testes": "Encontrar alimentos em locais escassos (como cogumelos subterrâneos em cavernas); verificar se um alimento está estragado ou envenenado; identificar ingredientes apenas pelo aroma de uma preparação.",
+  "pericias": "Escolha 2 entre Atuação, Intuição, Persuasão, Prestidigitação, Provocação e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, livros gastronômicos, receitas e nutrição, 1 kit de cozinha, 3 kits de temperos, e 1 roupa de gala."
+ },
+ "Engenheiro": {
+  "testes": "Realizar melhorias mecânicas em navios; interagir com sistemas de segurança avançados ou acessar informações em computadores; compreender estruturas complexas de engenharia.",
+  "pericias": "Escolha 2 entre História, Intuição, Investigação, Percepção, Prestidigitação e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, livros de engenharia mecânica, física e computação, 1 martelo, 1 kit de chaves, 1 kit de construção e 1 mini computador."
+ },
+ "Espião": {
+  "testes": "Perceber comportamentos suspeitos; vigiar alvos sem ser notado; interpretar padrões de movimentação ou logística; infiltrar-se em ambientes restritos sem levantar suspeitas.",
+  "pericias": "Escolha 2 entre Enganação, Furtividade, Intuição, Investigação, Percepção e Prestidigitação.",
+  "ferramentas": "1 mochila pequena, 1 óculos com lente ampliadora, 1 aparelho de escuta, 1 caderno criptografado, 1 kit de disfarce, 1 kit para abrir cadeados, 1 kit de falsificação e 1 mini câmera."
+ },
+ "Farmacêutico": {
+  "testes": "Identificar substâncias químicas ou reagentes; criar compostos como analgésicos ou estimulantes; diferenciar toxinas naturais de artificiais.",
+  "pericias": "Escolha 2 entre História, Intuição, Investigação, Medicina, Natureza e Percepção.",
+  "ferramentas": "1 mochila pequena, 1 kit médico, 1 kit de pesquisa, 1 kit de primeiros socorros, 1 kit de herbalismo, 1 kit de venenos, livros de farmácia e biologia química e 1 conjunto de reagentes básicos."
+ },
+ "Ferreiro": {
+  "testes": "Avaliar a integridade estrutural de uma arma; detectar defeitos em metais; estimar o ponto de fusão ou a resistência de ligas metálicas; reforçar equipamentos improvisados.",
+  "pericias": "Escolha 2 entre Atletismo, História, Intuição, Investigação, Percepção e Prestidigitação.",
+  "ferramentas": "1 mochila pequena, livros de metalurgia e armas, 1 martelo de forja pequeno, ferramentas de metal, 1 pedra de amolar, 1 bigorna pequena e 1 molde simples."
+ },
+ "Informante": {
+  "testes": "Recordar informações públicas, acontecimentos mundiais recentes ou aspectos culturais de diferentes locais; avaliar o valor real de mercadorias; buscar a localização de itens ou pessoas.",
+  "pericias": "Escolha 2 entre Enganação, Furtividade, Investigação, Intuição, Percepção e Persuasão.",
+  "ferramentas": "1 mochila pequena, 1 caderno codificado, 1 mapa da cidade ou região de operação, ferramentas de comunicação discreta (sinalizadores, apitos, espelhos)."
+ },
+ "Inventor": {
+  "testes": "Improvisar dispositivos com materiais limitados; entender de imediato o funcionamento de máquinas desconhecidas; realizar engenharia reversa em tecnologias distintas; adaptar tecnologias existentes para novos usos.",
+  "pericias": "Escolha 2 entre História, Investigação, Intuição, Natureza, Prestidigitação e Percepção.",
+  "ferramentas": "1 mochila pequena, 1 kit de chaves, 1 kit de construção, livros de engenharia criativa e 1 caixa com peças diversas."
+ },
+ "Jornalista": {
+  "testes": "Investigar eventos recentes; extrair informações de testemunhas; analisar credibilidade de fontes; encontrar detalhes ocultos em narrativas contraditórias.",
+  "pericias": "Escolha 2 entre Enganação, História, Investigação, Intuição, Percepção e Persuasão.",
+  "ferramentas": "1 mochila pequena, 1 caderno de anotações, 1 máquina fotográfica portátil, 1 gravador de voz, 1 livro de Técnicas de entrevista."
+ },
+ "Médico": {
+  "testes": "Conduzir cirurgias, tratar ferimentos graves ou implantar próteses; diagnosticar doenças e prescrever os remédios adequados; criar antídotos ou medicamentos para enfermidades recém-descobertas.",
+  "pericias": "Escolha 2 entre Intuição, Investigação, Medicina, Percepção, Prestidigitação e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, livros de anatomia, medicina e bioquímica, 1 kit médico e 3 kits de primeiros socorros."
+ },
+ "Músico": {
+  "testes": "Impressionar multidões; conquistar interesses românticos; inspirar felicidade e motivação nos companheiros.",
+  "pericias": "Escolha 2 entre Atuação, Enganação, Furtividade, Intimidação, Persuasão, Prestidigitação e Provocação.",
+  "ferramentas": "1 mochila pequena, livros de canto, de instrumentos e partituras e 1 instrumento musical à sua escolha."
+ },
+ "Navegador": {
+  "testes": "Calcular rotas marítimas; prever tempestades ou mudanças climáticas; criar mapas; orientar-se mesmo em meio a nevoeiros densos ou durante a noite sem instrumentos de navegação.",
+  "pericias": "Escolha 2 entre Enganação, Intuição, Investigação, Percepção, Persuasão e Sobrevivência.",
+  "ferramentas": "1 mochila pequena, livros de astronomia, geografia e navegação, 1 tipo de bússola à sua escolha (bússola, log pose, log pose de 3 agulhas), 1 compasso, 1 balestilha e 1 astrolábio."
+ },
+ "Psiquiatra": {
+  "testes": "Interpretar comportamentos e emoções; diagnosticar transtornos psicológicos; estabilizar emocionalmente indivíduos em crise; identificar gatilhos traumáticos ou padrões mentais perigosos.",
+  "pericias": "Escolha 2 entre Intuição, Investigação, Medicina, Percepção, Persuasão e Provocação.",
+  "ferramentas": "1 mochila pequena, livros de psicologia, psiquiatria e comportamento humano, 1 caderno para anotações clínicas, 1 kit médico."
+ },
+ "Timoneiro": {
+  "testes": "Conduzir veículos terrestres turbulentos; executar manobras de combate em alto-mar; estabilizar a embarcação após colisões; reagir rapidamente para evitar desastres naturais.",
+  "pericias": "Escolha 2 entre Atletismo, Atuação, Intuição, Percepção, Persuasão e Prestidigitação.",
+  "ferramentas": "1 mochila pequena, livros de navegação e comportamento humano, 1 tipo de bússola à sua escolha (bússola, log pose, log pose de 3 agulhas), 10 cordas e 1 tambor."
+ }
+}

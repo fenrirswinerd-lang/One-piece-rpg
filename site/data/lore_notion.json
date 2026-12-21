@@ -1,0 +1,897 @@
+{
+ "atualizado": "2026-11-09",
+ "fonte": "Notion: Escudo do Mestre: Arco 1 (cópia feita em 09/11/2026)",
+ "cenas": [
+  {
+   "id": "c1",
+   "arco": "1 Lastro",
+   "ordem": 1,
+   "cena": "1. Manhã no cais",
+   "tam": "Pequena",
+   "entrega": "Cheiro de porto e de pão",
+   "fixo": "Livre",
+   "regra": "Sem combate, sem XP. Peça a cada jogador uma coisa guardada (cheiro, som, rosto ou frase)"
+  },
+  {
+   "id": "c2",
+   "arco": "1 Lastro",
+   "ordem": 2,
+   "cena": "2. O Fundo Falso",
+   "tam": "Média",
+   "entrega": "Um som: a cantiga de carga cantada baixinho",
+   "fixo": "Fixo: o nobre apanhando. Livre: o resto",
+   "regra": "Se a briga virar combate, os estivadores separam todo mundo"
+  },
+  {
+   "id": "c3",
+   "arco": "1 Lastro",
+   "ordem": 3,
+   "cena": "3. Velho Creel",
+   "tam": "Média",
+   "entrega": "A frase dele: \"Passei a vida correndo atrás de dinheiro. Agora só quero chegar a tempo.\"",
+   "fixo": "Fixo: ele volta para Coral e Pip. Livre: como chegam a ele",
+   "regra": "Teste de Sabedoria (Sobrevivência) na pesca [REGRA A CONFERIR]. Sem recompensa"
+  },
+  {
+   "id": "c4",
+   "arco": "1 Lastro",
+   "ordem": 4,
+   "cena": "4. A Marinha e as pequenas intrigas",
+   "tam": "Média",
+   "entrega": "O rosto de alguém",
+   "fixo": "Livre",
+   "regra": "Se faltar tempo, comprima esta cena (nunca a 2 e a 3)"
+  },
+  {
+   "id": "c5",
+   "arco": "1 Lastro",
+   "ordem": 5,
+   "cena": "5. Os sinais",
+   "tam": "Pequena",
+   "entrega": "O silêncio da maré",
+   "fixo": "Fixo",
+   "regra": ""
+  },
+  {
+   "id": "c6",
+   "arco": "1 Lastro",
+   "ordem": 6,
+   "cena": "6. A virada",
+   "tam": "Pequena",
+   "entrega": "A luz",
+   "fixo": "Fixo",
+   "regra": ""
+  },
+  {
+   "id": "c7",
+   "arco": "1 Lastro",
+   "ordem": 7,
+   "cena": "7. A introdução real do RPG",
+   "tam": "Pequena",
+   "entrega": "O sonho de cada jogador, dito em uma frase",
+   "fixo": "Livre: suas palavras",
+   "regra": "Aqui \"ambição\" é o sonho do personagem. Não é Pontos de Ambição (Haki, cap. 7). Livro: Sonhos p. 160, Caminhos p. 161"
+  },
+  {
+   "id": "c8",
+   "arco": "2 Mary Geoise",
+   "ordem": 8,
+   "cena": "A. Despertar",
+   "tam": "Média",
+   "entrega": "A memória de Lastro de cada jogador e, se quiserem, o sonho",
+   "fixo": "Fixo: a ordem de entrada. Livre: as falas",
+   "regra": ""
+  },
+  {
+   "id": "c9",
+   "arco": "2 Mary Geoise",
+   "ordem": 9,
+   "cena": "B. As vozes da cela",
+   "tam": "Média",
+   "entrega": "A notícia de Lastro, no jornal que embrulha o pão",
+   "fixo": "Fixo: as quatro posições. Livre: se os jogadores entram",
+   "regra": ""
+  },
+  {
+   "id": "c10",
+   "arco": "2 Mary Geoise",
+   "ordem": 10,
+   "cena": "C. O Saint Orvald",
+   "tam": "Pequena",
+   "entrega": "A pergunta: quem é o velho que \"leva o corpo\"?",
+   "fixo": "Fixo: o tiro e o Elias levando o corpo. Livre: a reação de cada um",
+   "regra": ""
+  },
+  {
+   "id": "c11",
+   "arco": "2 Mary Geoise",
+   "ordem": 11,
+   "cena": "D. Coliseu e tremor",
+   "tam": "Média",
+   "entrega": "A fala do Barba Branca: o One Piece é real",
+   "fixo": "Fixo: tremor e fala. Aberto: Ace, Marco e quanto do Luffy o telão mostra",
+   "regra": "CANÔNICO (Wiki, Summit War of Marineford). Ace e Marco em aberto"
+  },
+  {
+   "id": "c12",
+   "arco": "2 Mary Geoise",
+   "ordem": 12,
+   "cena": "E. O contato",
+   "tam": "Pequena",
+   "entrega": "A rota nasce da atitude do grupo",
+   "fixo": "Fixo: as duas oportunidades. Livre: qual o grupo pega",
+   "regra": ""
+  },
+  {
+   "id": "c13",
+   "arco": "2 Mary Geoise",
+   "ordem": 13,
+   "cena": "F. A cela à parte",
+   "tam": "Grande",
+   "entrega": "Alguém livre da cela, com os Pacifistas a caminho",
+   "fixo": "Fixo: cela, Pacifistas e chave. Livre: toda a distração",
+   "regra": "Alarme 0 a 4 (REGRA DA CASA). A Amy corta as grades com a Ope Ope: depende de C15. Resta a algema de Kairoseki e a chave abre"
+  },
+  {
+   "id": "c14",
+   "arco": "2 Mary Geoise",
+   "ordem": 14,
+   "cena": "G. A fuga",
+   "tam": "Grande",
+   "entrega": "O destino do Gen. No fim, o grupo sobe para o nível 4",
+   "fixo": "Fixo: o nível 4 no fim",
+   "regra": "Gen solta a trava do Dial. 1d20: ele só morre com 1 a 6 (REGRA DA CASA). Se alguém inventa um jeito, ele sobrevive ferido"
+  },
+  {
+   "id": "c15",
+   "arco": "3 Viagem",
+   "ordem": 15,
+   "cena": "H. O barco ao amanhecer",
+   "tam": "Média",
+   "entrega": "Um motivo para ir a Casca Branca, uma pista e uma pergunta aberta",
+   "fixo": "Fixo",
+   "regra": "O mar de Casca Branca: South Blue recomendado (decisão S11). CD de navegação 16"
+  },
+  {
+   "id": "c16",
+   "arco": "4 Casca Branca",
+   "ordem": 16,
+   "cena": "Bloco 1. A ilha bonita",
+   "tam": "",
+   "entrega": "O ditado, o Sino Mudo, a zona baixa em quarentena",
+   "fixo": "",
+   "regra": "Piratas Karvel no cais: Fácil. Entrada do porto: Média"
+  },
+  {
+   "id": "c17",
+   "arco": "4 Casca Branca",
+   "ordem": 17,
+   "cena": "Bloco 2. Topo e oficinas",
+   "tam": "",
+   "entrega": "A oferta do Grisk no fim: a casca é oca",
+   "fixo": "",
+   "regra": "Emboscada da Ruck: Média. Oficinas: Fácil"
+  },
+  {
+   "id": "c18",
+   "arco": "4 Casca Branca",
+   "ordem": 18,
+   "cena": "Bloco 3. A morte do construtor",
+   "tam": "",
+   "entrega": "Quem matou",
+   "fixo": "",
+   "regra": "Karvel sozinho: Difícil. Não junte 2 Novatos Atiradores (passa o dobro do Mortal)"
+  },
+  {
+   "id": "c19",
+   "arco": "4 Casca Branca",
+   "ordem": 19,
+   "cena": "Bloco 4. A mina e a carta",
+   "tam": "",
+   "entrega": "A carta, o sino pequeno, a Clave",
+   "fixo": "",
+   "regra": "Toupeiras: Média, ou resolver na conversa"
+  },
+  {
+   "id": "c20",
+   "arco": "4 Casca Branca",
+   "ordem": 20,
+   "cena": "Bloco 5. A cavidade",
+   "tam": "",
+   "entrega": "A cavidade e a semente",
+   "fixo": "",
+   "regra": "Entrada com máscara de seiva por causa do Bafo (CD 13 por hora). Patrulha do Grisk: Média"
+  },
+  {
+   "id": "c21",
+   "arco": "4 Casca Branca",
+   "ordem": 21,
+   "cena": "Bloco 6. A grande revelação",
+   "tam": "",
+   "entrega": "Tudo",
+   "fixo": "",
+   "regra": "Grisk sozinho: Difícil (com o Estoque cheio vira Mortal). Tire a Ruck da luta. O desenho do final está sendo reescrito, sem sino literal"
+  }
+ ],
+ "elenco": [
+  {
+   "id": "e-gen-sarutoryo",
+   "nome": "Gen Sarutōryō",
+   "papel": "Aliado",
+   "lugar": "Mary Geoise",
+   "traco": "Carpinteiro negro de dreads, carismático e descontraído. Vulgo: Macaco do Coliseu. Pode virar o Rei Branco no fim do arco. Sonho: achar o One Piece",
+   "frase": "Risada: Ki-ki-ki-HÁ!"
+  },
+  {
+   "id": "e-elias-vellum",
+   "nome": "Elias Vellum",
+   "papel": "Aliado",
+   "lugar": "Mary Geoise",
+   "traco": "Revolucionário idoso infiltrado na Cipher Pol. Age em segredo. Quer a ilha sob a proteção da Revolução, e tem carinho enorme por ela",
+   "frase": "Repete que é \"gente\", não \"tesouro\""
+  },
+  {
+   "id": "e-saint-orvald",
+   "nome": "Saint Orvald",
+   "papel": "Vilão",
+   "lugar": "Mary Geoise",
+   "traco": "Nobre do Governo que inspeciona os prisioneiros como espécimes e atira no Velho Creel",
+   "frase": ""
+  },
+  {
+   "id": "e-barnacle-craca",
+   "nome": "Barnacle (Craca)",
+   "papel": "Neutro",
+   "lugar": "Mary Geoise",
+   "traco": "Ex-pirata de cais. Só aparece na cela. Não acredita em sonho",
+   "frase": "\"Sonho é o que a gente conta pra não olhar a corrente.\""
+  },
+  {
+   "id": "e-velho-creel",
+   "nome": "Velho Creel",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Pescador que conhece a ilha e fala a verdade. Esposa Coral, filha Pip. Leva um tiro em Mary Geoise e o Elias leva o corpo",
+   "frase": "\"Passei a vida correndo atrás de dinheiro. Agora só quero chegar a tempo.\""
+  },
+  {
+   "id": "e-mae-grog",
+   "nome": "Mãe Grog",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Dona do Fundo Falso e da padaria do cais",
+   "frase": "\"Aqui dentro quem bate paga a rodada, e quem apanha paga o curativo.\""
+  },
+  {
+   "id": "e-mestre-bollard",
+   "nome": "Mestre Bollard",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Mestre dos estivadores. Quer o muro consertado e leva comida e remédio escondidos para a cidade baixa",
+   "frase": "\"Azar é quando o mar entra e ninguém levanta parede.\""
+  },
+  {
+   "id": "e-madame-keel",
+   "nome": "Madame Keel",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Presidente do Conselho e chefe da Mesa de Trás, ex-calafate. Dorme pouco",
+   "frase": "\"Eu só assino o que o povo precisa.\" (Keel é a quilha)"
+  },
+  {
+   "id": "e-ancho",
+   "nome": "Ancho",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Estivador enorme que bate no coletor. Depois sorri, pede desculpa à velha e paga a rodada",
+   "frase": ""
+  },
+  {
+   "id": "e-dowel",
+   "nome": "Dowel",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Aprendiz de carpinteiro com medo de pedir qualquer coisa. Aparece em Lastro e depois na cela",
+   "frase": "\"Se eu não pedir nada, ninguém tira nada de mim.\""
+  },
+  {
+   "id": "e-kip",
+   "nome": "Kip",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Recruta honesto da Marinha, nascido na ilha. A Marinha como a cidade queria que fosse",
+   "frase": ""
+  },
+  {
+   "id": "e-capitao-hawser",
+   "nome": "Capitão Hawser",
+   "papel": "Aliado",
+   "lugar": "Lastro",
+   "traco": "Comandante da base, novo no posto e meio sem jeito. Recebeu ordem de recolher a patrulha",
+   "frase": "\"Mandaram a gente ficar longe. Eu não pergunto, mas eu lembro.\""
+  },
+  {
+   "id": "e-visconde-gilt",
+   "nome": "Visconde Gilt",
+   "papel": "Vilão",
+   "lugar": "Lastro",
+   "traco": "Da Casa Gilt (dourado barato). Só aparece de relance, numa carruagem. Manda espalhar que a guilda é ladra. O coletor Tassel trabalha para ele",
+   "frase": ""
+  },
+  {
+   "id": "e-capitao-remendo-e-os-piratas-d",
+   "nome": "Capitão Remendo e os Piratas do Remo Quebrado",
+   "papel": "Neutro",
+   "lugar": "Lastro",
+   "traco": "Piratas pequenos que rondam o cais. Cenário e intriga, sem peso",
+   "frase": ""
+  },
+  {
+   "id": "e-kaolin",
+   "nome": "Kaolin",
+   "papel": "Aliado",
+   "lugar": "Casca Branca",
+   "traco": "Porta-voz idosa, ex-polidora. Calma, todo mundo escuta. Quem fala pela ilha",
+   "frase": "Caulim é a argila branca"
+  },
+  {
+   "id": "e-chime",
+   "nome": "Chime",
+   "papel": "Aliado",
+   "lugar": "Casca Branca",
+   "traco": "Menina curiosa que canta o ditado na primeira noite",
+   "frase": ""
+  },
+  {
+   "id": "e-orsino-louca-fina-grisk",
+   "nome": "Orsino \"Louça-Fina\" Grisk",
+   "papel": "Vilão",
+   "lugar": "Casca Branca",
+   "traco": "O chefe. Motivo: sobreviver e ficar rico. Não se vê como vilão, porque \"mantém a paz\" na ilha. Tem a Fruta",
+   "frase": ""
+  },
+  {
+   "id": "e-capitao-brann-karvel",
+   "nome": "Capitão Brann Karvel",
+   "papel": "Vilão",
+   "lugar": "Casca Branca",
+   "traco": "O músculo do Grisk. Pirata Espadachim",
+   "frase": ""
+  },
+  {
+   "id": "e-sargento-major-tessaly-ruck",
+   "nome": "Sargento Major Tessaly Ruck",
+   "papel": "Vilão",
+   "lugar": "Casca Branca",
+   "traco": "A cara do Grisk na rua. Tire ela da luta final",
+   "frase": ""
+  },
+  {
+   "id": "e-capita-odessa-kray-e-os-toupei",
+   "nome": "Capitã Odessa Kray e os Toupeiras",
+   "papel": "Vilão",
+   "lugar": "Casca Branca",
+   "traco": "Atuam na mina. Dá para resolver na conversa",
+   "frase": ""
+  }
+ ],
+ "decisoes": [
+  {
+   "id": "dc15",
+   "cod": "C15",
+   "decisao": "A Amy sem a Ope Ope, talvez como Oni (a lore da Casa Oto segue igual)",
+   "status": "Em aberto",
+   "opcoes": "A. ela mantém a fruta; B. a fruta passa ao Law; C. a cura vira trabalho de médica e construtor, sem Ope Ope",
+   "rec": "Preciso da ficha dela. A Parte 9 da Bíblia depende da Room"
+  },
+  {
+   "id": "dc14",
+   "cod": "C14",
+   "decisao": "O momento da Amy: a aliança leve da Casa Oto com a Revolução",
+   "status": "Em aberto",
+   "opcoes": "Revelar no fim do Ato II pelo Elias; antes; só se a Amy quiser",
+   "rec": "Fim do Ato II, pelo Elias, depois de perguntar à Amy"
+  },
+  {
+   "id": "ds11",
+   "cod": "S11",
+   "decisao": "O mar de Casca Branca",
+   "status": "Em aberto",
+   "opcoes": "South Blue; West Blue (só com arqueólogo); North Blue; Paradise. East Blue descartado",
+   "rec": "South Blue"
+  },
+  {
+   "id": "dm9",
+   "cod": "M9",
+   "decisao": "O Law (Cirurgião da Morte) existe?",
+   "status": "Em aberto",
+   "opcoes": "Existe; continua inexistente",
+   "rec": "Decida junto com C15 (a fruta da Amy)"
+  },
+  {
+   "id": "ds15",
+   "cod": "S15",
+   "decisao": "O grupo pode mudar (dois jogadores; talvez arqueólogo, médica e cozinheiro)",
+   "status": "Em aberto",
+   "opcoes": "Manter o texto aberto; reescrever as cenas quando as fichas chegarem",
+   "rec": "Só reescrever com as fichas na mão"
+  },
+  {
+   "id": "dc6",
+   "cod": "C6",
+   "decisao": "O final de Casca Branca sem sino literal",
+   "status": "Em aberto",
+   "opcoes": "Três ou quatro imagens candidatas para a grande revelação da parte oca",
+   "rec": "Reescrever a Parte 9 e os trechos ligados (7, 10, 11)"
+  },
+  {
+   "id": "dm1",
+   "cod": "M1",
+   "decisao": "O Marco solto das algemas em Marineford",
+   "status": "Decidido",
+   "opcoes": "A. Marco e Jinbe; B. rede da Casa Oto; C. Revolução",
+   "rec": "A (decidido)"
+  },
+  {
+   "id": "dm8",
+   "cod": "M8",
+   "decisao": "O Luffy em um cartaz em Lastro",
+   "status": "Decidido",
+   "opcoes": "Cartaz, telão e jornal; ou só o telão",
+   "rec": "Cartaz só se pararem para ver, mais telão e jornal (decidido)"
+  },
+  {
+   "id": "ds1es2",
+   "cod": "S1 e S2",
+   "decisao": "Nome e risada do Gen",
+   "status": "Decidido",
+   "opcoes": "Gen Sarutōryō; vulgo Macaco do Coliseu; vira Rei Branco conforme o fim do arco; Ki-ki-ki-HÁ!",
+   "rec": "Fechado"
+  },
+  {
+   "id": "dc16",
+   "cod": "C16",
+   "decisao": "Os combates de Casca Branca para 2 jogadores",
+   "status": "Em aberto",
+   "opcoes": "Reduzir o Grisk e o Karvel; dar aliados (Gen, Billy); fazer a luta em ondas; ou aceitar luta mais difícil com truques de cenário",
+   "rec": "Com 2 jogadores, o Grisk e o Karvel sozinhos passam bem do Mortal depois do multiplicador. Refazer os números só quando as fichas chegarem"
+  },
+  {
+   "id": "dc17",
+   "cod": "C17",
+   "decisao": "A Doença da Trinca e o Bafo: qual regra vale",
+   "status": "Em aberto",
+   "opcoes": "A (Bíblia): morte em 1d4+2 meses, tratamento por 2d4 dias e ฿1.000.000. B (chat de sistema): falha no Bafo vira 1 nível de Exaustão; a Trinca vira a condição Doente, curada só pelo remédio da trama",
+   "rec": "Juntar as duas: a Trinca como Doente (B) com o prazo de meses (A) como pano de fundo da trama"
+  },
+  {
+   "id": "dc18",
+   "cod": "C18",
+   "decisao": "Os Pacifistas na fuga contra dois personagens de nível 3",
+   "status": "Em aberto",
+   "opcoes": "Tratar como perseguição (fuga forçada) e não como combate; ou dar ao grupo uma vantagem de cenário",
+   "rec": "Perseguição. Aviso do chat de sistema; falta conferir o ND do Pacifista no Manual dos Inimigos"
+  }
+ ],
+ "bolso": {
+  "ordem": [
+   "Lastro (seis cenas curtas)",
+   "A luz cai e tudo apaga",
+   "A introdução real do RPG: Roger, One Piece, \"quem vai sustentar o seu sonho?\"",
+   "O saco na cabeça",
+   "Mary Geoise: cela, Coliseu e fuga",
+   "O barco e o gancho de Casca Branca"
+  ],
+  "regras": [
+   "Encontros planejados não dão XP. Nível por marco: 3, 4 no fim de Mary Geoise, 5 no fim de Casca Branca",
+   "Alarme da fuga: relógio 0 a 4, no 4 chegam os Pacifistas",
+   "Bafo: Constituição CD 13 por hora (máscara de seiva dá vantagem)",
+   "Gen na plataforma: 1d20, só morre com 1 a 6"
+  ],
+  "lembrar": [
+   "Lastro era boa: guildas boas, nobres abusivos",
+   "O jornal mente: \"disputa entre guildas\"",
+   "Gen Sarutōryō: Macaco do Coliseu, Ki-ki-ki-HÁ!",
+   "Dois jogadores na mesa",
+   "Casa Oto e Revolução: o marco da Amy",
+   "Haki do Rei: anote em silêncio quem se levanta por outro"
+  ],
+  "empurroes": [
+   "O tremor volta",
+   "O festival olha o telão",
+   "O Gen ri alto de propósito",
+   "Um preso vizinho faz barulho",
+   "A Room da Amy apaga a luz do corredor"
+  ],
+  "antes": [
+   "Quem abre Lastro (S12)",
+   "As fichas dos dois jogadores",
+   "A Room da Amy contra a algema (C15)",
+   "O Dial do Gen na fuga"
+  ],
+  "entregas": [
+   "Memória de cada jogador em cada cena de Lastro (cheiro, som, rosto ou frase)",
+   "O sonho de cada jogador, dito em uma frase",
+   "A fala do Barba Branca: o One Piece é real",
+   "Gen vive ou morre na cena G",
+   "No fim, nível 4 e um motivo para ir a Casca Branca"
+  ]
+ },
+ "arcos": [
+  {
+   "id": "lastro",
+   "nome": "Lastro",
+   "emoji": "🌅",
+   "notion": [
+    "1 Lastro"
+   ],
+   "lugar": "Lastro",
+   "resumo": "Uma ilha que cresce, e a gentileza cresce junto. Seis cenas curtas, sem combate e sem XP. Os jogadores acham que a guilda é bruta e os nobres são legais. É o contrário. Termina em luzes caindo do céu e na introdução real do RPG.",
+   "destaques": [
+    {
+     "t": "Técnica das memórias",
+     "tx": "Cada jogador guarda uma coisa por cena: cheiro, som, rosto ou frase. Em Mary Geoise eles lembram."
+    },
+    {
+     "t": "A virada de percepção",
+     "tx": "O nobre cobra gentil em público. A guilda parece agressiva. O pescador conhece a guilda e explica: o nobre roubava."
+    }
+   ]
+  },
+  {
+   "id": "mary",
+   "nome": "Mary Geoise",
+   "emoji": "⛓️",
+   "notion": [
+    "2 Mary Geoise",
+    "3 Viagem"
+   ],
+   "lugar": "Mary Geoise",
+   "resumo": "Despertam de saco na cabeça, presos. Cenas A a H: as vozes da cela, o Saint, o Coliseu, o contato, a cela à parte, a fuga (Gen na plataforma) e o barco ao amanhecer. Nível 4 no fim da fuga.",
+   "destaques": [
+    {
+     "t": "Alarme da fuga",
+     "tx": "Relógio 0 a 4. No 4 chegam os Pacifistas."
+    },
+    {
+     "t": "Gen na plataforma",
+     "tx": "1d20: morre com 1 a 6. Se inventarem um jeito, vive."
+    }
+   ]
+  },
+  {
+   "id": "casca",
+   "nome": "Casca Branca",
+   "emoji": "🏝️",
+   "notion": [
+    "4 Casca Branca"
+   ],
+   "lugar": "Casca Branca",
+   "resumo": "Uma ilha bonita, feita de louça e madeira, com a zona baixa em quarentena e uma doença que ninguém explica. Seis blocos em três atos. O final é a grande revelação da parte oca, ainda em reescrita.",
+   "destaques": [
+    {
+     "t": "O Bafo",
+     "tx": "Salvaguarda de Constituição CD 13 por hora. Máscara de seiva dá vantagem."
+    },
+    {
+     "t": "Tire a Ruck da luta final",
+     "tx": "Grisk sozinho é Difícil. Com o Estoque cheio vira Mortal."
+    }
+   ]
+  }
+ ],
+ "gerador": {
+  "nomes": {
+   "porto": {
+    "rot": "Porto (Lastro, East Blue)",
+    "primeiros": [
+     "Tarugo",
+     "Bram",
+     "Nell",
+     "Jory",
+     "Orla",
+     "Wick",
+     "Pim",
+     "Marlin",
+     "Tamsin",
+     "Sedge",
+     "Fenn",
+     "Hobb",
+     "Lysa",
+     "Garrick",
+     "Odo",
+     "Maud",
+     "Bento",
+     "Dina",
+     "Rufo",
+     "Cora"
+    ],
+    "sobrenomes": [
+     "Calafate",
+     "Gurupés",
+     "Estai",
+     "Cabrestante",
+     "Escota",
+     "Amarra",
+     "Ancorote",
+     "Mastro",
+     "Poleame",
+     "Cunha",
+     "Lastro",
+     "Estopa",
+     "Alcatrão",
+     "Remo",
+     "Bolina"
+    ]
+   },
+   "louca": {
+    "rot": "Louça (Casca Branca)",
+    "primeiros": [
+     "Mirelle",
+     "Tobias",
+     "Ondina",
+     "Lucan",
+     "Verena",
+     "Ansel",
+     "Pietra",
+     "Corin",
+     "Dalia",
+     "Hugo",
+     "Selma",
+     "Ivo",
+     "Nara",
+     "Taddeo",
+     "Bruna"
+    ],
+    "sobrenomes": [
+     "Caulim",
+     "Esmalte",
+     "Biscoito",
+     "Vidrado",
+     "Porcelana",
+     "Barro",
+     "Grês",
+     "Faiança",
+     "Celadon",
+     "Cobalto",
+     "Argila",
+     "Forno",
+     "Roda",
+     "Moldura"
+    ]
+   },
+   "nobre": {
+    "rot": "Nobre e Governo",
+    "primeiros": [
+     "Aurelian",
+     "Cassian",
+     "Leopold",
+     "Philomena",
+     "Octavia",
+     "Balthazar",
+     "Evander",
+     "Seraphine",
+     "Lucrécio",
+     "Ottavia",
+     "Percival",
+     "Isidora"
+    ],
+    "sobrenomes": [
+     "de Dourado-Pálido",
+     "von Áureo",
+     "Marchmont",
+     "Veloso-Ouro",
+     "de Vidraça",
+     "Glass",
+     "Fontelume",
+     "Brocado",
+     "de Cristal-Fino"
+    ]
+   },
+   "marinha": {
+    "rot": "Marinha",
+    "postos": [
+     "Recruta",
+     "Cabo",
+     "Sargento",
+     "Tenente",
+     "Capitão",
+     "Comodoro"
+    ],
+    "sobrenomes": [
+     "Pell",
+     "Harrow",
+     "Voss",
+     "Thorne",
+     "Garrow",
+     "Medina",
+     "Brandt",
+     "Osei",
+     "Quill",
+     "Marsh",
+     "Dunmore",
+     "Ferraz"
+    ]
+   },
+   "pirata": {
+    "rot": "Pirata (apelido)",
+    "primeiros": [
+     "Corvo",
+     "Mocho",
+     "Zé",
+     "Barnabé",
+     "Tuco",
+     "Salomão",
+     "Dente",
+     "Rato",
+     "Peixe",
+     "Nico"
+    ],
+    "apelidos": [
+     "Mão-Fria",
+     "Olho-Fundo",
+     "Barba-Mofo",
+     "Dente-de-Ouro",
+     "Língua-Solta",
+     "Perna-de-Pau",
+     "Bico-Doce",
+     "Gancho-Torto",
+     "Cinco-Facas",
+     "Rasga-Vela",
+     "Pé-de-Chumbo",
+     "Sem-Sorte"
+    ]
+   },
+   "clandestino": {
+    "rot": "Revolução (codinome)",
+    "codinomes": [
+     "Lanterna",
+     "Sino",
+     "Raiz",
+     "Pardal",
+     "Tinteiro",
+     "Carretel",
+     "Agulha",
+     "Vidro",
+     "Farol",
+     "Poeira",
+     "Corda",
+     "Pomba"
+    ]
+   }
+  },
+  "listas": {
+   "oficio": {
+    "rot": "Ofício",
+    "itens": [
+     "estivador",
+     "calafate",
+     "padeiro(a)",
+     "fiscal da alfândega",
+     "remendeiro(a) de redes",
+     "vendedor(a) de jornal",
+     "ex-marinheiro",
+     "boticário(a)",
+     "carpinteiro(a)",
+     "taverneiro(a)",
+     "pescador(a)",
+     "coletor de impostos",
+     "estalajadeiro(a)",
+     "contrabandista",
+     "escrivão(ã)",
+     "oleiro(a)",
+     "cantor(a) de rua",
+     "criado(a) de nobre",
+     "guarda do cais",
+     "curandeiro(a)",
+     "mensageiro(a)",
+     "cozinheiro(a) de navio",
+     "ferreiro(a)",
+     "faroleiro(a)"
+    ]
+   },
+   "traco": {
+    "rot": "Traço",
+    "itens": [
+     "fala baixo e para no meio da frase",
+     "conta tudo duas vezes",
+     "ri nervoso quando mente",
+     "desconfia de quem sorri",
+     "oferece comida antes de qualquer pergunta",
+     "nunca olha nos olhos",
+     "corrige a gramática dos outros",
+     "guarda tudo que acha",
+     "fala sozinho(a) com um objeto",
+     "sempre tem pressa",
+     "é gentil demais para ser verdade",
+     "reclama de tudo, mas ajuda",
+     "conhece todo mundo pelo apelido",
+     "faz promessas que não pode cumprir",
+     "tem medo de água",
+     "coleciona favores",
+     "canta sem perceber",
+     "cheira a algo forte (tinta, peixe, ervas)"
+    ]
+   },
+   "segredo": {
+    "rot": "Segredo",
+    "itens": [
+     "deve dinheiro a alguém poderoso",
+     "viu algo que não devia no cais",
+     "já foi pirata",
+     "esconde um parente doente",
+     "é informante da Marinha",
+     "é da Revolução",
+     "roubou algo pequeno e se arrepende",
+     "sabe onde está um tesouro velho",
+     "fingiu a própria morte",
+     "foi ameaçado(a) e finge que não",
+     "escreve cartas para alguém que não responde",
+     "guarda um objeto de um desaparecido"
+    ]
+   },
+   "conflito": {
+    "rot": "Conflito",
+    "itens": [
+     "dois estivadores brigam pela mesma carga",
+     "a Marinha pede documentos de todo mundo",
+     "falta comida na cidade baixa",
+     "um nobre manda recolher uma dívida na marra",
+     "alguém foi acusado de roubo sem prova",
+     "o jornal publicou uma mentira sobre a guilda",
+     "um navio não pagou a taxa do cais",
+     "uma criança sumiu e todos culpam os forasteiros",
+     "a água do poço está estranha",
+     "um preso tenta fugir na hora errada",
+     "um bêbado grita um segredo na praça",
+     "dois aliados discordam sobre o que fazer"
+    ]
+   },
+   "gancho": {
+    "rot": "Gancho",
+    "itens": [
+     "uma carta sem selo na mão de um menino",
+     "um mapa rasgado ao meio",
+     "um barco sem ninguém à deriva",
+     "um estranho pagando tudo com moeda antiga",
+     "uma música que todos cantam e ninguém sabe de onde veio",
+     "uma porta nova num muro velho",
+     "um cartaz de procurado com o rosto de um dos jogadores",
+     "alguém seguindo o grupo há dois dias",
+     "um tremor que ninguém comenta",
+     "um preso que sabe o nome de um dos jogadores"
+    ]
+   },
+   "sentido": {
+    "rot": "Cheiro, som, vista",
+    "itens": [
+     "cheiro de pão queimado",
+     "cheiro de maresia e tinta fresca",
+     "cheiro de ferro e fumaça",
+     "som de corrente arrastando",
+     "som de cantiga de carga ao longe",
+     "silêncio estranho, sem gaivotas",
+     "luz dourada filtrada por cortinas sujas",
+     "madeira rangendo como se respirasse",
+     "vento frio que entra sem porta aberta",
+     "gosto de sal no ar e de cinza na boca",
+     "ruído de multidão atrás de uma parede",
+     "poeira de cal caindo do teto"
+    ]
+   },
+   "pergunta": {
+    "rot": "Pergunta para os jogadores",
+    "itens": [
+     "O que o seu personagem guardou da última cena?",
+     "Quem ele deixou para trás?",
+     "O que ele faria agora se ninguém estivesse olhando?",
+     "De quem ele desconfia aqui?",
+     "Qual foi o último favor que ele deve?",
+     "O que ele diria à pessoa mais velha do lugar?",
+     "Qual lembrança dessa ilha vira um sonho?",
+     "Quem ele protege primeiro?"
+    ]
+   }
+  }
+ }
+}

@@ -8,9 +8,9 @@ import base64, hashlib, json, pathlib, re, shutil
 R = pathlib.Path(__file__).parent
 A, D, SRC, OUT = R / 'assets', R / 'data', R / 'src', R / 'dist'
 SITE = OUT / 'site'
-FB = pathlib.Path('/home/claude/mesa/fb/fb.js')
-CONFIG = pathlib.Path('/home/claude/mesa/firebase-config.js')
-DADOFIS = pathlib.Path('/home/claude/mesa/dadofis/dadofis.js')  # motor do dado com física (three + cannon-es, MIT), gerado por esbuild
+FB = R / 'vendor' / 'fb.js'   # Firebase (esbuild), copiado do site publicado
+CONFIG = R / 'vendor' / 'config.js'   # config do Firebase do projeto (vai pública no site de qualquer jeito)
+DADOFIS = R / 'vendor' / 'dadofis.js'  # motor do dado com física (three + cannon-es, MIT), gerado por esbuild
 if SITE.exists():
     shutil.rmtree(SITE)
 (SITE / 'assets').mkdir(parents=True)

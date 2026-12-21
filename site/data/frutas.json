@@ -1,0 +1,3356 @@
+[
+ {
+  "id": "ope-ope",
+  "nome": "Ope-Ope no Mi",
+  "fruto": "Fruto da Operação",
+  "tipo": "Usuário Paramecia Avançado Desperto",
+  "origem": "livro",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12,
+   "6": 16,
+   "7": 20
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Shambles",
+     "2",
+     "-",
+     "Prazision",
+     "2"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Amputate",
+     "4",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Injection Shot",
+     "6",
+     "4d10",
+     "Radio Knife",
+     "2"
+    ],
+    [
+     "9º",
+     "4º Grau",
+     "Counter Shock",
+     "8",
+     "3d10",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Grau",
+     "Gamma Knife",
+     "9",
+     "10d10",
+     "Curtain",
+     "2"
+    ],
+    [
+     "16º",
+     "6º Grau",
+     "Silent",
+     "12",
+     "-",
+     "R-ROOM",
+     "10"
+    ],
+    [
+     "20º",
+     "7º Grau",
+     "Anesthesia: Shock Wille 14 14d10",
+     "K-ROOM",
+     "15"
+    ]
+   ],
+   "props": [
+    "Criação",
+    "Espaço-Temporal",
+    "Extracorporal",
+    "Transformação"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Uso Alternativo: Desde o início, o usuário de Paramecia se acostuma a usar suas habilidades da forma mais criativa possível, conseguindo usar o mínimo esforço ou formas criativas para economizar suas energias. Sendo possível usar uma Técnica de qualquer grau ou Técnica Auxiliar sem gastar nenhum Ponto de Poder, desde que o requisito da duração seja “Instantânea”.",
+     "Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "ROOM: Com uma ação bônus, você cria uma redoma transparente e intangível que possibilita a execução de todas as técnicas pertencentes à Ope-Ope no Mi e determina o alcance máximo de algumas delas.",
+     "A “ROOM” dura até que o usuário a desfaça, sem ser necessária nenhuma ação para isso. O alcance da “ROOM” é uma esfera com raio igual a 3 metros vezes o nível do personagem e tem como ponto de origem o espaço em que você estava no momento de sua criação.",
+     "Alternativamente, você pode usar esta manifestação até 3 vezes por dia (mas apenas uma vez por turno) em conjunto com uma técnica, sem a necessidade de usar uma ação bônus. Você recupera todos os usos ao término de um descanso longo.",
+     "Cirurgião da Morte: Desde que você tenha a profissão “Medico” como sua profissão principal ou auxiliar (na graduação Especialista ou maior), você é capaz de usar seu conhecimento para curar qualquer tipo de doença, “Ferimento Persistente” (Capítulo 12) e realizar outros procedimentos por meio de cirurgias feitas dentro da sua “ROOM”. O Narrador determina quantas horas são necessárias para concluir cada cirurgia e curar o paciente.",
+     "Além disso, você se torna capaz de realizar o maior poder desta fruta, que lhe concedeu a reputação de “Akuma no Mi Suprema”: a habilidade de garantir a juventude eterna a outra pessoa por meio de uma cirurgia. O tempo da cirurgia é determinado pelo Narrador, e a vida do usuário é consumida ao final dela.",
+     "Adrenalin (Apenas no Estágio Desperto): Você pode usar a Manifestação de Poder “ROOM” de forma modificada e instantânea dentro do próprio corpo, recuperando 1 Ponto de Poder para cada 6 Pontos de Vida sacrificados. Você pode recuperar até 10 PP por turno usando esta característica.",
+     "DESPEDAÇADO (Condição Exclusiva) Custo em pontos para técnicas de Akuma no Mi | 5 Pontos de Poder.",
+     "A criatura recebe desvantagem em jogadas de ataque (comum);",
+     "A criatura tem seu movimento reduzido pela metade;",
+     "Jogadas de ataque (comum) corpo-a-corpo recebem vantagem contra a criatura;",
+     "A criatura não pode usar reações;",
+     "A criatura recebe desvantagem em Salvaguardas de Destreza."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Requisito (Room)",
+    "p": [
+     "Os poderes da Ope-Ope no Mi dependem da criação de redomas de energia que funcionam como salas de cirurgia, que são ativadas no uso da sua Manifestação de Poder “ROOM”. A área que a “ROOM” cobre aumenta de acordo com a tabela “Área da ROOM”, mais abaixo.",
+     "Isso cria uma pequena limitação na velocidade do uso dos seus poderes, fazendo com que técnicas e manifestações que tenham esse requisito recebam uma redução de 1 Ponto de Poder no custo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Área da Room",
+    "p": [
+     {
+      "tab": [
+       [
+        "Nível",
+        "Área da Esfera",
+        "Nível",
+        "Área da Esfera",
+        "Nível",
+        "Área da Esfera",
+        "Nível",
+        "Área da Esfera"
+       ],
+       [
+        "1º",
+        "3 metros de raio",
+        "6º",
+        "18 metros de raio",
+        "11º",
+        "33 metros de raio",
+        "16º",
+        "48 metros de raio"
+       ],
+       [
+        "2º",
+        "6 metros de raio",
+        "7º",
+        "21 metros de raio",
+        "12º",
+        "36 metros de raio",
+        "17º",
+        "51 metros de raio"
+       ],
+       [
+        "3º",
+        "9 metros de raio",
+        "8º",
+        "24 metros de raio",
+        "13º",
+        "39 metros de raio",
+        "18º",
+        "54 metros de raio"
+       ],
+       [
+        "4º",
+        "12 metros de raio",
+        "9º",
+        "27 metros de raio",
+        "14º",
+        "42 metros de raio",
+        "19º",
+        "57 metros de raio"
+       ],
+       [
+        "5º",
+        "15 metros de raio",
+        "10º",
+        "30 metros de raio",
+        "15º",
+        "45 metros de raio",
+        "20º",
+        "60 metros de raio"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Ope-Ope no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Shambles",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Área dentro da “ROOM”",
+    "req": "Ope-Ope no Mi, “ROOM”, Ação Bônus ou Reação",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Você pode trocar de lugar qualquer criatura voluntária ou objeto dentro da área da “ROOM”. Ao usar esta técnica em criaturas ou objetos de tamanho Médio ou menor, você pode realizar simultaneamente um número de trocas igual ao seu modificador de Vontade (mínimo de 1 troca). Os objetos afetados por esta técnica não podem estar sendo vestidos ou carregados por uma criatura.",
+     "Uma criatura que for trocada não provoca reações de nenhum tipo, mesmo aquelas que ignorem esse tipo de característica, como “Ataque de Oportunidade Superior”.",
+     "Esta técnica não afeta criaturas que não sejam voluntárias, a menos que estejam surpresas ou sob a condição “Despedaçado”. Nesse caso, a criatura deve falhar em uma Salvaguarda de Vontade para ser movida.",
+     "Para usar esta técnica em alvos de outras categorias de tamanho, o alvo deve estar inteiramente dentro da “ROOM”. As mesmas regras se aplicam, mas há um aumento no custo: Criatura ou Objeto (Grande): +2 Pontos de Poder.",
+     "Criatura ou Objeto (Enorme): +6 Pontos de Poder.",
+     "Alternativamente: Quando você ou uma criatura voluntária que possa ver for alvo de uma jogada de ataque (comum ou Técnicas) ou forçada a fazer uma Salvaguarda, você pode usar esta técnica com sua reação, trocando a criatura de lugar com um objeto ou outra criatura dentro da “ROOM”.",
+     "No caso de uma jogada de ataque (comum ou Técnicas) corpo a corpo, a criatura atacante pode escolher interromper o ataque sem perder a jogada de ataque, a ação ou os Pontos de Poder."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Amputate",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 4,
+    "duracao": "Instantâneo",
+    "alcance": "Área dentro da “ROOM”",
+    "req": "Ope-Ope no Mi, “ROOM”, Arma Cortante, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Você realiza vários cortes que separam o corpo do alvo sem causar dano. Faça uma jogada de ataque (Técnicas) à distância contra uma criatura. Caso acerte, a criatura alvo deve ser bem-sucedida em uma Salvaguarda de Destreza para não sofrer a condição “Despedaçado”, até que ela ou outra criatura próxima use uma ação para montá-la novamente."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Injection Shot",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Ope-Ope no Mi, “ROOM”, Arma Cortante, Ação Poderosa",
+    "dano": "4d10 de dano Verdadeiro",
+    "comb": "Possível",
+    "desc": [
+     "Você cria uma mira mental e apunhala uma única criatura em uma velocidade tão alta que o golpe se assemelha ao impacto de uma munição de pistola. Esta técnica acerta automaticamente."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Counter Shock",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Ope-Ope no Mi, “ROOM”, Ação Poderosa",
+    "dano": "3d10 de dano Elétrico",
+    "comb": "Impossível",
+    "desc": [
+     "Você aproxima as mãos de um alvo e libera uma poderosa descarga elétrica contra ele. O alvo desta técnica deve fazer uma Salvaguarda de Constituição, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso.",
+     "Caso a criatura falhe na primeira Salvaguarda, ela deve ser bem-sucedida em uma nova Salvaguarda de Constituição ou receberá a condição “Atordoado” até o final do próximo turno dela.",
+     "Alternativamente: Você pode escolher não causar a condição e aumentar o dano da técnica em mais 5d10."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Gamma Knife",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 5,
+    "pp": 9,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Ope-Ope no Mi, “ROOM”, Ação Poderosa",
+    "dano": "10d10 de dano Verdadeiro",
+    "comb": "Possível",
+    "desc": [
+     "Você cria uma faca de pura radiação em uma de suas mãos e realiza uma jogada de ataque (Técnicas) corpo a corpo com arma contra uma criatura. Ao entrar em contato com o alvo, a faca explode e causa um grande dano interno."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Silent",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 6,
+    "pp": 12,
+    "duracao": "Até 1 minuto",
+    "alcance": "Especial",
+    "req": "Ope-Ope no Mi, “R-ROOM”, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Você escolhe uma criatura que esteja sendo afetada pela “R-ROOM”, fazendo com que ela não possa usar nenhuma técnica ou característica que consuma Pontos de Poder ou possua qualquer outra limitação de uso por dia, incluindo aquelas que anulam poderes de Akuma no Mi."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Anesthesia: Shock Wille",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 7,
+    "pp": 14,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Ope-Ope no Mi, “K-ROOM”, Arma Cortante, Ação Poderosa",
+    "dano": "14d10 de dano Verdadeiro",
+    "comb": "Possível",
+    "desc": [
+     "Você atravessa um inimigo com uma lâmina usando uma jogada de ataque (Técnicas) corpo a corpo com arma. O golpe não fere o alvo, mas permite que você libere uma descarga elétrica diretamente dentro do corpo da criatura, sem possibilidade de defesa. Qualquer redução de dano proveniente de Haki do Armamento ou de Pontos de Vida temporários é ignorada."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Prazision",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Área dentro da “ROOM”",
+    "req": "Ope-Ope no Mi, Usar a técnica “Shambles”",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Durante o combate, usando um olhar afiado e uma precisão cirúrgica, você se torna capaz de usar a técnica “Shambles” nos momentos perfeitos, recebendo as seguintes características:",
+     "A próxima jogada de ataque (comum) de uma criatura voluntária que for trocada recebe vantagem até o final do próximo turno dessa criatura;",
+     "A próxima jogada de ataque (comum) contra uma criatura não voluntária que for trocada recebe vantagem até o início do próximo turno dessa criatura;",
+     "Qualquer jogada de ataque (comum ou Técnicas) feita contra uma criatura que for trocada é interrompida, fazendo com que o atacante desperdice o ataque, a ação ou os Pontos de Poder gastos;",
+     "Caso queira usar a técnica “Shambles” como reação, mas não esteja com a “ROOM” ativa, você pode usar ambas ao mesmo tempo como parte da mesma reação. Entretanto, a “ROOM” se desfaz logo após a reação ser concluída."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Radio Knife",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Até 1 minuto",
+    "alcance": "Área dentro da “ROOM”",
+    "req": "Ope-Ope no Mi, “ROOM”, Usar a técnica “Amputate”",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Ao usar a técnica “Amputate”, você pode imbuir sua lâmina com uma grande carga elétrica, tornando muito mais difícil unir novamente os pedaços separados. Uma criatura afetada por esta técnica só pode voltar ao normal se for bem-sucedida em uma Salvaguarda de Vontade ao tentar se recompor."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Curtain",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Até o início do seu próximo turno",
+    "alcance": "Pessoal",
+    "req": "Ope-Ope no Mi, “ROOM”, Reação",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Ao ser alvo de uma jogada de ataque (comum ou Técnicas), você agarra e puxa o ar dentro da “ROOM”, fazendo com que ele assuma a forma de uma cortina transparente que reduz em 4d8 o dano recebido por você.",
+     "Você pode gastar 1 Ponto de Poder para adicionar 2d8 à redução, até o limite máximo total de 30d8."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "R-ROOM",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 10,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Até 39 metros, Linha",
+    "req": "Ope-Ope no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Ao usar a Manifestação de Poder “ROOM”, você pode optar por usar esta técnica no lugar. A “R-ROOM” modifica a “ROOM” e faz com que ela se concentre em uma única criatura que você possa ver dentro do alcance da técnica, movendo-se junto com ela. Qualquer técnica da Ope-Ope no Mi que você usar é ativada remotamente dentro do espaço da “R-ROOM”, fazendo com que a criatura afetada falhe automaticamente em qualquer Salvaguarda contra seus efeitos. Enquanto a “R-ROOM” estiver ativa, você não pode usar a “ROOM”."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "K-ROOM",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 15,
+    "duracao": "Até 1 minuto",
+    "alcance": "Toque",
+    "req": "Ope-Ope no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Ao usar a Manifestação de Poder “ROOM”, você pode optar por usar esta técnica no lugar. A “K-ROOM” modifica a “ROOM” e faz com que ela se concentre em uma arma cortante à sua escolha. Essa arma pode se estender por até 60 metros em linha.",
+     "Qualquer técnica da Ope-Ope no Mi que você usar é ativada na sua arma, fazendo com que seu alcance se torne o alcance da arma e afete apenas um alvo. Dessa forma, a técnica recebe as seguintes características: O dado de dano se torna o d12;",
+     "O resultado é sempre o valor máximo;                                                                     4 O dano da técnica aumenta em 5 dados. Enquanto a “R-ROOM” estiver ativa, você não pode usar a “ROOM”."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Estágio Desperto",
+    "p": [
+     "Usando uma ação bônus, para entrar no “Estágio Desperto” (nenhuma ação é necessária para sair do estágio), o usuário recebe novas Técnicas e benefícios. Esse estágio pode ser uma transformação aparente ou apenas interna.",
+     "O usuário consegue tirar o máximo proveito de suas capacidades nesse estágio, recebendo as seguintes características:",
+     "Liberação Cansativa: Enquanto estiver nesse estágio, é consumido 1 PP ao final de cada turno. Sempre será consumido ao menos 1 PP, mesmo que o usuário entre e saia deste estágio antes de terminar o turno. Ao chegar a 0 PP, esse estágio é encerrado.",
+     "Novo Patamar: Enquanto no Estágio Desperto, você recebe e pode executar Técnicas de Combate de 6º e 7º grau, respectivamente no 16º e 20º nível, além de duas Técnicas Auxiliares correspondentes a esses graus, também no 16º e 20º nível.",
+     "Explosão de Poder: Enquanto no Estágio Desperto, o usuário pode escolher recuperar 10 Pontos de Poder. Essa característica não poderá ser usada novamente até o término de um descanso longo.",
+     "Ímpeto Desperto: Enquanto no Estágio Desperto, ao usar uma Técnica de Combate da sua Akuma no Mi, que cause dano diretamente contra uma criatura, e tenha como requisito uma “Ação Poderosa”, você pode fazer uma jogada de ataque (comum) contra a criatura alvo da Técnica, como parte dessa mesma ação poderosa.",
+     "Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo (acumulativo com a característica “Ímpeto Antecipado”, do Haki da Observação)."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Despertar Aprimorador",
+    "p": [
+     "Ao ativar o estágio desperto do fruto, o usuário altera suas próprias habilidades abrangendo os alvos afetados e formas de usar suas Técnicas, tanto em versatilidade quanto em poder. Desta forma ele recebe as seguintes habilidades:",
+     "Corpo Aprimorado: Durante o estágio desperto, aumenta em 10 o máximo de Pontos de Poder; em 50 o máximo de Pontos de Vida e em +1 a Classe de Resistência.",
+     "Transformação Sustentável: Ao usar uma Técnica de Combate da sua Akuma no Mi, que não tenha o “Estágio Desperto” como requisito, você reduz o custo de Pontos de Poder da Técnica em um número igual à metade do grau da Técnica utilizada (arredondado para baixo e mínimo de 1 PP de custo). Por exemplo, uma Técnica de 5º grau reduz em 2 o seu custo."
+    ]
+   }
+  ],
+  "ideia": [
+   "Uma Paramecia que cria uma área azulada em volta do usuário, a ROOM. Dentro dela, ele age como um cirurgião com poder total: corta pessoas e coisas sem matar e sem sangue, troca pessoas e objetos de lugar, separa e junta partes do corpo.",
+   "Fora da ROOM a fruta não faz nada, e quanto maior a ROOM, mais ela cansa. Quem entende de medicina tira muito mais proveito dela."
+  ],
+  "naObra": "É chamada de “a fruta definitiva”: uma operação secreta pode dar vida eterna a alguém, mas custa a vida de quem a usa. Por isso já foi negociada por ฿ 5.000.000.000. No mangá, o usuário é Trafalgar Law.",
+  "mestre": "Na sua campanha, Law não existe: a fruta é da personagem da Amy (Tsukyo)."
+ },
+ {
+  "id": "uo-uo-seiryu",
+  "nome": "Uo-Uo no Mi: Model Seiryu",
+  "fruto": "Fruto da Carpa: Modelo Dragão Azul",
+  "tipo": "Usuário Zoan Mítica Desperto",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12,
+   "6": 16,
+   "7": 20
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Light Boro Breath",
+     "2",
+     "2d6",
+     "-"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Heavy Point",
+     "-",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Tail Point",
+     "6",
+     "3d10",
+     "Homura-Gumo",
+     "2"
+    ],
+    [
+     "9º",
+     "4º Grau",
+     "Kaifu",
+     "8",
+     "8d6",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Grau",
+     "Boro Breath",
+     "10",
+     "10d6",
+     "Storm Call 10"
+    ],
+    [
+     "16º",
+     "6º Grau",
+     "Tatsumaki Kaifu",
+     "12",
+     "6d6",
+     "-"
+    ],
+    [
+     "20º",
+     "7º Grau",
+     "Thunder Roar",
+     "14",
+     "14d8",
+     "-"
+    ]
+   ],
+   "props": [
+    "Corporal"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Vigor Animalesco: A modificação corporal, recebida pelos usuários das Zoan, garante um controle da vitalidade inimaginável. Desse modo, o usuário consegue recuperar Pontos de Vida em um valor igual a 20 + o nível de Personagem ou 1 Nível de Exaustão (nenhuma ação é necessária). Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Aspecto Dracônico: Ao se transformar na forma animal, sua categoria de tamanho aumenta para Enorme. Ao se transformar na forma híbrida, sua categoria de tamanho aumenta para Grande.",
+     "Enquanto estiver nessas 2 formas, ao executar Técnicas de Combate, você adiciona 2 dados de dano.",
+     "Escamas de Dragão (Apenas no Estágio Desperto): Enquanto na forma animal ou híbrida, suas escamas são tão duras que lhe garantem resistência a danos Contundentes, Cortantes e Perfurantes, mesmo de ataques fortalecidos com Haki do Armamento, com exceção de ataques feitos com a caraterística “Destruição Interna”."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Comuns",
+    "p": [
+     "Especialidade Animal: Quando na forma animal ou híbrida, você recebe o dobro do seu bônus de proficiência em uma perícia que você já seja proficiente. Escolha entre Acrobacia, Atletismo, Furtividade, Intimidação e Sobrevivência.",
+     "Habilidade Animal: Quando na forma animal ou híbrida, você recebe proficiência em uma Perícia. Você pode escolher entre Acrobacia, Atletismo, Furtividade, Intimidação e Sobrevivência."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Específicos",
+    "p": [
+     "Saúde Animal: Em qualquer forma, você pode escolher recuperar todos os Dados de Vida ao terminar um descanso longo. Essa característica não poderá ser usada novamente até o término de 1+1d4 descansos longos.",
+     "Resistência Animal: Quando na forma animal ou híbrida, você recebe proficiência em um tipo de Salvaguarda. Você pode escolher entre Força, Destreza ou Constituição.",
+     "Surto de Adrenalina (Apenas no Estágio Desperto): Em qualquer forma, uma vez durante um encontro, você pode se concentrar por 1 turno, sem usar sua ação, ação poderosa ou deslocamento e recuperar 2d6 Pontos de Poder, que são perdidos ao final da batalha, caso não usados. Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Ancestrais",
+    "p": [
+     "Criatura Robusta: Em qualquer forma, o seu valor máximo de Pontos de Vida aumenta em 20."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas e Points",
+    "p": [
+     "Possui a forma “Heavy Point” e “Tail Point”, suas características e benefícios são recebidas de acordo com a regras do Capítulo 6.",
+     "O usuário é proficiente em técnicas com a Uo-Uo no Mi: Model Seiryu, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Light Boro Breath",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros, Linha",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Poderosa",
+    "dano": "2d6 de dano de Fogo",
+    "comb": "Possível",
+    "desc": [
+     "Você cospe um raio de fogo contra seus inimigos, que explode em um ponto de origem à sua escolha dentro do alcance da técnica, gerando uma explosão de 3 metros de raio. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso.",
+     "Alternativamente: Você pode focar o ataque em uma única criatura, realizando uma jogada de ataque                1 (Técnicas) à distância (9 metros em linha), causando 2d10 de dano de Fogo."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Heavy Point",
+    "p": [
+     "Exclusivo para animais de médio e grande porte, apresenta um grande crescimento da massa corporal, estatura e peso, que aumenta a força e a resistência do usuário.",
+     "Físico Animalesco (Traço Realçado): Em qualquer forma, o usuário modifica seu corpo permanentemente, ganhando músculos mais resistentes e uma constituição acima de qualquer humano comum. Seus Pontos de Vida ganhos pelo “Estilo de Combate” (modificador de Constituição incluso) e Espécie são alterados e substituídos (outras características que adicionem Pontos de Vida são somadas normalmente), de acordo com a tabela “Físico Animalesco”, independentemente da forma em que esteja ou do “Point” que esteja usando."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Físico Animalesco",
+    "p": [
+     {
+      "tab": [
+       [
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida"
+       ],
+       [
+        "1º",
+        "42",
+        "6º",
+        "142",
+        "11º",
+        "242",
+        "16º",
+        "342"
+       ],
+       [
+        "2º",
+        "64",
+        "7º",
+        "164",
+        "12º",
+        "264",
+        "17º",
+        "364"
+       ],
+       [
+        "3º",
+        "86",
+        "8º",
+        "186",
+        "13º",
+        "286",
+        "18º",
+        "386"
+       ],
+       [
+        "4º",
+        "103",
+        "9º",
+        "203",
+        "14º",
+        "303",
+        "19º",
+        "403"
+       ],
+       [
+        "5º",
+        "120",
+        "10º",
+        "220",
+        "15º",
+        "320",
+        "20º",
+        "420"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Tail Point",
+    "p": [
+     "Exclusivo para animais que possuem uma cauda ou algo semelhante. Altera sua forma física para o melhor proveito de um golpe com cauda, alterando seu formato e características.",
+     "Cauda Selvagem (Traço Realçado): Quando na forma híbrida, com uma ação bônus, você consegue fazer uma única jogada de ataque (comum) corpo a corpo desarmado com sua cauda. Todos que estiverem a 1,5 metro de você recebem o mesmo ataque, mas sofrem apenas o dano desarmado, sem o modificador de atributo, sem sofrer qualquer efeito ou dados de dano adicionais, mesmo de acertos críticos."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Tail Point: Tail Whip",
+    "nota": "Pode ser executada a partir do 6º nível",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Poderosa",
+    "dano": "3d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Com um movimento rápido da sua cauda, você executa um golpe com grande força em uma jogada de ataque (Técnicas) corpo a corpo contra uma criatura. O impacto empurra a criatura Grande ou menor para um espaço desocupado a até 9 metros de distância dela, caso ela não passe em uma Salvaguarda de Força.",
+     "Durante o empurrão, se a criatura bater em um objeto ou estrutura com mais de 1,5 metro de raio, ela receberá 3d8 de dano extra."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Kaifu",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Instantâneo",
+    "alcance": "Até 18 metros, Cone",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Poderosa",
+    "dano": "8d6 de dano de Cortante",
+    "comb": "Impossível",
+    "desc": [
+     "Você cria fortes correntes de vento ao seu redor, que explodem e se transformam em várias lâminas de ar. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Boro Breath",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 5,
+    "pp": 10,
+    "duracao": "Instantâneo",
+    "alcance": "Até 24 metros, Cone",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Poderosa",
+    "dano": "10d6 de dano de Fogo",
+    "comb": "Possível",
+    "desc": [
+     "Você cospe um raio de fogo colossal e devastador contra seus inimigos. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Tatsumaki Kaifu",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 6,
+    "pp": 12,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 39 metros, Linha",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Poderosa",
+    "dano": "6d6 de dano Cortante",
+    "comb": "Impossível",
+    "desc": [
+     "Você cria um grande tornado que ocupa um cilindro de 10,5 metros de raio e cuja altura alcança o ponto mais alto do local (ou até o céu, em áreas abertas), tendo como centro um ponto de origem à sua escolha dentro do alcance da técnica. Uma criatura deve realizar uma Salvaguarda de Destreza na primeira vez que entrar na área do tornado, quando o tornado entrar no espaço dela, incluindo no momento em que ele surgir, e sempre que iniciar o turno dentro dele. A criatura sofre todo o dano em caso de falha, ou metade do dano em caso de sucesso. Toda criatura que estiver a até 6 metros do tornado recebe desvantagem em Salvaguardas de Força e Destreza. Além disso, deve ser bem-sucedida em uma nova Salvaguarda de Força ou perderá metade do seu deslocamento total até o final do próximo turno dela. Você pode mover o tornado em até 9 metros usando uma reação."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Thunder Roar",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 7,
+    "pp": 14,
+    "duracao": "Instantâneo",
+    "alcance": "Até 45 metros, Linha",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Poderosa",
+    "dano": "14d8 de dano de Elétrico",
+    "comb": "Possível",
+    "desc": [
+     "Você libera um rugido tão poderoso que se transforma em raios e trovões, atingindo uma criatura à sua escolha dentro do alcance da técnica. A criatura atingida deve ser bem-sucedida em uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Homura-Gumo",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Até 3 metros, Esfera",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Poderosa",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você cria nuvens de chamas que envolvem uma criatura voluntária que possa ver dentro do alcance da técnica, fazendo com que ela voe por até 15 metros, até o final do seu turno ou da criatura (ou estruturas médias). Além disso, você pode escolher alvos maiores gastando mais Pontos de Poder:",
+     "Estruturas: Você pode usar esta técnica em casas, edifícios, navios e outras estruturas, gastando 8 Pontos de Poder.",
+     "Áreas: Você pode usar esta técnica em grandes terrenos e pequenas ilhas, gastando 20 Pontos de Poder."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Storm Call",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 10,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 6 metros, Esfera",
+    "req": "Uo-Uo no Mi: Model Seiryu, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Como nas lendas, a presença de um dragão atrai tempestades, cobrindo o céu com nuvens negras carregadas e fazendo trovões ecoarem pelos céus. Essas condições permanecem mesmo após o término da técnica.",
+     "Enquanto esta técnica durar, sempre que você usar uma Técnica de Combate que tenha a Uo-Uo no Mi: Model Seiryu como requisito, raios descem do céu sobre todas as criaturas hostis dentro da área da técnica. Cada uma delas deve ser bem-sucedida em uma Salvaguarda de Destreza ou sofrerá 4d6 de dano Elétrico."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Estágio Desperto",
+    "p": [
+     "A partir do 16º nível e cumprindo os requisitos do Capítulo 6 do Livro do Jogador, usando uma ação bônus, para entrar no “Estágio Desperto” (nenhuma ação é necessária para sair do estágio), o usuário recebe novos Points e benefícios. Como padrão, estar nesse estágio é considerado como estar na forma híbrida, podendo alterar entre os Points normalmente.",
+     "O usuário consegue tirar o máximo proveito de suas capacidades nesse estágio, recebendo as seguintes características:",
+     "Liberação Cansativa: Enquanto estiver nesse estágio, é consumido 1 PP ao final de cada turno. Sempre será consumido ao menos 1 PP, mesmo que o usuário entre e saia deste estágio antes de terminar o turno. Ao chegar a 0 PP, esse estágio é encerrado.",
+     "Manifestação de Poder Extra: Durante o estágio desperto, o usuário se beneficia de uma segunda Manifestação de Poder criada pelo jogador.",
+     "Ímpeto Desperto: Enquanto no Estágio Desperto, ao usar uma Técnica de Combate da sua Akuma no Mi, que cause dano diretamente contra uma criatura, e tenha como requisito uma “Ação Poderosa”, você pode fazer uma jogada de ataque (comum) contra a criatura alvo da Técnica, como parte dessa mesma ação poderosa.",
+     "Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo (acumulativo com a característica “Ímpeto Antecipado”, do Haki da Observação).",
+     "Auge Físico: Enquanto no Estágio Desperto, os valores dos seus atributos de Força, Destreza e Constituição passam a ser 30. Além disso, você se beneficia de características que exijam a forma animal e a híbrida.",
+     "Recuperação Monstruosa: Enquanto no Estágio Desperto, sempre que você cair a 0 Pontos de Vida e não morrer, você pode jogar 1d20. Em um resultado igual a 10 ou maior, você recupera um terço dos seus Pontos de Vida totais (arredondado para baixo). Ao ser bem-sucedido nesse teste, cada teste subsequente aumenta em +1 o valor mínimo para um sucesso e aumenta o custo de +1 PP na característica “Liberação Cansativa”.",
+     "Efeito Variável: Ao entrar no Estágio desperto, você escolhe um dos efeitos presentes no “Despertar Aprimorador” ou “Despertar Transmutador”, presente nas Logia e Paramecia. Você pode escolher um novo efeito após terminar um descanso curto ou longo.",
+     "Novo Patamar: Enquanto no Estágio Desperto, você recebe e pode executar Técnicas de 6º e 7º grau (ou escolher pegar Points qualquer), respectivamente no 16º e 20º nível. Além disso, recebe um “Traço Específico” ou “Traço Ancestral” extra."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Despertar Aprimorador",
+    "p": [
+     "Ao ativar o estágio desperto do fruto, o usuário altera suas próprias habilidades abrangendo os alvos afetados e formas de usar suas Técnicas, tanto em versatilidade quanto em poder. Desta forma ele recebe as seguintes habilidades:",
+     "Corpo Aprimorado: Durante o estágio desperto, aumenta em 10 o máximo de Pontos de Poder; em 50 o máximo de Pontos de Vida e em +1 a Classe de Resistência.",
+     "Transformação Sustentável: Ao usar uma Técnica de Combate da sua Akuma no Mi, que não tenha o “Estágio Desperto” como requisito, você reduz o custo de Pontos de Poder da Técnica em um número igual à metade do grau da Técnica utilizada (arredondado para baixo e mínimo de 1 PP de custo). Por exemplo, uma Técnica de 5º grau reduz em 2 o seu custo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Despertar Transmutador",
+    "p": [
+     "Ao ativar o estágio desperto do fruto, o usuário com despertar transmutador começa a afetar toda a área ao seu redor. Desta forma ele recebe as seguintes características:",
+     "Técnicas Abrangentes: Ao realizar uma Técnica da sua Akuma no Mi, o usuário pode escolher receber vantagem em sua jogada de ataque (Técnicas) ou causar desvantagem em uma Salvaguarda que a Técnica impor.",
+     "Área Afetada: O usuário transforma uma área de esfera a até 9 metros dele, com as propriedades do seu fruto (no caso de objetos, chão, parede ou estrutura você consegue afetar uma espessura de área de 1,5 metro). Você é o centro desta área, fazendo com ela se mova conforme você se move. Ao utilizar qualquer Técnica, você pode utilizar um dos seguintes efeitos:",
+     "Execução Espacial: Você pode escolher um ponto dentro da “Área Afetada” e conjurar uma Técnica qualquer da sua Akuma no Mi, como se você estivesse presente no local escolhido.",
+     "Transformação Ofensiva: Cada criatura, à sua escolha dentro da “Área Afetada”, deve passar em uma Salvaguarda à escolha do Narrador, com CD igual das suas Técnicas, para não receberem 5d8 de dano (tipo de dano de acordo com as características da sua Akuma no Mi).",
+     "Transformação Defensiva: Todas as criaturas, à sua escolha dentro da “Área Afetada”, recebem um bônus de +3 na Classe de Resistência até o final do turno de cada criatura.",
+     "Transformação Variada: Cada criatura, à sua escolha dentro da “Área Afetada”, deve passar em uma Salvaguarda à escolha do Narrador, com CD igual das suas Técnicas, para não receber uma condição ou efeito       4 (a condição ou efeito escolhida deve poder ser causada com suas Técnicas de Akuma no Mi e custar 3 PP ou menos). Esses efeitos podem ser usados uma quantidade de vezes igual ao seu Bônus de Proficiência e você recupera todos os seus usos ao término de um descanso longo."
+    ]
+   }
+  ],
+  "ideia": [
+   "Uma Zoan Mítica que transforma o usuário num dragão azul do Oriente: comprido como uma serpente e grande como um navio de guerra.",
+   "Voa juntando nuvens embaixo do corpo, cria tornados e lâminas de vento e sopra fogo. Também tem a forma híbrida (meio gente, meio dragão) e a resistência absurda das Zoan."
+  ],
+  "naObra": "É a fruta de Kaido das Cem Feras, um dos Quatro Imperadores."
+ },
+ {
+  "id": "wara-wara",
+  "nome": "Wara-Wara no Mi",
+  "fruto": "Fruto da Palha",
+  "tipo": "Usuário Paramecia Avançado",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Warabide-To",
+     "2",
+     "2d10",
+     "Zombie Master",
+     "2"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Dark Curse",
+     "4",
+     "4d8",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "King Voodoo Doll",
+     "6",
+     "-",
+     "Goma no So",
+     "9"
+    ],
+    [
+     "9º",
+     "4º Grau",
+     "Vampire Doll",
+     "8",
+     "2d6",
+     "-",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Grau",
+     "Deathbringer",
+     "10",
+     "10d10",
+     "Straw Man",
+     "10"
+    ]
+   ],
+   "props": [
+    "Criação",
+    "Extracorporal",
+    "Manipulação"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Uso Alternativo: Desde o início, o usuário de Paramecia se acostuma a usar suas habilidades da forma mais criativa possível, conseguindo usar o mínimo esforço ou formas criativas para economizar suas energias. Sendo possível usar uma Técnica de qualquer grau ou Técnica Auxiliar sem gastar nenhum Ponto de Poder, desde que o requisito da duração seja “Instantânea”.",
+     "Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Voodoo Doll: Ao longo de 1 hora, você pode criar um pequeno boneco de palha (categoria de tamanho “Miúdo”) que se vincula a uma criatura. Para criar o vínculo, você deve usar uma ação bônus para colocar no boneco um fio de cabelo, parte da unha ou um pedaço de roupa dessa criatura. Esse vínculo dura 24 horas. Após esse período, o boneco se torna um objeto normal, e todo o processo deve ser realizado novamente.",
+     "Life Minus: Com uma ação bônus, você pode manter dentro do seu corpo uma quantidade de \"Voodoo Dolls\" igual ao seu modificador de Vontade + seu bônus de proficiência. Enquanto um boneco estiver dentro de você, ele não está sujeito à limitação de 24 horas de duração do vínculo.",
+     "Ao receber dano ou uma condição, você pode usar sua reação para transferir o efeito para uma criatura da qual possua um \"Voodoo Doll\" vinculado dentro do seu corpo. Se o ataque causar ambos, o dano e a condição são transferidos. Quando isso ocorre, o boneco é afetado e sai automaticamente do seu corpo, encerrando o vínculo.",
+     "A criatura vinculada ao \"Voodoo Doll\" recebe a mesma quantidade de dano, mas o tipo de dano se torna \"Verdadeiro\", e o local atingido é o mesmo em que você sofreu o ataque. Se o ataque atingir uma parte do corpo que a criatura vinculada não possua, o efeito não pode ser transferido, e você recebe o dano normalmente."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Requisito (Voodoo Doll)",
+    "p": [
+     "Alguns poderes da Wara-Wara no Mi dependem da preparação de bonecos de palha com seus poderes e da coleta de objetos pertencentes aos seus alvos.",
+     "Isso cria uma limitação significativa devido à necessidade de preparo, fazendo com que técnicas e manifestações que tenham esse requisito recebam uma redução de 3 Pontos de Poder no custo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Wara-Wara no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Warabide-To",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros, Linha",
+    "req": "Wara-Wara no Mi, Ação Poderosa",
+    "dano": "2d10 de dano Perfurante",
+    "comb": "Possível",
+    "desc": [
+     "Você cria um chicote de palha que surge do seu corpo ou de uma arma que esteja empunhando, afiado o suficiente para atravessar uma criatura que possa ver dentro da área da técnica, realizando uma jogada de ataque (Técnicas) corpo a corpo."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Dark Curse",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 4,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Wara-Wara no Mi, “Voodoo Doll”, Ação Poderosa",
+    "dano": "3d8 de dano Verdadeiro",
+    "comb": "Impossível",
+    "desc": [
+     "Você pode destruir um “Voodoo Doll” que já esteja vinculado para causar um grande dano à criatura vinculada a esse boneco. O alvo desta técnica deve fazer uma Salvaguarda de Vontade, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso.",
+     "Caso a criatura falhe na primeira Salvaguarda de Vontade, ela deve ser bem-sucedida em uma nova Salvaguarda de Constituição ou receberá a condição “Incapacitado” até o final do próximo turno dela."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "King Voodoo Doll",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Toque",
+    "req": "Wara-Wara no Mi, “Voodoo Doll”, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "No momento em que criar um “Voodoo Doll”, você pode usar esta técnica para transformá-lo temporariamente em um “King Voodoo Doll”. Quando você usa o “Life Minus” com esse boneco, ele não é destruído até que a criatura vinculada ao “King Voodoo Doll” morra ou até que a duração da técnica termine. Você pode ter apenas 1 “King Voodoo Doll” por vez."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Vampire Doll",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Até 1 minuto",
+    "alcance": "Pessoal",
+    "req": "Wara-Wara no Mi, “Voodoo Doll”, Ação Poderosa",
+    "dano": "2d6 de dano Verdadeiro",
+    "comb": "Impossível",
+    "desc": [
+     "Você escolhe um \"Voodoo Doll\" já vinculado a uma criatura para drenar lentamente sua vitalidade. Enquanto esta técnica estiver ativa, no início de cada um dos seus turnos, a criatura vinculada deve fazer uma Salvaguarda de Vontade, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso. Durante esse período, você recupera Pontos de Vida equivalentes ao dano causado, e o boneco é destruído ao final da duração."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Deathbringer",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 5,
+    "pp": 10,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Wara-Wara no Mi, “Straw Man”, Ação Poderosa",
+    "dano": "10d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Desde que você esteja com a técnica “Straw Man” ativa, você faz com que ele realize uma jogada de ataque (Técnicas) que causa um grande dano. Caso falhe em uma Salvaguarda de Força, uma criatura Grande ou menor é empurrada para um espaço desocupado a até 9 metros de distância.",
+     "Durante o empurrão, caso a criatura colida com um objeto ou uma estrutura com mais de 1,5 metro de raio, ela sofre 3d8 de dano adicional."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Zombie Master",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Até 1 minuto",
+    "alcance": "Toque",
+    "req": "Wara-Wara no Mi, “Voodoo Doll”, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Consumindo um “Voodoo Doll” que ainda não esteja vinculado a nenhuma criatura, você cria uma criatura feita de palha, de categoria de tamanho “Médio” e aparência medonha, que permanece enquanto a técnica durar.",
+     "Ela possui a mesma ordem de turno que você no combate e pode usar uma ação para “Atacar” (apenas 1 vez), “Ajuda”, “Usar um Objeto” ou “Agarrão”."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Zombieman",
+    "p": [
+     {
+      "tab": [
+       [
+        "Classe de Resistência (Base): 12",
+        "Pontos de Vida: 0",
+        "Deslocamento (Base): 9 metros"
+       ]
+      ]
+     },
+     "Valores de Atributos iguais aos seus (Apenas para propósitos de Testes de Atributo e Resistência)",
+     "Imortalidade Decadente: O Zombieman não morre ao chegar a 0 Pontos de Vida. Sempre que receber dano, ele deve ser bem-sucedido em uma Salvaguarda de Vontade CD 15 para não morrer. Você pode usar sua reação para transformar uma falha nessa Salvaguarda em um sucesso, apenas Características 1 vez por Zombieman.",
+     "Invulnerabilidade a Dano: Veneno.",
+     "Invulnerabilidade à Condição: Amedrontado, Enfeitiçado, Envenenado, Exausto e Paralisado.",
+     "Ataque (Base): Ataque Corpo-a-Corpo: +9 para atingir, alcance 1,5 metro, um alvo. Acerto: 12 Ataques (1d12+5) de dano."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Goma no So",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 8,
+    "duracao": "Até 1 minuto",
+    "alcance": "Pessoal",
+    "req": "Wara-Wara no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você cobre seu corpo de palha e assume uma aparência medonha. Enquanto a técnica durar, você recebe 6d10 Pontos de Vida temporários."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Straw Man",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 10,
+    "duracao": "Até 2 minutos",
+    "alcance": "Toque",
+    "req": "Wara-Wara no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você cria um boneco assustador de categoria de tamanho “Grande”, que pode realizar suas jogadas de ataque (comum) no seu lugar, como se você fosse o boneco. Ele possui as seguintes características:",
+     "As jogadas de ataque (comum) se tornam corpo a corpo, com alcance de até 6 metros, e causam 3d12 de dano Cortante ou Perfurante;",
+     "O valor da CR do “Straw Man” é igual à sua +2;",
+     "Usando sua reação, você pode movê-lo sob seu comando, e ele possui o mesmo deslocamento que você;",
+     "Ele não possui Pontos de Vida. Quando recebe dano, esse dano é transferido para você. Você ainda pode usar um “Voodoo Doll” ou um “King Voodoo Doll”, que estejam no seu corpo, para evitar sofrer o dano.",
+     "Mystical Fate Enquanto o “Straw Man” estiver ativo, você pode utilizar o destino para cumprir seus objetivos. Usando cartas de tarô, búzios, dados ou qualquer outro objeto capaz de interpretar o destino, você pode rolar um D6 e receber uma das seguintes características, de acordo com o resultado. O efeito pode ser executado pelo “Straw Man” ou por você, caso esteja usando a “Goma no So”. 1 - Azar de Outrem: O “Straw Man” ataca uma criatura aliada que esteja dentro do alcance. Caso não haja nenhuma dentro do alcance, ele não faz nada. 2 - Azar Seu: O “Straw Man” não faz nada. 3 - Perseguidor: O “Straw Man” aparece ao lado de um inimigo que você possa ver. 4 - Scary Eye: Uma criatura à sua escolha que você possa ver recebe a condição “Amedrontado” por 1 minuto. Ao final de cada um dos turnos dela, a criatura pode fazer uma Salvaguarda de Vontade, encerrando a condição sobre si em caso de sucesso. Ela realiza essa Salvaguarda com desvantagem enquanto você estiver na linha de visão dela. 5 - Ataques Extras: O “Straw Man” realiza 3 jogadas de ataque (comum) com pregos à distância (15 metros de alcance), causando 2d10 de dano Perfurante cada. 6 - Brutalidade Macabra: Com uma foice que surge do além, o “Straw Man” realiza uma jogada de ataque corpo a corpo que causa 8d10 de dano Cortante."
+    ],
+    "extra": []
+   }
+  ],
+  "ideia": [
+   "Uma Paramecia de palha. O usuário solta e molda palha do próprio corpo, chegando a virar um gigante de palha, e cria bonecos vodu ligados a uma pessoa com um fio de cabelo, uma unha ou um pedaço de roupa dela.",
+   "Com o boneco, machuca quem está ligado a ele, mesmo de longe. E o ferimento que ele recebe pode passar para as pessoas ligadas, como um escudo vivo."
+  ],
+  "naObra": "Basil Hawkins, “o Mago”, um dos Supernovas, que decide tudo pelas cartas de tarô."
+ },
+ {
+  "id": "yami-yami",
+  "nome": "Yami-Yami no Mi",
+  "fruto": "Fruto da Escuridão",
+  "tipo": "Usuário Logia Avançado",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Black",
+     "2",
+     "2d10",
+     "Fade to Black",
+     "2"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Liberation",
+     "1",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Fear of the Dark",
+     "6",
+     "-",
+     "Black Sabbath",
+     "8"
+    ],
+    [
+     "9º",
+     "4º Grau",
+     "Black Road",
+     "8",
+     "8d8",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Grau",
+     "Black Diamond",
+     "10",
+     "5d6",
+     "Black Hole",
+     "9"
+    ]
+   ],
+   "props": [
+    "Corporal",
+    "Criação",
+    "Espaço-Temporal",
+    "Manipulação"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Kurouzo: Com uma ação bônus, usando o poder gravitacional da escuridão em sua mão, você puxa para 1,5 metros de você (em um espaço desocupado) uma criatura Grande ou menor que possa ver a até 15 metros e que falhe em uma Salvaguarda de Força realizada com desvantagem.",
+     "A criatura alvo desta técnica recebe a condição “Agarrado”, e a próxima jogada de ataque (comum) corpo a corpo que você realizar contra ela recebe vantagem até o final do seu turno."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Heaven and Hell: Quando estiver em contato direto e prolongado com uma criatura (como um agarrão), ela fica impossibilitada de usar qualquer característica ou técnica proveniente de uma Akuma no Mi. Além disso, você se torna capaz de tocar e atingir normalmente usuários de Logia com jogadas de ataque (comum ou Técnicas) corpo a corpo desarmado, causando 2 dados de dano extra.",
+     "Em contrapartida, seu corpo também permanece em um estado constante de absorção, fazendo com que você sinta mais dor que o normal. Dessa forma, sempre que sofrer qualquer tipo de dano, o ataque causa 1 dado de dano extra.",
+     "Além disso, quando o ataque recebido também impuser uma Salvaguarda ou você estiver tentando manter sua concentração, pode escolher não sofrer o dado de dano extra. Ao fazer isso, você realiza a Salvaguarda com desvantagem (independentemente de você possuir vantagem no teste) ou perde automaticamente a concentração, respectivamente.",
+     "Into the Void: Na escuridão que você domina, existe um espaço especial e infinito chamado de “Vórtex Vazio”, capaz de absorver objetos, construções e até criaturas, enviando-os para esse domínio sem limites.",
+     "Dentro desse espaço, objetos, estruturas e criaturas sofrem constantemente a enorme pressão gerada pela força gravitacional da sua escuridão. No início de cada um dos seus turnos (ou a cada 6 segundos), tudo que estiver dentro desse espaço sofre 2d6 de dano Contundente, com dano dobrado contra estruturas, até que sejam reduzidas a escombros.",
+     "Criaturas que o Narrador determinar serem fortes demais para serem esmagadas pela força gravitacional da sua escuridão não sofrem dano por permanecerem dentro desse espaço. Além disso, sempre que você usar uma técnica da Yami-Yami no Mi, as criaturas dentro do espaço podem fazer uma Salvaguarda de Destreza para escapar da escuridão."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Yami-Yami no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Black",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Yami-Yami no Mi, Ação Poderosa",
+    "dano": "2d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Imbuindo seu ataque com trevas e criando uma absorção feroz, você realiza uma jogada de ataque (Técnicas) corpo a corpo potencializada pela força gravitacional da sua escuridão.",
+     "Alternativamente: Você pode usar sua ação bônus para absorver objetos Médios ou menores, que caibam em um cubo de até 3 metros, enviando-os para o Vórtex Vazio."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Liberation",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 1,
+    "duracao": "Instantâneo",
+    "alcance": "Até 15 metros, Cone",
+    "req": "Yami-Yami no Mi, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Possível",
+    "desc": [
+     "Criando um pilar de trevas acima do seu corpo, você libera uma grande quantidade de objetos que tenham sido absorvidos anteriormente pela sua escuridão.",
+     "Inicialmente, esta técnica não causa dano, sendo necessária a absorção de objetos pelo Vórtex Vazio. O dano desta técnica aumenta em 3d8 para cada vez que você tiver usado a forma alternativa da Técnica de Combate “Black”, ou em 12d8 ao utilizar a Técnica Auxiliar “Black Hole”. O dano máximo desta técnica é 18d8. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Fear of the Dark",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros, Linha",
+    "req": "Yami-Yami no Mi, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Você direciona a escuridão que exala do seu corpo contra uma única criatura Grande ou menor que possa ver e que esteja dentro do alcance da técnica. A criatura alvo deve ser bem-sucedida em uma Salvaguarda de Força para não ser imediatamente sugada para dentro do Vórtex Vazio e ficar aprisionada nele."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Black Road",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros, Linha",
+    "req": "Yami-Yami no Mi, Ação Poderosa",
+    "dano": "8d8 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Você direciona a escuridão liberada pelo seu corpo contra uma única criatura que possa ver e que esteja dentro do alcance da técnica, envolvendo-a em um pilar de escuridão e esmagando-a com pressão gravitacional. O alvo desta técnica deve fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Black Diamond",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 5,
+    "pp": 10,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 33 metros, Linha",
+    "req": "Yami-Yami no Mi, Ação Poderosa",
+    "dano": "5d6 de dano de Concussão",
+    "comb": "Impossível",
+    "desc": [
+     "Você usa o poder da escuridão para criar um buraco negro do tamanho de uma esfera de 9 metros de raio, em um ponto de origem à sua escolha dentro do alcance da técnica. Enquanto a técnica durar, você pode usar sua ação para mover o buraco negro em até 9 metros em qualquer direção. O buraco negro suga quaisquer objetos Médios ou menores que não estejam presos, sendo vestidos ou carregados por alguém.",
+     "Uma criatura deve realizar uma Salvaguarda de Força na primeira vez que entrar no buraco negro, quando o buraco negro entrar no espaço dela, incluindo no momento em que ele surgir, e sempre que iniciar o turno dentro dele. A criatura sofre todo o dano em caso de falha, ou metade do dano em caso de sucesso. A técnica dura até o fim de sua duração ou até você decidir encerrá-la, sem necessidade de uma ação.",
+     "Além disso, uma criatura Grande ou menor que falhar na primeira Salvaguarda de Força deve ser bem-sucedida em uma nova Salvaguarda de Força ou receberá a condição “Impedido” até o início do próximo turno dela. Quando uma criatura iniciar o turno impedida pelo buraco negro, ela é puxada 3 metros em direção ao centro.",
+     "Uma criatura impedida se move junto com o buraco negro e cai quando a técnica termina. Ela pode usar uma ação para realizar uma Salvaguarda de Força. Em caso de sucesso, deixa de estar impedida pelo buraco negro."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Fade to Black",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Até 3 metros, Esfera",
+    "req": "Yami-Yami no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Usando o poder da escuridão, você absorve toda a luz presente no ambiente. Enquanto a técnica durar, tudo ao seu redor dentro do alcance da técnica fica completamente escuro, impossibilitando a visão de qualquer criatura que dependa dela. Essa redoma de escuridão tem você como centro e se move junto com você. Você também não é capaz de enxergar, mas consegue sentir tudo que esteja dentro da redoma de escuridão, não sofrendo qualquer penalidade por não poder ver."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Black Sabbath",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 8,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 6 metros, Esfera",
+    "req": "Yami-Yami no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Sua escuridão interfere na força gravitacional da área ao seu redor, criando uma forte pressão sobre tudo que estiver dentro dela. Essa área gravitacional tem você como centro e se move junto com você. Enquanto a técnica durar, você recebe vantagem em suas jogadas de ataque (comum ou Técnicas) corpo a corpo, e todas as Salvaguardas contra as técnicas da Yami-Yami no Mi recebem desvantagem."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Black Hole",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 9,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Até 6 metros de raio e 30 centímetros de altura, Cilindro",
+    "req": "Yami-Yami no Mi, Ação Poderosa",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Ao encostar no chão, você libera uma onda negra que se espalha por toda a superfície dentro da área da técnica e começa a absorver tudo que estiver em contato com ela. Estruturas e construções se contorcem, quebram e são comprimidas pela força de absorção do buraco negro, sendo transformadas em destroços. Toda criatura à sua escolha que estiver dentro da área da técnica ou iniciar o turno dentro dela recebe a condição “Impedido”.",
+     "Enquanto a técnica estiver ativa, toda criatura à sua escolha dentro da área deve fazer uma Salvaguarda de Força. Sempre que falhar, ela é absorvida 1 metro pela escuridão. Em caso de sucesso, sobe 1 metro. Se obtiver sucesso estando a menos de 1 metro dentro da escuridão, ela deixa de ser absorvida e encerra a condição “Impedido” até o início do próximo turno dela. Para cada metro em que estiver imersa na escuridão, a Classe de Dificuldade da Salvaguarda de Força aumenta em +1.",
+     "Quando a técnica é encerrada, todas as criaturas que estiverem totalmente submersas na escuridão são absorvidas. Caso a técnica seja encerrada antes que uma criatura seja completamente absorvida, ela é expelida e aparece no mesmo local em que estava sendo absorvida.",
+     "Para manter esta técnica, no início de cada um dos seus turnos, você perde seu deslocamento e deve usar sua ação. Nenhuma ação é necessária para encerrar a técnica."
+    ],
+    "extra": []
+   }
+  ],
+  "ideia": [
+   "Uma Logia da escuridão, diferente de todas as outras: a escuridão funciona como uma gravidade sem fim, que puxa e engole tudo (gente, prédios e até ataques) e pode soltar de novo.",
+   "Segurando alguém que comeu Akuma no Mi, o usuário anula o poder dessa pessoa. O preço: o corpo não fica intangível como o de outras Logias e sente mais dor do que o normal."
+  ],
+  "naObra": "Marshall D. Teach, o Barba Negra, que matou um companheiro do próprio bando para ficar com ela."
+ },
+ {
+  "id": "pika-pika",
+  "nome": "Pika-Pika no Mi",
+  "fruto": "Fruto da Luz",
+  "tipo": "Usuário Logia Avançado",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Hikari No Koken",
+     "2",
+     "2d10",
+     "Yata No Kagami",
+     "2"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Shinbatsu No Kobo",
+     "4",
+     "2d8",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Shunpo",
+     "6",
+     "3d10",
+     "Hikari Bunshin",
+     "6"
+    ],
+    [
+     "9º",
+     "4º Grau",
+     "Ama No Iwato",
+     "8",
+     "8d8",
+     "-",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Grau",
+     "Yasakani No Magatama",
+     "10",
+     "5d6",
+     "Ama no Murakumo",
+     "10"
+    ]
+   ],
+   "props": [
+    "Corporal",
+    "Criação",
+    "Manipulação"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Corpo Elemental: Desde o 1º nível de personagem como usuário de uma Akuma no Mi do tipo Logia — ou imediatamente após consumir o fruto — o personagem recebe uma Técnica Auxiliar adicional, composta exclusivamente pelas características do efeito “Power Up”, podendo modificá-la sempre que aumentar 1 nível de personagem.",
+     "Além disso, seu corpo passa a estar permanentemente transformado no elemento representado pelo fruto, concedendo-lhe a característica “Intangibilidade”, descrita a seguir:"
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Intangibilidade",
+    "p": [
+     "O corpo do usuário de uma Akuma no Mi do tipo Logia se transforma no elemento do fruto consumido. Dessa forma, ele não pode ser tocado por ataques normais, inclusive aqueles que ignoram Resistência ou Invulnerabilidade, exceto se forem:",
+     "Fortalecidos pelo Haki do Armamento;",
+     "Realizados com Kairoseki;",
+     "Desferidos por um inimigo natural do elemento (definido pelo Narrador).",
+     "O controle total dessa habilidade só é alcançado a partir do 6º nível de personagem. Antes disso, você deve ativar a Intangibilidade como uma reação, obtendo os mesmos efeitos defensivos até o início do seu próximo turno.",
+     "Você pode usar essa reação um número de vezes igual ao seu nível de personagem, recuperando todos os usos ao final de um descanso curto ou longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Temperatura Extrema: Sempre que você usar uma técnica da Pika-Pika no Mi, o dano de Energia recebe as seguintes características:",
+     "Ignora Resistências e Invulnerabilidades, mesmo quando proveniente do Haki do Armamento;",
+     "Não pode ser reduzido por efeitos de “Contenção de Dano” com alcance “Pessoal”;",
+     "Não pode ter o dano transferido para Pontos de Vida temporários;",
+     "O valor dos dados do dano desse tipo de dano sempre causa, no mínimo, metade do valor total de dano.",
+     "Potencialização Elemental: Sempre que você usar uma técnica da Akuma no Mi, você pode usar sua ação bônus e escolher um dos seguintes efeitos:",
+     "Caso a Técnica cause dano, você pode impor uma condição (condizente com o elemento do fruto, que custe até 2 PP) em até 3 criaturas (à sua escolha) que não passem em uma Salvaguarda de Constituição, desde que tenham falhado numa primeira Salvaguarda ou que tenham sido atingidas por uma jogada de ataque (Técnicas);",
+     "Caso a Técnica tenha como alcance “Cone”, aumenta sua área em 6 metros;",
+     "Caso a Técnica tenha como alcance “Esfera” ou “Cilindro”, aumenta sua área em 3 metros;",
+     "Caso a Técnica tenha como alcance “Linha”, aumenta sua distância em 12 metros de comprimento ou 1,5 metro de largura;",
+     "Caso a Técnica cause dano, você pode aumentar em um dado o dano da Técnica."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Pika-Pika no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Hikari No Koken",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Pika-Pika no Mi, Ação Poderosa",
+    "dano": "2d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Você realiza um movimento breve em uma velocidade humanamente impossível, gerando uma força descomunal, e executa uma jogada de ataque (Técnicas) corpo a corpo contra uma criatura.",
+     "Alternativamente: Você se concentra em criar uma força de repulsão. Caso falhe em uma Salvaguarda de Força, uma criatura Grande ou menor é empurrada para um espaço desocupado a até 6 metros de distância. Durante o empurrão, caso a criatura colida com um objeto ou uma estrutura com mais de 1,5 metro de raio, ela sofre 2d8 de dano adicional."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Shinbatsu No Kobo",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 4,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros de comprimento e 1,5 metros de largura, Linha",
+    "req": "Pika-Pika no Mi, Ação Poderosa",
+    "dano": "2d8 de dano de Energia",
+    "comb": "Possível",
+    "desc": [
+     "Você transforma seu corpo em luz e se move em alta velocidade por um curto período, reaparecendo em um espaço desocupado à sua escolha dentro do alcance da técnica e causando dano a todas as criaturas que estiverem no seu caminho. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Shunpo",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Até o início do seu próximo turno",
+    "alcance": "Até 21 metros, Linha",
+    "req": "Pika-Pika no Mi, Reação",
+    "dano": "3d10 de dano de Energia",
+    "comb": "Impossível",
+    "desc": [
+     "Ao ser alvo de uma jogada de ataque (comum ou Técnicas), antes de saber se foi atingido, você se transforma em um feixe de laser e se move em uma velocidade impressionante. Nesse estado, você pode atacar imediatamente a criatura que provocou sua reação (desde que esteja dentro do alcance da técnica), realizando uma jogada de ataque (Técnicas) corpo a corpo.",
+     "Enquanto permanecer nessa forma, você não pode ser alvo de ataques até o final da técnica. Ao término dela, você pode escolher retornar ao ponto em que estava antes da ativação ou permanecer a 1,5 metro do alvo."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Ama No Iwato",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Instantâneo",
+    "alcance": "Até 27 metros de comprimento e 1,5 metros de largura, Linha",
+    "req": "Pika-Pika no Mi, Ação Poderosa",
+    "dano": "8d8 de dano de Energia",
+    "comb": "Possível",
+    "desc": [
+     "Com as duas mãos juntas, você cria um poderoso laser que destrói tudo dentro de uma área controlada. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Yasakani No Magatama",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 5,
+    "pp": 10,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 9 metros, Emanação",
+    "req": "Pika-Pika no Mi, Ação Poderosa",
+    "dano": "5d6 de dano de Energia",
+    "comb": "Impossível",
+    "desc": [
+     "Você se transforma em um grande feixe de luz que paira no ar. Nesta forma, seu corpo se torna composto por partículas de luz que se movimentam em alta velocidade, fazendo com que você não possa ser atingido nem mesmo por ataques revestidos com Haki do Armamento. Além disso, você fica “Impedido” e “Incapacitado”.",
+     "Nesta forma de feixe, você dispara incontáveis raios de luz contra todas as criaturas próximas, tendo você como centro da área da técnica. Enquanto a técnica durar, no início de cada um dos seus turnos, todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso. A técnica dura até o fim de sua duração ou até você decidir encerrá-la, sem necessidade de uma ação."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Yata No Kagami",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros, Linha",
+    "req": "Pika-Pika no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você lança um feixe de luz em linha reta, que se reflete nas superfícies que atinge, possibilitando novos ângulos para alcançar seu destino. Sempre que o feixe de luz for refletido por uma superfície, você pode escolher uma nova linha reta para ele seguir. Porém, o comprimento total do trajeto não pode ultrapassar 27 metros. Quando a luz atinge o ponto desejado, você se transporta em alta velocidade através de partículas de luz, surgindo em um espaço à sua escolha que possa ver dentro do alcance da técnica.",
+     "Ao usar esta técnica, você não provoca reações de nenhum tipo, mesmo aquelas que ignorem esse tipo de característica, como “Ataque de Oportunidade Superior”."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Hikari Bunshin",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 6,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 6 metros de raio, Esfera",
+    "req": "Pika-Pika no Mi, Reação",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você cria vários clones de luz que se movem rapidamente dentro da área da técnica. Enquanto estiver dentro dessa área, sempre que uma criatura tentar atacar você, ela deve rolar 1d6. Se o resultado não for 5 ou 6, o ataque atinge um de seus clones em vez de você.",
+     "Além disso, você recebe vantagem em todas as Salvaguardas de Destreza contra efeitos de técnicas. Caso saia da área, a técnica é encerrada imediatamente."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Ama no Murakumo",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 10,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Pessoal",
+    "req": "Pika-Pika no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você cria uma espada de luz (daito katana) que brilha como o sol e corta como um laser. Enquanto a Técnica durar, todas as suas jogadas de ataque (comum) corpo a corpo com essa arma causam 4d8 de dano de Energia.",
+     "Além disso, a primeira jogada de ataque (comum) realizada em cada turno com essa espada recebe margem de acerto crítico 18-19 e causa 2d10 de dano de Energia adicional. Enquanto esta Técnica durar, você deve consumir 2 Pontos de Poder ao final de cada turno ou ela será encerrada. Encerrar a Técnica não exige nenhuma ação."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Amaterasu",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 9,
+    "duracao": "Até 1 minuto",
+    "alcance": "Pessoal",
+    "req": "Pika-Pika no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Com um grande domínio de seus poderes, você mantém seu corpo em uma forma brilhosa que garante a você uma parcela da velocidade da luz. Enquanto a técnica durar, você recebe as seguintes características:",
+     "Criaturas têm desvantagem em Salvaguardas contra Técnicas que possuam a “Pika-Pika no Mi” como requisito;",
+     "Sua categoria de tamanho aumenta em 1 (Até Enorme);",
+     "Técnicas de Combate, que tenham duração “Instantâneo”, recebem 5 dados de dano extra, limitado pelo mesmo valor do grau da Técnica (uma Técnica de 1º Grau só pode ter o aumento de 1 dado extra, por exemplo). Ao final da Técnica, ela só poderá ser usada novamente ao término de um descanso curto ou longo."
+    ],
+    "extra": [],
+    "tag": "Aspecto Inato"
+   }
+  ],
+  "ideia": [
+   "Uma Logia da luz. O usuário vira luz e se move na velocidade dela, dispara raios laser dos dedos, chuta com a força de um feixe de luz e cria uma espada de luz.",
+   "É uma das frutas mais rápidas e destrutivas que existem. Golpes comuns atravessam o corpo dele sem ferir."
+  ],
+  "naObra": "Borsalino, o Almirante Kizaru, da Marinha."
+ },
+ {
+  "id": "zou-zou-mammoth",
+  "nome": "Zou-Zou no Mi: Model Mammoth",
+  "fruto": "Fruto do Elefante: Modelo Mamute",
+  "tipo": "Usuário Zoan Ancestral Desperto",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Point",
+    "Points",
+    "PP",
+    "Dano"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Point",
+     "Arm Point",
+     "2",
+     "2d10"
+    ],
+    [
+     "3º",
+     "2º Point",
+     "Heavy Point",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Point",
+     "Trunk Point",
+     "6",
+     "3d10"
+    ],
+    [
+     "9º",
+     "4º Point",
+     "Tusk Point",
+     "8",
+     "8d8"
+    ],
+    [
+     "12º",
+     "5º Point",
+     "Guard Point",
+     "6",
+     "-"
+    ]
+   ],
+   "props": [
+    "Corporal"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Vigor Animalesco: A modificação corporal, recebida pelos usuários das Zoan, garante um controle da vitalidade inimaginável. Desse modo, o usuário consegue recuperar Pontos de Vida em um valor igual a 20 + o nível de Personagem ou 1 Nível de Exaustão (nenhuma ação é necessária). Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Comuns",
+    "p": [
+     "Especialidade Animal: Quando na forma animal ou híbrida, você recebe o dobro do seu bônus de proficiência na perícia Atletismo.",
+     "Habilidade Animal: Quando na forma animal ou híbrida, você recebe proficiência em uma Perícia. Você pode escolher entre Atletismo, Intimidação e Sobrevivência.",
+     "Andar no Gelo: Quando na forma animal ou híbrida, você pode se mover e escalar superfícies congeladas sem precisar realizar um Teste de Atributo. Além disso, terreno difícil composto por gelo ou neve não custa deslocamento extra para você."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Específicos",
+    "p": [
+     "Saúde Animal: Em qualquer forma, você pode escolher recuperar todos os Dados de Vida ao terminar um descanso longo. Essa característica não poderá ser usada novamente até o término de 1+1d4 descansos longos.",
+     "Poder de Tração: Quando na forma animal, você recebe vantagem em Testes de Atributo e Salvaguarda de Força. Além disso, sua capacidade de erguer e carregar peso dobra."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Ancestrais",
+    "p": [
+     "Animal Grande: Quando na forma animal, a sua categoria de tamanho se torna Grande, seu alcance aumenta em 1,5 metro e você recebe desvantagem em Testes de Atributo de Destreza (Furtividade).",
+     "Criatura Robusta: Em qualquer forma, o seu valor máximo de Pontos de Vida aumenta em 20.",
+     "Pele Resistente: Quando na forma animal ou híbrida, você recebe resistência em um tipo de dano à sua escolha entre Contundente, Cortante ou Perfurante.",
+     "Recuperação Acelerada: Em qualquer forma, quando você cair a 0 Pontos de Vida e não morrer, após 30 minutos, você pode recobrar a consciência usando todos os seus Dados de Vida disponíveis e mais 3 adicionais, para recuperar seus Pontos de Vida."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Points",
+    "p": [
+     "Possui as formas “Heavy Point”, “Arm Point”, “Tail Point”, “Claw Point” e “Guard Point”, suas características e benefícios são recebidas de acordo com a regras do Capítulo 6."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Arm Point",
+    "p": [
+     "Uma transformação possível para qualquer usuário de Zoan. Altera a forma dos membros superiores ou inferiores, aumentando seus músculos e dando a eles maior força física.",
+     "Força Animal (Traço Realçado): Quando na forma híbrida, sua força cresce e seus ataques corpo a corpo desarmados são substituídos de acordo com a tabela “Força Animal”. O dano pode ser Contundente, cortante ou perfurante, de acordo com o animal e o tipo de ataque."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Força Animal",
+    "p": [
+     {
+      "tab": [
+       [
+        "Nível",
+        "Ataque Desarmado",
+        "Nível",
+        "Ataque Desarmado"
+       ],
+       [
+        "1º ao 5º",
+        "1d6",
+        "11º ao 15º",
+        "1d10"
+       ],
+       [
+        "6º ao 10º",
+        "1d8",
+        "16º ao 20º",
+        "1d12"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Arm Point: Heavy Gong",
+    "nota": "Pode ser executada a partir do 1º nível",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Zou-Zou no Mi: Model Mammoth, Ação Poderosa",
+    "dano": "2d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Você aumenta a força dos seus braços para realizar uma poderosa jogada de ataque (Técnicas) corpo a corpo contra uma criatura."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Heavy Point",
+    "p": [
+     "Exclusivo para animais de médio e grande porte, apresenta um grande crescimento da massa corporal, estatura e peso, que aumenta a força e a resistência do usuário.",
+     "Físico Animalesco (Traço Realçado): Em qualquer forma, o usuário modifica seu corpo permanentemente, ganhando músculos mais resistentes e uma constituição acima de qualquer humano comum. Seus Pontos de Vida ganhos pelo “Estilo de Combate” (modificador de Constituição incluso) e Espécie são alterados e substituídos (outras características que adicionem Pontos de Vida são somadas normalmente), de acordo com a tabela “Físico Animalesco”, independentemente da forma em que esteja ou do “Point” que esteja usando."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Físico Animalesco",
+    "p": [
+     {
+      "tab": [
+       [
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida"
+       ],
+       [
+        "1º",
+        "42",
+        "6º",
+        "142",
+        "11º",
+        "242",
+        "16º",
+        "342"
+       ],
+       [
+        "2º",
+        "64",
+        "7º",
+        "164",
+        "12º",
+        "264",
+        "17º",
+        "364"
+       ],
+       [
+        "3º",
+        "86",
+        "8º",
+        "186",
+        "13º",
+        "286",
+        "18º",
+        "386"
+       ],
+       [
+        "4º",
+        "103",
+        "9º",
+        "203",
+        "14º",
+        "303",
+        "19º",
+        "403"
+       ],
+       [
+        "5º",
+        "120",
+        "10º",
+        "220",
+        "15º",
+        "320",
+        "20º",
+        "420"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Trunk Point",
+    "p": [
+     "Uma transformação possível apenas para usuários de animais que possuem tromba. Aumentando a força, tamanho e controle da tromba do animal ao máximo.",
+     "Arma de Tromba (Traço Aprimorado): Quando na forma híbrida ou animal, ao realizar suas técnicas, quando você usar sua tromba para executar o ataque, aumente em 2 dados o dano a técnica."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Trunk Point: Bigan",
+    "nota": "Pode ser executada a partir do 6º nível",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Zou-Zou no Mi: Model Mammoth, Ação Poderosa",
+    "dano": "3d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Você realiza uma estocada com sua tromba em uma jogada de ataque (Técnicas) corpo-a-corpo contra uma criatura. O impacto empurra a criatura Grande ou menor para um espaço desocupado a até 9 metros de distância dela, caso ela não passe em uma Salvaguarda de Força.",
+     "Durante o empurrão, se a criatura bater em um objeto ou estrutura com mais de 1,5 metro de raio, ela receberá 3d8 de dano extra."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Tusk Point",
+    "p": [
+     "Uma transformação possível apenas para usuários de animais que possuem presas. Aumentando a dureza, tamanho e alcance das presas do animal ao máximo.",
+     "Presas Tornado (Traço Aprimorado): Quando na forma híbrida ou animal, ao fazer uma jogada de ataque (comum) corpo a corpo desarmado, o seu alcance se torna até 3 metros e você pode escolher duas criaturas que estejam a até 3 metros uma da outra para sofrer a mesma jogada de ataque."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Tusk Point: Stampede",
+    "nota": "Pode ser executada a partir do 9º nível",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros de comprimento e 1,5 metros de largura",
+    "req": "Zou-Zou no Mi: Model Mammoth, Ação Poderosa",
+    "dano": "8d8 de dano Perfurante",
+    "comb": "Impossível",
+    "desc": [
+     "Você se move velozmente pelo espaço dentro do alcance da técnica, usando suas poderosas presas como arma, causando dano em todas as criaturas que estiverem no caminho que você passar. Toda a criatura dentro da área da técnica deve fazer uma Salvaguarda de Destreza. Sofrendo todo o dano se falhar ou metade desse dano se obtiver sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Guard Point",
+    "p": [
+     "Exclusivo para animais com pelugem, altera sua forma física, aumentando em grande quantidade e tamanho seus pelos, para garantir mais proteção."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Guard Point: Heavy Guard",
+    "nota": "Pode ser executada a partir do 3º nível",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 4,
+    "duracao": "Até o início do seu próximo turno",
+    "alcance": "Pessoal",
+    "req": "Zou-Zou no Mi: Model Mammoth, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Em qualquer forma, ao receber danos, você pode usar sua reação para aumentar sua Classe de Resistência em +1 e diminuir o dano sofrido até o fim da duração da Técnica em 4d8. <Heavy Defense> No 12º nível, usando sua reação, você pode usar essa Técnica como uma Técnica de 5º Grau, para aumentar sua Classe de Resistência em +3 e diminuir o dano sofrido até o fim da duração da Técnica em 8d8 e custa 10 PP."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Estágio Desperto",
+    "p": [
+     "Usando uma ação bônus, para entrar no “Estágio Desperto” (nenhuma ação é necessária para sair do estágio), o usuário recebe novos benefícios. Como padrão, estar nesse estágio é considerado como estar na forma híbrida, podendo alterar entre os Points normalmente.",
+     "O usuário consegue tirar o máximo proveito de suas capacidades nesse estágio, recebendo as seguintes características:",
+     "Liberação Cansativa: Enquanto estiver nesse estágio, é consumido 1 PP ao final de cada turno. Sempre será consumido ao menos 1 PP, mesmo que o usuário entre e saia deste estágio antes de terminar o turno. Ao chegar a 0 PP, esse estágio é encerrado.",
+     "Explosão de Poder: Enquanto no Estágio Desperto, o usuário pode escolher recuperar 10 Pontos de Poder. Essa característica não poderá ser usada novamente até o término de um descanso longo.",
+     "Ímpeto Desperto: Enquanto no Estágio Desperto, ao usar uma Técnica de Combate da sua Akuma no Mi, que cause dano diretamente contra uma criatura, e tenha como requisito uma “Ação Poderosa”, você pode fazer uma jogada de ataque (comum) contra a criatura alvo da Técnica, como parte dessa mesma ação poderosa.",
+     "Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo (acumulativo com a característica “Ímpeto Antecipado”, do Haki da Observação).",
+     "Força Bestial: O seu ataque corpo a corpo desarmado se torna 3d6 de dano Contundente.",
+     "Auge Físico: Enquanto no Estágio Desperto, os valores dos seus atributos de Força, Destreza e Constituição passam a ser 30. Além disso, você se beneficia de características que exijam a forma animal e a híbrida.",
+     "Recuperação Monstruosa: Enquanto no Estágio Desperto, sempre que você cair a 0 Pontos de Vida e não morrer, você pode jogar 1d20. Em um resultado igual a 10 ou maior, você recupera metade dos seus Pontos de Vida totais (arredondado para baixo). Ao ser bem-sucedido nesse teste, cada teste subsequente aumenta em +1 o valor mínimo para um sucesso e aumenta o custo de +1 PP na característica “Liberação Cansativa”."
+    ]
+   }
+  ],
+  "ideia": [
+   "Uma Zoan Ancestral que transforma o usuário num mamute, o elefante peludo da era antiga.",
+   "Dá força bruta e resistência enormes, presas e tromba poderosas, e uma recuperação muito rápida, típica das Zoan Ancestrais."
+  ],
+  "naObra": "Jack, “a Seca”, um dos comandantes mais fortes do bando de Kaido."
+ },
+ {
+  "id": "suke-suke",
+  "nome": "Suke-Suke no Mi",
+  "fruto": "Fruto da Invisibilidade",
+  "tipo": "Usuário Paramecia Simples",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Abismo Invisível",
+     "2",
+     "-",
+     "-"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Kaijin no Te",
+     "4",
+     "3d10",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Aliado Invisível",
+     "6",
+     "-",
+     "Invisibilidade Inexplicável",
+     "9"
+    ]
+   ],
+   "props": [
+    "Corporal",
+    "Manipulação"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Uso Alternativo: Desde o início, o usuário de Paramecia se acostuma a usar suas habilidades da forma mais criativa possível, conseguindo usar o mínimo esforço ou formas criativas para economizar suas energias. Sendo possível usar uma Técnica de qualquer grau ou Técnica Auxiliar sem gastar nenhum Ponto de Poder, desde que o requisito da duração seja “Instantânea”.",
+     "Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Skating: Com uma ação bônus você consegue se tornar invisível até o final do seu próximo turno, porém, ao receber dano, a invisibilidade se desfaz.",
+     "Ao encostar em uma criatura ou objeto (Grande ou menor), você pode compartilhar sua invisibilidade com uma criatura ou objeto, enquanto vocês estiverem em contato."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Suke-Suke no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Abismo Invisível",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Até 1 hora, Concentração",
+    "alcance": "Até 9 metros de raio e 1,5 metros de altura, Cilindro",
+    "req": "Suke-Suke no Mi, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Você toca no chão e deixa partes dele invisíveis, criando uma ilusão de abismos e ocultando pedras e objetos, fazendo com que criaturas (que dependam da visão) não consigam se movimentar sem hesitações, perdendo metade do seu deslocamento normal."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Kaijin no Te",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 4,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Suke-Suke no Mi, Ação Poderosa",
+    "dano": "3d10 de dano Contundente, Cortante ou Perfurante.",
+    "comb": "Possível",
+    "desc": [
+     "Transitando entre visível e invisível, você realiza uma série de golpes inesperados contra uma criatura, em uma jogada de ataque (Técnicas) corpo a corpo, com margem de acerto 19-20."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Aliado Invisível",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Até 1 minuto",
+    "alcance": "Toque",
+    "req": "Suke-Suke no Mi, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Uma criatura que você toque se torna invisível, enquanto a técnica durar (mesmo não estando em contato direto com você). A invisibilidade se encerra caso a criatura afetada receba qualquer dano. Se a criatura executar uma jogada de ataque (comum) ou técnica qualquer, a invisibilidade se encerra logos após."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Invisibilidade Inexplicável",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 9,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Pessoal",
+    "req": "Suke-Suke no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Enquanto essa técnica durar, você consegue se manter invisível e imperceptível, até para criaturas que não dependam da visão ou que possuam no Haki da Observação meios para te perceber."
+    ],
+    "extra": []
+   }
+  ],
+  "ideia": [
+   "Uma Paramecia que deixa o usuário invisível, junto com tudo o que ele estiver tocando: roupas, armas e até outras pessoas.",
+   "Ótima para espionar, fugir e atacar sem ser visto. Sangue, água, poeira ou o som dos passos podem denunciar onde ele está."
+  ],
+  "naObra": "Absalom, “o Túmulo”, um dos Três Monstros Misteriosos de Thriller Bark."
+ },
+ {
+  "id": "suna-suna",
+  "nome": "Suna-Suna no Mi",
+  "fruto": "Fruto da Areia",
+  "tipo": "Usuário Logia Avançado",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Desert Spada",
+     "2",
+     "2d8",
+     "Desert Escudo",
+     "2"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Sables",
+     "4",
+     "4d6",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Barján",
+     "6",
+     "4d8",
+     "Desert Girasole",
+     "9"
+    ],
+    [
+     "9º",
+     "4º Grau",
+     "Sables: Pesado",
+     "8",
+     "8d6",
+     "-",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Grau",
+     "La Espada",
+     "10",
+     "10d8",
+     "Desert",
+     "Par",
+     "7"
+    ]
+   ],
+   "props": [
+    "Corporal",
+    "Criação",
+    "Manipulação"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Corpo Elemental: Desde o 1º nível de personagem como usuário de uma Akuma no Mi do tipo Logia — ou imediatamente após consumir o fruto — o personagem recebe uma Técnica Auxiliar adicional, composta exclusivamente pelas características do efeito “Power Up”, podendo modificá-la sempre que aumentar 1 nível de personagem.",
+     "Além disso, seu corpo passa a estar permanentemente transformado no elemento representado pelo fruto, concedendo-lhe a característica “Intangibilidade”, descrita a seguir:"
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Intangibilidade",
+    "p": [
+     "O corpo do usuário de uma Akuma no Mi do tipo Logia se transforma no elemento do fruto consumido. Dessa forma, ele não pode ser tocado por ataques normais, inclusive aqueles que ignoram Resistência ou Invulnerabilidade, exceto se forem:",
+     "Fortalecidos pelo Haki do Armamento;",
+     "Realizados com Kairoseki;",
+     "Desferidos por um inimigo natural do elemento (definido pelo Narrador). O controle total dessa habilidade só é alcançado a partir do 6º nível de personagem. Antes disso, você deve ativar a Intangibilidade como uma reação, obtendo os mesmos efeitos defensivos até o início do seu próximo turno.",
+     "Você pode usar essa reação um número de vezes igual ao seu nível de personagem, recuperando todos os usos ao final de um descanso curto ou longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Habilidade Refinada: Quando executar uma técnica que possua a Akuma no Mi como requisito, você pode escolher uma das seguintes características:",
+     "Receber vantagem em sua jogada de ataque (Técnicas) executada diretamente pela Técnica;",
+     "Impõem desvantagem em uma Salvaguarda qualquer;",
+     "Você escolhe quais criaturas são afetadas dentro da área da Técnica.",
+     "Desidratação: Você consegue extrair rapidamente a umidade presente no corpo de uma criatura atingida por sua areia. Uma vez por rodada, quando uma criatura for atingida por uma jogada de ataque (Técnicas) da Suna-Suna no Mi ou falhar em uma Salvaguarda imposta por uma de suas Técnicas, você pode obrigá-la a fazer uma Salvaguarda de Constituição. Em caso de falha, ela fica “Ressecada” até o final do próximo turno dela. Enquanto estiver Ressecada:",
+     "Seu deslocamento normal é reduzido em 3 metros;",
+     "Ela não pode recuperar Pontos de Vida;",
+     "Ela não pode receber bônus em seu deslocamento. Caso uma criatura que já esteja Ressecada falhe novamente nessa Salvaguarda, você pode remover “Ressecada” para aplicar a condição “Letárgico” até o final do próximo turno dela."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Suna-Suna no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Desert Spada",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros de comprimento e 1,5 metros de largura, Linha",
+    "req": "Suna-Suna no Mi, Ação Poderosa",
+    "dano": "2d8 de dano Cortante",
+    "comb": "Possível",
+    "desc": [
+     "Você executa uma onda cortante que transforma em areia tudo o que atinge. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Sables",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 4,
+    "duracao": "Instantâneo",
+    "alcance": "Até 15 metros, Cone",
+    "req": "Suna-Suna no Mi, Ação",
+    "dano": "4d6 de dano Cortante",
+    "comb": "Possível",
+    "desc": [
+     "Você cria um grande tornado de areia que corta as criaturas que atinge. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso.",
+     "Alternativamente: Você pode usar esta técnica com uma ação bônus e escolher até duas criaturas voluntárias Grandes ou menores que estejam a até 3 metros de você para serem transportadas pelo tornado até um espaço desocupado à sua escolha, a até 12 metros de você, sem sofrer qualquer dano."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Barján",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Instantâneo",
+    "alcance": "Até 1,5 metros de raio e 1,5 metros de altura, Cilindro",
+    "req": "Suna-Suna no Mi, Ação Poderosa",
+    "dano": "4d8 de dano Verdadeiro",
+    "comb": "Impossível",
+    "desc": [
+     "Você cria, a partir do seu braço, uma lâmina de areia em formato de meia-lua. Em vez de cortar, ela atravessa seus alvos, sugando sua vitalidade e ressecando seus corpos. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Constituição, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso. A criatura que falhar na primeira Salvaguarda deve ser bem-sucedida em uma nova Salvaguarda de Constituição ou receberá a condição “Letárgico” até o final do próximo turno dela."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Sables: Pesado",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Instantâneo",
+    "alcance": "Até 27 metros de raio, Linha",
+    "req": "Suna-Suna no Mi, Ação Poderosa",
+    "dano": "8d6 de dano de Concussão",
+    "comb": "Possível",
+    "desc": [
+     "Você concentra e comprime uma grande quantidade de areia, aumentando sua densidade ao máximo antes de lançá-la em alta velocidade contra seus inimigos. O impacto cria uma poderosa onda de choque em um ponto de origem à sua escolha dentro do alcance da técnica, gerando uma explosão de 7,5 metros de raio. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "La Espada",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 5,
+    "pp": 10,
+    "duracao": "Instantâneo",
+    "alcance": "Até 33 metros, Linha",
+    "req": "Suna-Suna no Mi, Ação Poderosa",
+    "dano": "10d8 de dano Cortante",
+    "comb": "Possível",
+    "desc": [
+     "Você faz com que uma grande quantidade de areia surja do chão na forma de uma lâmina afiada, atingindo uma criatura à sua escolha dentro do alcance da técnica. O alvo deve fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Desert Escudo",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Até o início do seu próximo turno/final do próximo turno da criatura",
+    "alcance": "Até 33 metros, Linha",
+    "req": "Suna-Suna no Mi, Reação",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Quando você ou uma criatura que possa ver for alvo de uma jogada de ataque (comum ou Técnicas), você pode criar uma parede de areia para tentar impedir o ataque, reduzindo em 4d8 o dano recebido. Você pode gastar 1 Ponto de Poder para adicionar 2d8 à redução de dano, até o limite máximo de 20d8."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Desert Girasole",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 9,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Toque",
+    "req": "Suna-Suna no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Ao encostar em uma área desertificada, você transforma em areia movediça um cilindro de até 12 metros de raio e 12 metros de altura, tendo como centro um ponto à sua escolha dentro da área desertificada.",
+     "Toda criatura dentro dessa área perde metade do seu deslocamento e deve realizar uma Salvaguarda de Destreza no início de cada um dos seus turnos. Em caso de falha, a criatura afunda 1 metro na areia. Em caso de sucesso, ela não afunda ou pode subir 1 metro na areia movediça."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Desert Par",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 7,
+    "duracao": "Até 1 minuto",
+    "alcance": "Toque",
+    "req": "Suna-Suna no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você cria um clone de areia com a mesma aparência que a sua. Ele recebe deslocamento normal de 9 metros, possui a mesma ordem no turno de combate que você e pode usar uma ação para “Atacar” (apenas 1 vez), “Ajuda”, “Usar um Objeto” ou “Agarrão”. Além disso você pode usar mais Pontos de Poder para aumentar as seguintes características:",
+     "Pontos de Vida (50 PV iniciais): +1 PP para adicionar 10 PV (até o máximo de 150 PV totais);",
+     "Classe de Resistência (15 CR inicial): +2 PP para adicionar 1 CR (até o máximo de 18 na CR total);",
+     "Corte de Areia: Ataque à distância com arma: +9 para atingir, distância 6 metros, um alvo. Acerto: 12 (1d12+5) de dano Cortante. +1 PP para adicionar 1d12 de dano extra (até o máximo de 3d12 total).",
+     "Ao adicionar mais Pontos de Poder para aumentar as características do seu clone, essa Técnica não pode custar mais de 15 Pontos de Poder."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Desert Rey",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 9,
+    "duracao": "Até 1 minuto",
+    "alcance": "Pessoal",
+    "req": "Suna-Suna no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você libera uma grande quantidade de areia do seu corpo, assumindo uma nova forma que personifica o próprio terror do deserto. Enquanto a Técnica durar, você recebe as seguintes características:",
+     "Criaturas têm desvantagem em Salvaguardas contra Técnicas que possuam a “Suna-Suna no Mi” como requisito;",
+     "Sua categoria de tamanho aumenta em 1 (Até Enorme);",
+     "Técnicas de Combate, que tenham duração “Instantâneo”, recebem 5 dados de dano extra, limitado pelo mesmo valor do grau da Técnica (uma Técnica de 1º Grau só pode ter o aumento de 1 dado extra, por exemplo). Ao final da Técnica, ela só poderá ser usada novamente ao término de um descanso curto ou longo."
+    ],
+    "extra": [],
+    "tag": "Aspecto Inato"
+   }
+  ],
+  "ideia": [
+   "Uma Logia da areia. O usuário vira areia, controla tempestades e lâminas de areia e, com a mão, seca tudo o que toca, tirando a água de pessoas, plantas e do chão.",
+   "A fraqueza é a água: molhado, o corpo deixa de virar areia e pode ser atingido normalmente."
+  ],
+  "naObra": "Sir Crocodile, que foi um dos Sete Corsários e quase tomou o reino de Alabasta."
+ },
+ {
+  "id": "tama-tama",
+  "nome": "Tama-Tama no Mi",
+  "fruto": "Fruto do Ovo",
+  "tipo": "Usuário Zoan Comum Desperto",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Point",
+    "Points",
+    "PP",
+    "Dano"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Point",
+     "Egg Point",
+     "-",
+     "-"
+    ],
+    [
+     "3º",
+     "2º Point",
+     "Shank Point",
+     "2",
+     "2d10"
+    ],
+    [
+     "6º",
+     "3º Point",
+     "Light Point",
+     "-",
+     "-"
+    ],
+    [
+     "9º",
+     "4º Point",
+     "Kung Fu Point",
+     "-",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Point",
+     "Tail Point",
+     "6",
+     "3d10"
+    ]
+   ],
+   "props": [
+    "Corporal"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Vigor Animalesco: A modificação corporal, recebida pelos usuários das Zoan, garante um controle da vitalidade inimaginável. Desse modo, o usuário consegue recuperar Pontos de Vida em um valor igual a 20 + o nível de Personagem ou 1 Nível de Exaustão (nenhuma ação é necessária). Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Ovo",
+    "p": [
+     "Você só pode assumir essa forma no momento que consome a “Tama-Tama no Mi” ou após morrer na forma “Galinha”. Enquanto estiver nessa forma, você assume uma aparência igual a sua aparência antes de ser um usuário, porém, com uma casca de ovo quebrada que envolve toda a parte inferior do seu torso."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Pinto",
+    "p": [
+     "Você só pode assumir essa forma após morrer na forma “Ovo”. Enquanto estiver nesta forma, você assume uma aparência híbrida entre um pinto e um humano, com uma casca de ovo quebrada que envolve toda a parte inferior do seu torso."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Galinha",
+    "p": [
+     "Você só pode assumir essa forma após morrer na forma “Pinto”. Enquanto estiver nesta forma, você assume uma aparência híbrida entre uma galinha e um humano, com uma casca de ovo quebrada que envolve toda a parte inferior do seu torso."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Comuns",
+    "p": [
+     "Audição Aguçada: Em qualquer forma, você tem vantagem em Testes de Vontade (Percepção) relacionados à audição.",
+     "Deslocamento Animal: Quando na forma hibrida, seu deslocamento se torna 12 metros (prevalece o maior, caso tenha).",
+     "Faro Aguçado: Em qualquer forma, você tem vantagem em Testes de Vontade (Percepção) relacionados ao olfato."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Específicos",
+    "p": [
+     "Garra: Quando na forma animal ou híbrida, uma vez por turno, você pode usar sua ação bônus para trocar o tipo de dano de uma jogada de ataque (comum) corpo-a-corpo desarmado para “Perfurante” ou “Cortante” e adicionar 1d6 de dano extra ao ataque.",
+     "Planar: Quando na forma animal ou híbrida, desde que não esteja com suas asas presas, você não recebe dano de queda.",
+     "Resistência Animal: Quando na forma animal ou híbrida, você recebe proficiência em um tipo de Salvaguarda. Você pode escolher entre Força, Destreza ou Constituição.",
+     "Saúde Animal: Em qualquer forma, você pode escolher recuperar todos os Dados de Vida ao terminar um descanso longo. Essa característica não poderá ser usada novamente até o término de 1+1d4 descansos longos.",
+     "Surto de Adrenalina: Em qualquer forma, uma vez durante um encontro, você pode se concentrar por 1 turno, sem usar sua ação, ação poderosa ou deslocamento e recuperar 2d6 Pontos de Poder, que são perdidos ao final da batalha, caso não usados. Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Points",
+    "p": [
+     "Possui as formas “Egg Point”, “Shank Point”, “Light Point”, “Kung Fu Point” e “Tail Point”, suas características e benefícios são recebidas de acordo com a regras do Capítulo 6."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Egg Point",
+    "p": [
+     "Exclusivo para usuários da “Tama-Tama no Mi”, apresentando todos os aspectos únicos do usuário dessa fruta.",
+     "Casca Vazia (Traço Realçado): Nas formas “Ovo”, “Pinto” e “Galinha”, todo o dano que você recebe é dobrado.",
+     "Ciclo da Vida (Traço Realçado): Não é possível mudar entre as formas “Ovo”, “Pinto” e “Galinha” voluntariamente. Ao chegar a 0 Pontos de Vida, seu corpo se racha como uma casca vazia, você vira uma gema que é expelida e começa a evoluir.",
+     "Até o final do seu próximo turno, você se mantém nessa forma de gema e recebe a condição “Paralisado”. Durante a transformação, caso você receba 20 de dano ou mais, sua transformação é interrompida e você morre.",
+     "No final do seu próximo turno, caso a transformação não seja interrompida, você recupera todos os seus Pontos de Vida, recupera Pontos de Poder em uma valor igual à metade dos seu nível e muda sua forma de “Ovo” para “Pinto”, “Pinto” para “Galinha” ou “Galinha” para “Ovo”.",
+     "Renascimento (Traço Realçado): Em qualquer forma, você ignora os efeitos das “Feridas Brutais” sempre que mudar entre formas. Também ignora um possível “Ferimento Grave” se ele for causado pelo último dano antes de você mudar de forma.",
+     "Forma Jovial (Traço Realçado): Quando na forma “Pinto”, até 3 vezes por dia, durante um encontro de combate e apenas uma vez por turno, você pode escolher usar uma ação adicional. A ação pode ser usada apenas para realizar as ações de “Atacar” (um ataque corpo-a-corpo, apenas), “Disparada” ou “Esquivar”. Você recupera todos os usos desta característica ao término de um descanso longo.",
+     "Forma Madura (Traço Realçado): Quando na forma “Galinha”, o seu valor máximo de PV aumenta em 80."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Shank Point",
+    "p": [
+     "Uma transformação possível para qualquer usuário de Zoan. Altera a forma dos membros superiores ou inferiores, aumentando seus músculos e dando a eles maior força física.",
+     "Força Animal (Traço Realçado): Quando na forma híbrida, sua força cresce e seus ataques corpo a corpo desarmados são substituídos de acordo com a tabela “Força Animal”. O dano pode ser Contundente, cortante ou perfurante, de acordo com o animal e o tipo de ataque."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Força Animal",
+    "p": [
+     {
+      "tab": [
+       [
+        "Nível",
+        "Ataque Desarmado",
+        "Nível",
+        "Ataque Desarmado"
+       ],
+       [
+        "1º ao 5º",
+        "1d6",
+        "11º ao 15º",
+        "1d10"
+       ],
+       [
+        "6º ao 10º",
+        "1d8",
+        "16º ao 20º",
+        "1d12"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Shank Point: Heavy Gong",
+    "nota": "Pode ser executada a partir do 1º nível",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Tama-Tama no Mi, Ação Poderosa",
+    "dano": "2d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Você aumenta a força dos seus braços para realizar uma poderosa jogada de ataque (Técnicas) corpo a corpo contra uma criatura."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Light Point",
+    "p": [
+     "Exclusivo para animais de pequeno porte, apresenta uma redução no tamanho do usuário ou transforma o seu corpo para que seja muito mais fácil se mover.",
+     "Agilidade Animal (Traço Realçado): Em qualquer forma, desde que você não esteja “Agarrado” ou “Impedido” sua CR recebe um bônus de +1. Quando no 8º nível, esse bônus aumenta para +2 e, no 14º nível, aumenta para +3. Não é possível ultrapassar o valor de 21 em sua Classe de Resistência com essa característica.",
+     "Reflexos Animalescos (Traço Realçado): Em qualquer forma, você recebe vantagem em Salvaguardas de Destreza."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Kung Fu Point",
+    "p": [
+     "Uma transformação possível para qualquer usuário de Zoan. Altera sua forma para uma criatura com movimentos ágeis e coordenados, perfeitos para serem usados em artes marciais.",
+     "Passo da Garça (Traço Realçado): Seu movimento não provoca reações de nenhum tipo, mesmo as que ignorem esse tipo de característica como “Ataque de Oportunidade Superior”.",
+     "Golpe do Tigre (Traço Realçado): Sua jogada de ataque (comum) desarmado se torna 1d8 + seu modificador de Destreza (prevalece o maior, se tiver).",
+     "Estilo da Cobra (Traço Realçado): Durante um combate e apenas uma vez por rodada, você pode escolher usar uma ação adicional. A ação pode ser usada apenas para realizar as ações de “Atacar” (um ataque corpo a corpo desarmado, apenas), “Disparada” ou “Esquivar”. Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Tail Point",
+    "p": [
+     "Exclusivo para animais que possuem uma cauda ou algo semelhante. Altera sua forma física para o melhor proveito de um golpe com cauda, alterando seu formato e características.",
+     "Cauda Selvagem (Traço Realçado): Quando na forma híbrida, com uma ação bônus, você consegue fazer uma única jogada de ataque (comum) corpo a corpo desarmado com sua cauda. Todos que estiverem a 1,5 metro de você recebem o mesmo ataque, mas sofrem apenas o dano desarmado, sem o modificador de atributo, sem sofrer qualquer efeito ou dados de dano adicionais, mesmo de acertos críticos."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Tail Point: Tail Whip",
+    "nota": "Pode ser executada a partir do 6º nível",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Instantâneo",
+    "alcance": "Toque",
+    "req": "Tama-Tama no Mi, Ação Poderosa",
+    "dano": "3d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Com um movimento rápido da sua cauda, você executa um golpe com grande força em uma jogada de ataque (Técnicas) corpo a corpo contra uma criatura. O impacto empurra a criatura Grande ou menor para um espaço desocupado a até 9 metros de distância dela, caso ela não passe em uma Salvaguarda de Força.",
+     "Durante o empurrão, se a criatura bater em um objeto ou estrutura com mais de 1,5 metro de raio, ela receberá 3d8 de dano extra."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Estágio Desperto",
+    "p": [
+     "Usando uma ação bônus, para entrar no “Estágio Desperto” (nenhuma ação é necessária para sair do estágio), o usuário recebe novos benefícios. Como padrão, estar nesse estágio é considerado como estar na forma híbrida, podendo alterar entre os Points normalmente.",
+     "O usuário consegue tirar o máximo proveito de suas capacidades nesse estágio, recebendo as seguintes características:",
+     "Liberação Cansativa: Enquanto estiver nesse estágio, é consumido 1 PP ao final de cada turno. Sempre será consumido ao menos 1 PP, mesmo que o usuário entre e saia deste estágio antes de terminar o turno. Ao chegar a 0 PP, esse estágio é encerrado.",
+     "Explosão de Poder: Enquanto no Estágio Desperto, o usuário pode escolher recuperar 10 Pontos de Poder. Essa característica não poderá ser usada novamente até o término de um descanso longo.",
+     "Ímpeto Desperto: Enquanto no Estágio Desperto, ao usar uma Técnica de Combate da sua Akuma no Mi, que cause dano diretamente contra uma criatura, e tenha como requisito uma “Ação Poderosa”, você pode fazer uma jogada de ataque (comum) contra a criatura alvo da Técnica, como parte dessa mesma ação poderosa.",
+     "Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo (acumulativo com a característica “Ímpeto Antecipado”, do Haki da Observação).",
+     "Força Bestial: O seu ataque corpo a corpo desarmado se torna 3d6 de dano Contundente.                                 3 Auge Físico: Enquanto no Estágio Desperto, os valores dos seus atributos de Força, Destreza e Constituição passam a ser 30. Além disso, você se beneficia de características que exijam a forma animal e a híbrida.",
+     "Recuperação Monstruosa: Enquanto no Estágio Desperto, sempre que você cair a 0 Pontos de Vida e não morrer, você pode jogar 1d20. Em um resultado igual a 10 ou maior, você recupera metade dos seus Pontos de Vida totais (arredondado para baixo). Ao ser bem-sucedido nesse teste, cada teste subsequente aumenta em +1 o valor mínimo para um sucesso e aumenta o custo de +1 PP na característica “Liberação Cansativa”."
+    ]
+   }
+  ],
+  "ideia": [
+   "Uma Zoan estranha: o usuário vira um ovo. Quando a forma de ovo é derrotada, ele renasce como pinto e, depois, como galinha, cada forma com golpes próprios.",
+   "Na prática, é uma fruta de “vidas extras”, que dá ao usuário a chance de voltar para a luta."
+  ],
+  "naObra": "Barão Tamago, do bando da Big Mom."
+ },
+ {
+  "id": "saru-saru-sun-wukong",
+  "nome": "Saru-Saru no Mi: Model Sun Wukong",
+  "fruto": "Fruto do Macaco: Modelo Sun Wukong",
+  "tipo": "Usuário Zoan Mítica",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 9,
+   "5": 12
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Heavy Point",
+     "-",
+     "-",
+     "-"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "God Point",
+     "-",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "The Monkey King",
+     "6",
+     "3d6",
+     "Jindouyun",
+     "4"
+    ],
+    [
+     "9º",
+     "4º Grau",
+     "Boundless Strike",
+     "8",
+     "8d8",
+     "-"
+    ],
+    [
+     "12º",
+     "5º Grau",
+     "Immortal Point",
+     "-",
+     "-",
+     "72 Bian",
+     "7"
+    ]
+   ],
+   "props": [
+    "Corporal"
+   ]
+  },
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Monkey Business: Enquanto na forma híbrida ou animal, seu corpo te permite usar os atributos divinos do rei macaco, recebendo as seguintes características:",
+     "Maestria Símia: Você pode usar seus pés e rabo para exercer todas as funções possíveis para suas mãos (como empunhar armas, usar objetos e etc.).",
+     "Balanço das Árvores: Você recebe vantagem em qualquer Teste de Atributo para manter o equilíbrio ao estar pendurado ou escalando.",
+     "Pulo Celestial: Sem a necessidade de nenhuma preparação, você consegue pular até 12 metros de altura. Adicionalmente, você pode gastar 1 PP para cada 6 metros adicionais no pulo.",
+     "Huo Yan Jin Jing: Usando sua ação bônus, e mantendo com sua concentração, seus olhos começam a emitir um brilho dourado, fazendo com que você consiga enxergar com clareza por até 3 km."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Ruyi Jingu Bang: Com uma ação bônus, você consegue conjurar um bastão místico, que pode assumir qualquer tamanho, esse bastão recebe as seguintes características:",
+     "Ao usar o Ruyi Jingu Bang como arma, ele recebe todas as propriedades da arma “Bastão” e se beneficia de qualquer característica que beneficiaria um bastão;",
+     "Possui o dado de dano igual a 1d12 de dano Contundente;",
+     "O bastão pode se esticar a uma distância qualquer que sua vista alcance;",
+     "Você pode conjurá-lo ou fazer com que desapareça, usando uma ação bônus;",
+     "De forma efetiva em um combate, o bastão garante um alcance de 6 metros em suas jogadas de ataque (comum) corpo a corpo com ele."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Comuns",
+    "p": [
+     "Especialidade Animal: Quando na forma animal ou híbrida, você recebe o dobro do seu bônus de proficiência na perícia Acrobacia.",
+     "Habilidade Animal: Quando na forma animal ou híbrida, você recebe proficiência na Perícia Atletismo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Específicos",
+    "p": [
+     "Agarrar com a Cauda: Quando na forma híbrida, usando uma ação bônus, você pode usar sua cauda para tentar agarrar uma criatura com uma jogada de ataque (comum) corpo a corpo desarmado. Caso acerte, ao invés de causar dano, o alvo fica agarrado. Enquanto a criatura estiver agarrada, você tem vantagem nas suas jogadas de ataque (comum) corpo a corpo contra ela, não podendo usar esta característica em mais de uma criatura ao mesmo tempo.",
+     "Surto de Adrenalina: Em qualquer forma, uma vez durante um encontro, você pode se concentrar por 1 turno, sem usar sua ação, ação poderosa ou deslocamento e recuperar 2d6 Pontos de Poder, que são perdidos ao final da batalha, caso não usados. Essa característica pode ser usada até 3 vezes e você recupera todos os seus usos ao término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Traços Ancestrais",
+    "p": [
+     "Recuperação Acelerada: Em qualquer forma, quando você cair a 0 Pontos de Vida e não morrer, após 30 minutos, você pode recobrar a consciência usando todos os seus Dados de Vida disponíveis e mais 3 adicionais, para recuperar seus Pontos de Vida."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas e Points",
+    "p": [
+     "Possui as formas “Heavy Point”, “God Point” e “Immortal Point”, suas características e benefícios são recebidas de acordo com a regras do                                                      1 Capítulo 6.",
+     "O usuário é proficiente em técnicas com a Saru-Saru no Mi: Model Sun Wukong, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Heavy Point",
+    "p": [
+     "Exclusivo para animais de médio e grande porte, apresenta um grande crescimento da massa corporal, estatura e peso, que aumenta a força e a resistência do usuário.",
+     "Físico Animalesco (Traço Realçado): Em qualquer forma, o usuário modifica seu corpo permanentemente, ganhando músculos mais resistentes e uma constituição acima de qualquer humano comum. Seus Pontos de Vida ganhos pelo “Estilo de Combate” (modificador de Constituição incluso) e Espécie são alterados e substituídos (outras características que adicionem Pontos de Vida são somadas normalmente), de acordo com a tabela “Físico Animalesco”, independentemente da forma em que esteja ou do “Point” que esteja usando."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Físico Animalesco",
+    "p": [
+     {
+      "tab": [
+       [
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida",
+        "Nível",
+        "Pontos de Vida"
+       ],
+       [
+        "1º",
+        "42",
+        "6º",
+        "142",
+        "11º",
+        "242",
+        "16º",
+        "342"
+       ],
+       [
+        "2º",
+        "64",
+        "7º",
+        "164",
+        "12º",
+        "264",
+        "17º",
+        "364"
+       ],
+       [
+        "3º",
+        "86",
+        "8º",
+        "186",
+        "13º",
+        "286",
+        "18º",
+        "386"
+       ],
+       [
+        "4º",
+        "103",
+        "9º",
+        "203",
+        "14º",
+        "303",
+        "19º",
+        "403"
+       ],
+       [
+        "5º",
+        "120",
+        "10º",
+        "220",
+        "15º",
+        "320",
+        "20º",
+        "420"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "God Point",
+    "p": [
+     "Uma transformação exclusiva para divindades e figuras heroicas. Você assume uma postura corporal ou transforma seu corpo em um semblante inspirador e implacável, elevando a moral dos seus aliados.",
+     "Worship (Traço Realçado): Orações ou a esperança que os outros têm em você fazem com que falhar não seja uma opção. Até 3 vezes por dia, ao falhar em uma jogada de ataque (comum), Salvaguarda ou Teste de Atributo, você transforma essa falha em um sucesso.",
+     "Alternativamente, você pode conceder esse benefício a uma criatura aliada que possa ver e que esteja a até 9 metros de você."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "The Monkey King",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 6 metros de raio, Emanação",
+    "req": "Saru-Saru no Mi: Model Sun Wukong, Ação Poderosa",
+    "dano": "3d6 de dano Contundente",
+    "comb": "Impossível",
+    "desc": [
+     "Conforme você se move, pelos se soltam do seu corpo e se transformam em clones, que atacam as criaturas próximas em um círculo ao seu redor. Cada criatura deve realizar uma Salvaguarda de Destreza na primeira vez que entrar no círculo, quando o círculo entrar no espaço dela, incluindo no momento em que ele surgir, e sempre que iniciar o turno dentro dele. A criatura sofre todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Boundless Strike",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 4,
+    "pp": 8,
+    "duracao": "Instantâneo",
+    "alcance": "Até 27 metros de comprimento e 1,5 metros de largura, Linha",
+    "req": "Saru-Saru no Mi: Model Sun Wukong, Ação Poderosa",
+    "dano": "8d8 de dano Contundente",
+    "comb": "Impossível",
+    "desc": [
+     "Você estica seu bastão místico e realiza uma poderosa bordoada de longo alcance contra seus inimigos, podendo reduzir o alcance para até 1,5 metro de comprimento. Todas as criaturas dentro da área da técnica devem fazer uma Salvaguarda de Destreza, sofrendo todo o dano em caso de falha, ou metade do dano em caso de sucesso."
+    ],
+    "extra": []
+   },
+   {
+    "k": "regra",
+    "t": "Immortal Point",
+    "p": [
+     "Uma transformação possível para divindades imortais. Altera seu corpo para quebrar o círculo da vida e da morte, quebrando as regras naturais da existência.",
+     "Eternity (Traço Realçado): Em qualquer forma, você recebe as seguintes características:",
+     "Você não envelhece ou sofre efeitos do envelhecimento;                                                          2 Seu máximo de Pontos de Vida aumenta em 80 pontos;",
+     "Quando você recebe um dano que zeraria seus Pontos de Vida, você pode usar sua reação para, ao final do turno do inimigo que infligiu o dano, retornar a 1 Ponto de Vida. Ferimentos e dores são levados em consideração, normalmente. Quando você estiver com 0 Pontos de Vida, após 30 minutos, você retorna com 1 Nível de Exaustão e metade dos seus Pontos de Vida recuperados."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Jindouyun",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 4,
+    "duracao": "Até o início do seu próximo turno",
+    "alcance": "Pessoal",
+    "req": "Saru-Saru no Mi: Model Sun Wukong, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você conjura uma nuvem dourada (intangível para qualquer pessoa além de você), que concede a você um deslocamento de voo de 15 metros enquanto a técnica durar. Esse movimento não provoca reações de nenhum tipo, mesmo aquelas que ignoram esse tipo de característica, como “Ataque de Oportunidade Superior”. Logo após usar esta técnica, a próxima jogada de ataque (comum) que você realizar antes do final do seu turno terá vantagem.",
+     "Alternativamente: Você pode usar esta técnica com sua ação poderosa, mantendo o deslocamento de voo por até 1 minuto."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "72 Bian",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 7,
+    "duracao": "Até 1 hora, Concentração",
+    "alcance": "Pessoal",
+    "req": "Saru-Saru no Mi: Model Sun Wukong, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você consegue assumir a forma e as roupas de uma criatura humanoide (Até uma categoria de tamanho maior ou menor que você) que tenha ferido na última hora. Entretanto, apenas sua aparência muda, e você mantém todas as suas características.",
+     "A transformação é desfeita caso você cause ou receba qualquer quantidade de dano.",
+     "Alternativamente: Você pode assumir a aparência de qualquer objeto inanimado Médio ou menor, desde que ele não possua um mecanismo complexo. Enquanto estiver nessa forma, você recebe a condição “Paralisado” até decidir encerrar a técnica (nenhuma ação necessária) ou até o término da duração da técnica."
+    ],
+    "extra": []
+   }
+  ],
+  "ideia": [
+   "Uma Zoan Mítica que transforma o usuário no Rei Macaco da lenda chinesa (Sun Wukong): força e agilidade divinas e um bastão mágico que cresce e encolhe à vontade (Ruyi Jingu Bang).",
+   "Também chama a nuvem voadora (Jindouyun) e domina as 72 transformações da lenda."
+  ],
+  "naObra": "Não aparece no mangá: é uma fruta do material do OP RPG, inspirada na lenda “Jornada ao Oeste”.",
+  "mestre": "Na sua campanha, é a fruta do Jones (o pirata preso em Mary Geoise)."
+ },
+ {
+  "id": "kumo-kumo",
+  "nome": "Kumo-Kumo no Mi",
+  "fruto": "Fruto da Nuvem",
+  "tipo": "Usuário Paramecia Simples",
+  "origem": "mesa",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Kumo-Dama",
+     "2",
+     "2d10",
+     "-",
+     "-"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Kumo-Ori",
+     "3",
+     "-",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Kumo-Hō",
+     "6",
+     "3d6",
+     "Wata-Gumo",
+     "2"
+    ]
+   ],
+   "props": [
+    "Criação",
+    "Manipulação"
+   ]
+  },
+  "ideia": [
+   "Uma Paramecia que permite ao usuário criar nuvens a partir do próprio corpo e do ar ao redor, e controlar sua densidade: elas podem ser leves como algodão, firmes o bastante para sustentar uma pessoa ou compactas a ponto de golpear como uma pedra. O fruto não transforma o corpo do usuário em nuvem (isso seria uma Logia); ele cria e molda nuvens."
+  ],
+  "naObra": "Não existe no mangá: foi criada para esta mesa, seguindo as regras de criação de técnicas do OP RPG.",
+  "mestre": "No mundo da campanha, a fruta pertence a Billy, o garoto que amortece a queda do grupo na fuga de Mary Geoise. É um poder de mobilidade e resgate antes de ser um poder de combate.",
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Uso Alternativo: Desde o início, o usuário de Paramecia se acostuma a usar suas habilidades da forma mais criativa possível, conseguindo usar o mínimo esforço ou formas criativas para economizar suas energias. Sendo possível usar uma Técnica de qualquer grau ou Técnica Auxiliar sem gastar nenhum Ponto de Poder, desde que o requisito de a duração seja “Instantânea”.",
+     "Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Usuário Simples",
+    "p": [
+     "Técnica Preparada: Técnicas de Combate de 1º grau desta fruta podem ser usadas sem gastar PP, um número de vezes igual ao seu Bônus de Proficiência. Os usos voltam no descanso curto ou longo.",
+     "Finesse: Técnicas de Combate que não sejam “Não Ofensivas” custam menos PP: metade do grau, arredondado para baixo, mínimo de 1 (1º e 2º grau: -1 PP; 3º grau: -1 PP). Nenhuma técnica fica abaixo de 1 PP."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Colchão de Nuvem (Reação): Quando uma criatura que você possa ver, a até 15 metros, estiver caindo, você pode usar sua reação para formar uma nuvem macia embaixo dela. A criatura recebe 15 metros de deslocamento de voo até o final do próximo turno dela, o suficiente para descer flutuando em segurança. Não consome Pontos de Poder."
+    ],
+    "calc": [
+     "Cálculo (Pontos Virtuais): Reação = 8 pontos disponíveis. Adicionar Voo 9 m (2) + 6 m de voo extra (2) = 4 pontos usados. Sobram 4."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Kumo-Kumo no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Kumo-Dama",
+    "nota": "Bola de nuvem",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Instantâneo",
+    "alcance": "Até 9 metros, Linha",
+    "req": "Kumo-Kumo no Mi, Ação Poderosa",
+    "dano": "2d10 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Você comprime uma nuvem em uma bola densa e a arremessa. Faça uma jogada de ataque (Técnicas) à distância contra uma criatura."
+    ],
+    "extra": [],
+    "calc": [
+     "Cálculo: 2d10 em alvo único = 2 PP (limite do 1º grau). Com Finesse, custa 1 PP na mesa."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Kumo-Ori",
+    "nota": "Gaiola de nuvem",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 3,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 15 metros, Linha",
+    "req": "Kumo-Kumo no Mi, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Uma nuvem espessa envolve uma criatura que você possa ver. Ela deve ser bem-sucedida em uma Salvaguarda de Destreza ou receberá as condições “Impedido” e “Cego”. O “Cego” dura até o final do próximo turno da criatura; o “Impedido” dura até 1 minuto, e ela repete a Salvaguarda no final de cada turno dela, encerrando-o em caso de sucesso."
+    ],
+    "extra": [],
+    "calc": [
+     "Cálculo: Impedido (2) + Cego (1) + Impedido prolongado (2) − Técnica Não Ofensiva (2) = 3 PP."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Kumo-Hō",
+    "nota": "Canhão de nuvem",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Instantâneo",
+    "alcance": "Até 18 metros, Cone",
+    "req": "Kumo-Kumo no Mi, Ação Poderosa",
+    "dano": "3d6 de dano Contundente",
+    "comb": "Possível",
+    "desc": [
+     "Você libera uma rajada de nuvem comprimida. Cada criatura no cone faz uma Salvaguarda de Força, sofrendo todo o dano se falhar ou metade se obtiver sucesso. Quem falhou faz uma nova Salvaguarda de Força para não receber a condição “Caído”."
+    ],
+    "extra": [],
+    "calc": [
+     "Cálculo: 3d6 em área (3) + Condição em Área no 3º grau (2) + Caído (1) = 6 PP. Com Finesse, custa 5 PP na mesa."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Wata-Gumo",
+    "nota": "Nuvem de algodão",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 2,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 9 metros",
+    "req": "Kumo-Kumo no Mi, Ação Bônus",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Você cria uma nuvem firme sob você ou sob uma criatura voluntária que possa ver, a até 9 metros. Enquanto a técnica durar, o alvo tem 9 metros de deslocamento de voo, montado na nuvem."
+    ],
+    "extra": [],
+    "calc": [
+     "Cálculo: Adicionar Voo 9 m (2) + Duração Prolongada (1) − Técnica Não Ofensiva (1) = 2 PP."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ato-ato",
+  "nome": "Ato-Ato no Mi",
+  "fruto": "Fruto da Arte",
+  "tipo": "Usuário Paramecia Simples",
+  "origem": "novo",
+  "nivel": {
+   "1": 1,
+   "2": 3,
+   "3": 6
+  },
+  "resumo": {
+   "cab": [
+    "Nível",
+    "Grau",
+    "Técnicas de Combate",
+    "PP",
+    "Dano",
+    "Técnicas Auxiliares",
+    "PP"
+   ],
+   "linhas": [
+    [
+     "1º",
+     "1º Grau",
+     "Broken-Fu Art",
+     "2",
+     "-",
+     "-"
+    ],
+    [
+     "3º",
+     "2º Grau",
+     "Surreal Landscape",
+     "4",
+     "-",
+     "-"
+    ],
+    [
+     "6º",
+     "3º Grau",
+     "Dying Art",
+     "6",
+     "3d10",
+     "Art Counter",
+     "4"
+    ]
+   ],
+   "props": [
+    "Criação",
+    "Extracorporal",
+    "Manipulação"
+   ]
+  },
+  "ideia": [
+   "Uma Paramecia que transforma objetos e estruturas em obras de arte: perdem a função, mas podem ser remodelados.",
+   "Muito criativa para cenário e utilidade; no combate, controla (Letárgico), muda terreno e, mais tarde, prende o alvo num mural."
+  ],
+  "blocos": [
+   {
+    "k": "regra",
+    "t": "Aspecto Inato",
+    "p": [
+     "Uso Alternativo: Desde o início, o usuário de Paramecia se acostuma a usar suas habilidades da forma mais criativa possível, conseguindo usar o mínimo esforço ou formas criativas para economizar suas energias. Sendo possível usar uma Técnica de qualquer grau ou Técnica Auxiliar sem gastar nenhum Ponto de Poder, desde que o requisito da duração seja “Instantânea”.",
+     "Essa característica não poderá ser usada novamente até o término de um descanso longo."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Manifestações de Poder",
+    "p": [
+     "Arte Abstrata: Você transforma sua inspiração em nuvens coloridas que convertem objetos e estruturas em obras de arte. As transformações alteram fisicamente suas formas, proporções e funcionamento: uma espada pode se tornar uma escultura retorcida, um canhão pode virar um instrumento ornamental e uma porta pode se deformar em uma moldura aberta.",
+     "Você escolhe a aparência das obras, preservando a natureza e a quantidade do material transformado. Enquanto permanecerem transformados, os objetos perdem sua função original, mas podem ser utilizados de acordo com sua nova forma.",
+     "Criar uma Obra: Com uma Ação Bônus, transforme um objeto ou uma parte de uma estrutura que possa ver a até 15 metros, desde que a parte afetada caiba em um cubo de 3 metros de lado. Você pode dobrar, alongar, achatar ou reorganizar o material dentro desse espaço (ex.: mesa em cobertura, porta deformada em passagem, grade em escultura que não bloqueia o caminho). A transformação preserva os Pontos de Vida do material e pode ocupar apenas espaços desocupados.",
+     "Arte Inutilizável: Se o objeto está sendo vestido ou carregado por uma criatura involuntária, ela deve ser bem-sucedida em uma Salvaguarda de Vontade para impedir a transformação. Enquanto transformado, uma arma não pode atacar, uma armadura não concede seus benefícios e uma ferramenta ou mecanismo deixa de funcionar. Ao final de cada turno dela, a criatura pode repetir a Salvaguarda de Vontade, encerrando a transformação em caso de sucesso.",
+     "Remodelar uma Obra: Com uma Ação Bônus, altere novamente a forma de uma obra criada por esta manifestação que possa ver dentro do alcance.",
+     "Conservar as Obras: Você pode manter uma quantidade de obras igual ao seu Bônus de Proficiência, cada uma por até 24 horas. Ao ultrapassar o limite, escolha uma das anteriores para voltar à forma original. Com uma Ação Bônus, você pode restaurar quaisquer dessas obras que possa ver dentro do alcance (restaurar a forma não recupera Pontos de Vida nem repara danos). As transformações se encerram se você ficar Inconsciente ou morrer. Você pode desfazer uma ou mais alterações a qualquer momento, sem ação."
+    ]
+   },
+   {
+    "k": "regra",
+    "t": "Técnicas de Akuma no Mi",
+    "p": [
+     "O usuário é proficiente em técnicas com a Ato-Ato no Mi, podendo adicionar seu bônus de proficiência."
+    ]
+   },
+   {
+    "k": "tec",
+    "nome": "Broken-Fu Art",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 1,
+    "pp": 2,
+    "duracao": "Até 1 minuto, Concentração",
+    "alcance": "Até 9 metros, Linha",
+    "req": "Ato-Ato no Mi, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Você lança uma nuvem de inspiração sobre uma criatura, transformando seu corpo em uma obra de arte abstrata. Escolha uma criatura que possa ver dentro do alcance. Ela deve ser bem-sucedida em uma Salvaguarda de Constituição ou recebe a condição “Letárgico” enquanto a Técnica durar.",
+     "A criatura mantém sua consciência, personalidade e capacidade de falar. Ao final de cada turno dela, pode repetir a Salvaguarda de Constituição; em caso de sucesso, a Técnica se encerra sobre ela. Os equipamentos carregados continuam funcionando, salvo aqueles transformados separadamente pela Manifestação de Poder “Arte Abstrata”."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Surreal Landscape",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 2,
+    "pp": 4,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 15 metros, Linha",
+    "req": "Ato-Ato no Mi, Ação Poderosa",
+    "dano": "Nenhum",
+    "comb": "Impossível",
+    "desc": [
+     "Escolha um ponto que possa ver dentro do alcance. Em uma esfera de 4,5 metros de raio ao redor dele, escolha quaisquer objetos e partes de estruturas que não estejam sendo vestidos ou carregados. Eles se tornam obras de arte e deixam de desempenhar suas funções originais. Para cada obra, escolha uma apresentação:",
+     "Escultura: o material assume uma forma tridimensional escolhida por você, permitindo reorganizar coberturas, passagens, rampas e obstáculos dentro da área.",
+     "Pintura: o material se achata contra uma superfície sólida adjacente, tornando-se uma imagem sem volume suficiente para bloquear passagem ou fornecer cobertura.",
+     "As transformações preservam a sustentação das estruturas afetadas e os Pontos de Vida dos materiais.",
+     "Enquanto a Técnica durar, você pode gastar uma Ação Bônus para escolher uma dessas obras que possa ver e deslizá-la por até 6 metros sobre superfícies conectadas dentro da área (se estiver em forma de pintura) e alternar sua apresentação entre pintura e escultura. Uma escultura só pode surgir em espaço desocupado. Essas obras não contam para o limite de “Arte Abstrata”.",
+     "Quando a Técnica terminar, os elementos recuperam a forma anterior, permanecendo onde foram deixados. Se não houver espaço, reaparecem no espaço desocupado mais próximo."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Dying Art",
+    "nota": "",
+    "tipo": "combate",
+    "grau": 3,
+    "pp": 6,
+    "duracao": "Até 1 minuto",
+    "alcance": "Até 21 metros, Linha",
+    "req": "Ato-Ato no Mi, superfície sólida, Ação Poderosa",
+    "dano": "3d10 de dano Psíquico",
+    "comb": "Impossível",
+    "desc": [
+     "Escolha uma criatura que possa ver dentro do alcance e uma superfície sólida a até 3 metros dela, com espaço para acomodar sua imagem. A criatura deve ser bem-sucedida em uma Salvaguarda de Vontade ou é incorporada à superfície, recebe a condição “Impedido” e sofre 3d10 de dano Psíquico. No início de cada turno dela, sofre esse dano novamente (apenas uma vez por turno).",
+     "Ela permanece consciente e visível, e pode ser alvo de ataques normalmente. Ao final de cada turno dela, pode repetir a Salvaguarda de Vontade; em caso de sucesso, a Técnica se encerra. A superfície pode ser uma obra de “Arte Abstrata”; se o suporte for transportado, a criatura acompanha o mural. Se a parte da superfície com sua imagem for destruída, a Técnica se encerra. Ao ser libertada, a criatura recupera sua forma no espaço desocupado mais próximo."
+    ],
+    "extra": []
+   },
+   {
+    "k": "tec",
+    "nome": "Art Counter",
+    "nota": "",
+    "tipo": "auxiliar",
+    "grau": null,
+    "pp": 4,
+    "duracao": "Instantâneo",
+    "alcance": "Até 21 metros, Linha",
+    "req": "Ato-Ato no Mi, Reação",
+    "dano": "",
+    "comb": "",
+    "desc": [
+     "Quando você ou uma criatura que possa ver dentro do alcance for atingida por uma jogada de ataque (comum ou Técnicas) feita com uma arma empunhada ou um projétil sólido, você pode usar sua Reação para transformar o objeto antes que cause dano. O objeto também deve estar dentro do alcance e ser visível para você.",
+     "O ataque erra a criatura escolhida (efeitos sobre outros alvos são resolvidos normalmente). A arma ou projétil recupera a forma original depois da resolução do ataque."
+    ],
+    "extra": []
+   }
+  ]
+ }
+]

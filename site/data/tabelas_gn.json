@@ -1,0 +1,1044 @@
+[
+ {
+  "grupo": "mundo",
+  "id": "evento",
+  "nome": "Eventos que abalam o mundo",
+  "dado": 8,
+  "pg": "GN p. 24–28",
+  "itens": [
+   [
+    1,
+    1,
+    "Ascensão de uma Grande Personalidade ou de uma Era",
+    "Eras são definidas por líderes, inovadores e tiranos. Quando sobem ao poder moldam o tempo e o espaço onde vivem.",
+    [
+     "Nomeie uma coisa que era verdade o tempo todo no mundo e que não é mais por causa dessa pessoa ou era.",
+     "Quem morreu, perdeu ou foi derrotado para abrir caminho? Por que não cedeu voluntariamente? O novo líder ajudou nisso?",
+     "Que defeito do líder revolta uma parte da população? Quem fará de tudo para frustrá-lo? E qual a maior virtude dele, e quem o defende por isso?",
+     "Quem acredita no líder, mas tem dúvidas? Alguém próximo que conhece os medos dele?"
+    ]
+   ],
+   [
+    2,
+    2,
+    "Queda de uma Grande Personalidade ou de uma Era",
+    "Com a queda de líderes os mapas são redesenhados: leis mudam, costumes novos entram na moda e a atitude do povo muda.",
+    [
+     "Nomeie uma mudança positiva que o líder trouxe. Ela sobreviveu à morte dele?",
+     "Qual era o humor do povo sob essa pessoa? Que fato importante ninguém percebeu, e vai aparecer depois?",
+     "Quem tenta ocupar o lugar do líder no vazio de poder? Quem conspira contra ele?",
+     "Nomeie três coisas pelas quais esse líder será lembrado."
+    ]
+   ],
+   [
+    3,
+    3,
+    "Extinção ou Depleção",
+    "Algo que já existiu no mundo se foi (recurso, espécie, cultura) e a perda causa uma reação em cadeia.",
+    [
+     "Nomeie um território, espécie ou criatura que dependia da coisa perdida. Como se adaptaram? Tentaram substituir o quê?",
+     "Quem ou o que é culpado pela perda?",
+     "Qual a consequência imediata e como isso muda o mundo a longo prazo? Quem sofreu mais? Quem lucrou?"
+    ]
+   ],
+   [
+    4,
+    4,
+    "Rebelião, Revolução, Destituição",
+    "Uma pessoa ou grupo derrubou (ou tentou derrubar) o regime dominante. Pode ser pequeno, como uma guilda contra a liderança.",
+    [
+     "Nomeie três coisas que os rebeldes querem.",
+     "Eles tiveram uma vitória, mesmo simbólica. Qual dos três objetivos conquistaram? Quanto tempo isso dura?",
+     "Qual o custo para a ordem antiga? Alguém dela continua no poder? Se ela continua, como puniu os rebeldes?",
+     "Um líder da rebelião, a “cara” da revolução, tem um interesse pessoal escondido. Qual?",
+     "Que problema existia antes da revolução e continua depois dela?"
+    ]
+   ],
+   [
+    5,
+    5,
+    "Assalto ou Invasão",
+    "Um grupo se impõe sobre o outro, pela força militar, infiltração ou ocupação. Um assalto pode ser o primeiro passo de uma invasão.",
+    [
+     "Que elemento da invasão os defensores não esperavam ou não conseguem repelir?",
+     "Algo aconteceu com os primeiros defensores e ninguém quer falar. O quê?",
+     "Os atacantes têm um motivo que não é óbvio no começo. Qual?",
+     "Quem virou traidor e quando se voltou contra os seus? Por quê?"
+    ]
+   ],
+   [
+    6,
+    6,
+    "Descoberta, Expansão, Invenção",
+    "Terras, tecnologias, recursos ou ruínas novos mudam as regras do jogo e põem grupos de poder em disputa.",
+    [
+     "Quem se beneficia mais com a descoberta? Nomeie três benefícios.",
+     "Quem é diretamente prejudicado?",
+     "Nomeie três repercussões ou efeitos colaterais. Quem ignora as repercussões?",
+     "Dois ou três indivíduos ou facções brigam para controlar a descoberta. Quem provavelmente ganha, e o que está disposto a fazer?"
+    ]
+   ],
+   [
+    7,
+    7,
+    "Calamidade",
+    "Terremoto, fome, incêndio, praga, enchente: desastres em grande escala que redesenham mapas e destroem economias.",
+    [
+     "O que causou o cataclismo e onde começou?",
+     "Um augúrio ou uma série de sinais avisou antes. Descreva o augúrio.",
+     "Que criatura alertou a população e quem a ouviu?",
+     "Quem foram os sortudos (ou azarados) que sobreviveram?",
+     "Como a área ficou depois, em contraste com antes?"
+    ]
+   ],
+   [
+    8,
+    8,
+    "Nova Organização",
+    "Uma nova ordem, reino, religião, sociedade ou culto surge e abala o mundo com suas ações e doutrinas.",
+    [
+     "A nova ordem suplantou algum grupo de poder? Quem ou o quê?",
+     "Para qual público ela apareceu (espécie, classe social)?",
+     "O líder é conhecido por uma qualidade valorizada pelos seguidores. Qual, e o que ele faz para manter o apoio?",
+     "Um grupo rival se opõe a ela. Quem, por quê e qual o plano para impedi-la?"
+    ]
+   ]
+  ],
+  "intro": "Uma campanha aguenta até três eventos de larga escala: um perto do começo, um do meio e um do fim. Role e tente justificar o resultado: é aí que aparecem as ideias.",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "mundo",
+  "id": "personalidade",
+  "nome": "Tipo de personalidade (eventos 1 e 2)",
+  "dado": 6,
+  "pg": "GN p. 24",
+  "itens": [
+   [
+    1,
+    1,
+    "Almirante de Frota"
+   ],
+   [
+    2,
+    2,
+    "Líder do Exército Revolucionário"
+   ],
+   [
+    3,
+    3,
+    "Yonko e Grandes Piratas"
+   ],
+   [
+    4,
+    4,
+    "Almirante e Grandes Marinheiros"
+   ],
+   [
+    5,
+    5,
+    "Membro do Gorosei"
+   ],
+   [
+    6,
+    6,
+    "Oka Shichibukai"
+   ]
+  ],
+  "intro": "",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "mundo",
+  "id": "perdido",
+  "nome": "Extinção ou depleção: recurso perdido (evento 3)",
+  "dado": 6,
+  "pg": "GN p. 25",
+  "itens": [
+   [
+    1,
+    1,
+    "Ilhas Habitáveis"
+   ],
+   [
+    2,
+    2,
+    "Akumas no Mi e Usuários"
+   ],
+   [
+    3,
+    3,
+    "Um Recurso Mineral (gemas, metais, minérios)"
+   ],
+   [
+    4,
+    4,
+    "Um Tipo de Animal (reis dos mares, insetos, peixes)"
+   ],
+   [
+    5,
+    5,
+    "Um Povo (linhagem familiar, clã, cultura, espécie)"
+   ],
+   [
+    6,
+    6,
+    "Um Tipo de Planta (colheita, árvore, erva, floresta)"
+   ]
+  ],
+  "intro": "",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "mundo",
+  "id": "invasor",
+  "nome": "Assalto ou invasão: força invasora (evento 5)",
+  "dado": 6,
+  "pg": "GN p. 26",
+  "itens": [
+   [
+    1,
+    1,
+    "Um empreendimento criminoso"
+   ],
+   [
+    2,
+    2,
+    "Um adversário que já foi derrotado"
+   ],
+   [
+    3,
+    3,
+    "Uma facção dividida"
+   ],
+   [
+    4,
+    4,
+    "Uma tribo selvagem"
+   ],
+   [
+    5,
+    5,
+    "Uma sociedade secreta"
+   ],
+   [
+    6,
+    6,
+    "Um aliado traiçoeiro"
+   ]
+  ],
+  "intro": "",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "mundo",
+  "id": "descoberta",
+  "nome": "Descobertas (evento 6)",
+  "dado": 8,
+  "pg": "GN p. 26",
+  "itens": [
+   [
+    1,
+    1,
+    "Ruína ancestral/Cidade Perdida de uma Espécie Lendária"
+   ],
+   [
+    2,
+    2,
+    "Animal/Monstro/Mutação"
+   ],
+   [
+    3,
+    3,
+    "Invenção/Tecnologia/Arma"
+   ],
+   [
+    4,
+    4,
+    "Novo (ou redescoberto) Artefato"
+   ],
+   [
+    5,
+    5,
+    "Nova Terra (ilha, região, subterrâneo)"
+   ],
+   [
+    6,
+    6,
+    "Povo (espécie, tribo, civilização perdida, colônia)"
+   ],
+   [
+    7,
+    7,
+    "Planta (erva milagrosa, fungo parasita, planta racional)"
+   ],
+   [
+    8,
+    8,
+    "Recurso ou riqueza (ouro, gemas, mitral)"
+   ]
+  ],
+  "intro": "",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "mundo",
+  "id": "calamidade",
+  "nome": "Calamidade (evento 7)",
+  "dado": 6,
+  "pg": "GN p. 27",
+  "itens": [
+   [
+    1,
+    1,
+    "Fome/Seca"
+   ],
+   [
+    2,
+    2,
+    "Incêndio"
+   ],
+   [
+    3,
+    3,
+    "Praga/Doença"
+   ],
+   [
+    4,
+    4,
+    "Impacto Meteórico"
+   ],
+   [
+    5,
+    5,
+    "Desastre Natural Catastrófico (furacão, terremoto, tsunami, erupção vulcânica)"
+   ],
+   [
+    6,
+    6,
+    "Experimento Científico Que Deu Errado"
+   ]
+  ],
+  "intro": "Se o resultado não combinar com o cenário (uma enchente no deserto?), pode rolar de novo, mas justificar o desastre costuma dar ideias melhores.",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "mundo",
+  "id": "organizacao",
+  "nome": "Nova organização (evento 8)",
+  "dado": 8,
+  "pg": "GN p. 27",
+  "itens": [
+   [
+    1,
+    1,
+    "Sindicato do Crime/Confederação de Bandidos"
+   ],
+   [
+    2,
+    2,
+    "Guilda (pedreiros, boticários, ourives)"
+   ],
+   [
+    3,
+    3,
+    "Ordem Militar"
+   ],
+   [
+    4,
+    4,
+    "Nova Dinastia/Tribo/Clã Familiar"
+   ],
+   [
+    5,
+    5,
+    "Filosofia"
+   ],
+   [
+    6,
+    6,
+    "Reino (vila, cidade, ducado, reinado)"
+   ],
+   [
+    7,
+    7,
+    "Escola/Universidade"
+   ],
+   [
+    8,
+    8,
+    "Sociedade/Culto/Cabala Secreta"
+   ]
+  ],
+  "intro": "",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "mundo",
+  "id": "fechados",
+  "nome": "Eventos fechados (objetivos baseados em eventos)",
+  "dado": 100,
+  "pg": "GN p. 42",
+  "itens": [
+   [
+    1,
+    2,
+    "Aniversário de reinado de um monarca"
+   ],
+   [
+    3,
+    4,
+    "Aniversário de um evento importante"
+   ],
+   [
+    5,
+    8,
+    "Evento de arena"
+   ],
+   [
+    9,
+    12,
+    "Chegada de uma caravana ou navio"
+   ],
+   [
+    13,
+    14,
+    "Chegada de um circo"
+   ],
+   [
+    15,
+    18,
+    "Chegada de um PdN importante"
+   ],
+   [
+    19,
+    20,
+    "Atuação artística"
+   ],
+   [
+    21,
+    22,
+    "Evento de atletismo"
+   ],
+   [
+    23,
+    24,
+    "Nascimento de uma criança"
+   ],
+   [
+    25,
+    26,
+    "Aniversário de um PdN importante"
+   ],
+   [
+    27,
+    28,
+    "Aparição de um cometa"
+   ],
+   [
+    29,
+    30,
+    "Comemoração de uma tragédia passada"
+   ],
+   [
+    31,
+    32,
+    "Coroação"
+   ],
+   [
+    33,
+    34,
+    "Reunião do conselho"
+   ],
+   [
+    35,
+    36,
+    "Equinócio ou solstício"
+   ],
+   [
+    37,
+    40,
+    "Execução"
+   ],
+   [
+    41,
+    42,
+    "Lua cheia"
+   ],
+   [
+    43,
+    46,
+    "Funeral"
+   ],
+   [
+    47,
+    48,
+    "Graduação de cadetes"
+   ],
+   [
+    49,
+    50,
+    "Festival da colheita"
+   ],
+   [
+    51,
+    52,
+    "Eclipse solar"
+   ],
+   [
+    53,
+    54,
+    "Posse de um cavaleiro ou outro nobre"
+   ],
+   [
+    55,
+    56,
+    "Eclipse lunar"
+   ],
+   [
+    57,
+    58,
+    "Festival de verão"
+   ],
+   [
+    59,
+    60,
+    "Festival de inverno"
+   ],
+   [
+    61,
+    62,
+    "Migração de criaturas"
+   ],
+   [
+    63,
+    64,
+    "Baile do monarca"
+   ],
+   [
+    65,
+    66,
+    "Lua nova"
+   ],
+   [
+    67,
+    68,
+    "Ano novo"
+   ],
+   [
+    69,
+    72,
+    "Perdão de um prisioneiro"
+   ],
+   [
+    73,
+    74,
+    "Alinhamento planetário"
+   ],
+   [
+    75,
+    76,
+    "Recordação de soldados mortos em batalha"
+   ],
+   [
+    77,
+    78,
+    "Proclamação real"
+   ],
+   [
+    79,
+    80,
+    "Dia de audiência real"
+   ],
+   [
+    81,
+    84,
+    "Assinatura de um tratado"
+   ],
+   [
+    85,
+    88,
+    "Festival popular"
+   ],
+   [
+    89,
+    92,
+    "Torneio"
+   ],
+   [
+    93,
+    96,
+    "Julgamento"
+   ],
+   [
+    97,
+    98,
+    "Insurreição violenta"
+   ],
+   [
+    99,
+    100,
+    "Casamento ou aniversário de casamento"
+   ]
+  ],
+  "intro": "Uma aventura pode ser baseada inteiramente num evento com data marcada, ou o evento pode servir de isca para os jogadores.",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "governo",
+  "id": "governo",
+  "nome": "Formas de governo",
+  "dado": 100,
+  "pg": "GN p. 16–17",
+  "itens": [
+   [
+    1,
+    1,
+    "Anarquia",
+    "Não existe um governo, isso pode significar um descontrole absoluto da região ou um grupo de pessoas unidas para fazer com que a sociedade seja cada vez melhor (A cidade Mock Town é um exemplo)."
+   ],
+   [
+    2,
+    17,
+    "Autocracia",
+    "Um governante hereditário detém poder absoluto. O autocrata também é sustentado por uma burocracia ou força armada bem desenvolvida ou se mantém como a única autoridade em uma sociedade (O país Dressrosa, durante o reinado de Doflamingo, é um exemplo)."
+   ],
+   [
+    18,
+    19,
+    "Burocracia",
+    "Vários departamentos compõem o governo, cada um responsável por um aspecto dele. Os chefes de departamento, os ministros ou secretários respondem a um autocrata representativo ou a um conselho (A ilha voadora, Weatheria, é um exemplo)."
+   ],
+   [
+    20,
+    25,
+    "Cleptocracia",
+    "Esse governo é composto por grupos ou indivíduos que buscam principalmente riqueza para si mesmos, frequentemente as custas de seus súditos. Um reino governado por guildas de ladrões também poderia cair nessa categoria (A ilha Hachinosu, governada por Barba Negra, é um exemplo)."
+   ],
+   [
+    26,
+    30,
+    "Confederação",
+    "Cada cidade ou metrópole individual dentro de uma confederação governa a si própria, mas todas contribuem com uma liga ou federação que promove (pelo menos na teoria) o bem comum de todos os estados- membro. Condições e atitudes em relação ao governo central variam de lugar para lugar dentro de uma confederação (O arquipélago de Sabaody é um exemplo)."
+   ],
+   [
+    31,
+    33,
+    "Democracia",
+    "Os cidadãos ou seus representantes eleitos determinam as leis em uma democracia. Uma burocracia ou força militar mantém o trabalho diário do governo, com posições preenchidas através de eleições abertas (A forma como o Exército Revolucionário governa suas terras é um exemplo)."
+   ],
+   [
+    34,
+    42,
+    "Ditadura",
+    "Um governante supremo detém autoridade absoluta, mas seu governo não é necessariamente uma dinastia. No mais, ela lembra uma autocracia (A forma como Arlong governou as vilas no East Blue é um exemplo)."
+   ],
+   [
+    43,
+    45,
+    "Feudalismo",
+    "O governo típico da Europa durante a Idade Média, uma sociedade feudal consiste de camadas de suseranos e vassalos. Os vassalos fornecem soldados ou escutagem (pagamento em lugar de serviço militar) para os suseranos que, em troca, prometem proteção aos seus vassalos (O país de Wano é um exemplo)."
+   ],
+   [
+    46,
+    55,
+    "Gerontocracia",
+    "Anciões presidem sua sociedade (A capital do Governo Mundial, Mary Geoise, é um exemplo)."
+   ],
+   [
+    56,
+    57,
+    "Hierarquia",
+    "Um governo feudal ou burocrático onde cada membro, exceto um, é subordinado a outro membro (A ilha Onigashima é um exemplo)."
+   ],
+   [
+    58,
+    59,
+    "Matriarcado",
+    "Essa sociedade é governada pelo membro mais velho ou mais importante de um gênero (A ilha Whole Cake é um exemplo)."
+   ],
+   [
+    60,
+    61,
+    "Meritocracia",
+    "As pessoas mais inteligentes, educadas ou fortes supervisionam a sociedade, frequentemente com uma burocracia para lidar com o trabalho diário de governo (A ilha Ohara é um exemplo)."
+   ],
+   [
+    62,
+    69,
+    "Militocracia",
+    "Líderes militares governam a nação sob leis marciais, usando o exército e outras forças armadas (A ilha Marineford é um exemplo)."
+   ],
+   [
+    70,
+    84,
+    "Monarquia",
+    "Um único soberano hereditário usa a coroa. Diferente de um autocrata, os poderes de um monarca são limitados pelas leis e o governante serve como chefe de uma democracia, estado feudal ou militocracia (O reino de Ryugu, na ilha dos homens-peixe, é um exemplo)."
+   ],
+   [
+    85,
+    89,
+    "Oligarquia",
+    "Um pequeno número de governantes absolutos partilha o poder, possivelmente dividindo as terras em distritos ou províncias sob seus controles, ou se unindo para governar juntos. Um grupo de aventureiro que tome o controle de uma nação juntos poderiam formar uma oligarquia (O arquipélago de Totto Land é um exemplo)."
+   ],
+   [
+    90,
+    92,
+    "Patriarcado",
+    "Essa sociedade é governada pelo membro mais velho ou mais importante de um gênero (A ilha Whole Cake é um exemplo)."
+   ],
+   [
+    93,
+    94,
+    "Plutocracia",
+    "A sociedade é governada pelos ricos. A elite forma um conselho governante, adquirindo representação na corte de um monarca representativo, ou governando por padrão, já que o dinheiro é o verdadeiro poder em um reino."
+   ],
+   [
+    95,
+    96,
+    "República",
+    "O governo é confiado a representantes em uma eleição estabelecida que governa em nome dos eleitores. Qualquer democracia onde apenas proprietários de terras ou certas classes possam votar poderia ser considerada uma república."
+   ],
+   [
+    97,
+    97,
+    "Satrapia",
+    "Conquistadores e representantes de outros governos detêm o poder, governando o assentamento ou região como parte de seu vasto império. Os sátrapas são burocratas e oficiais militares."
+   ],
+   [
+    98,
+    100,
+    "Teocracia",
+    "A liderança pertence a um representante direto ou a um corpo de agentes de uma divindade. Os centros de poder em uma teocracia são geralmente localizados em locais sagrados (A ilha Skypiea é um exemplo)."
+   ]
+  ],
+  "intro": "Para uma nação ou cidade. Cada forma traz um exemplo do mundo de One Piece.",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "encontro",
+  "id": "selvagem",
+  "nome": "Encontros em um ambiente selvagem",
+  "dado": 20,
+  "pg": "GN p. 48",
+  "itens": [
+   [
+    1,
+    1,
+    "1 Pássaro Gigante"
+   ],
+   [
+    2,
+    2,
+    "1 Giragon"
+   ],
+   [
+    3,
+    3,
+    "Resquícios de antiga civilização coberta por musgo"
+   ],
+   [
+    4,
+    4,
+    "1d4 Cowball"
+   ],
+   [
+    5,
+    5,
+    "1d4 Humandrill Jovem liderados por 1 Humandrill Soldado"
+   ],
+   [
+    6,
+    6,
+    "Um doce aroma carregado por uma brisa suave"
+   ],
+   [
+    7,
+    7,
+    "Uma estátua antiga coberta por vegetação"
+   ],
+   [
+    8,
+    8,
+    "1 Wany"
+   ],
+   [
+    9,
+    9,
+    "1 Fat Lion"
+   ],
+   [
+    10,
+    10,
+    "1 Red Fang"
+   ],
+   [
+    11,
+    11,
+    "Um enxame de insetos surge e assusta os personagens"
+   ],
+   [
+    12,
+    12,
+    "1d4 Planta Carnívora Diabólica"
+   ],
+   [
+    13,
+    13,
+    "1 Gorila Selvagem"
+   ],
+   [
+    14,
+    14,
+    "1 Super Pardal"
+   ],
+   [
+    15,
+    15,
+    "O chão inteiro desaba e abre um novo ambiente aos personagens"
+   ],
+   [
+    16,
+    16,
+    "1 Louva-a-Deus Gigante"
+   ],
+   [
+    17,
+    17,
+    "1 Morcego Gigante"
+   ],
+   [
+    18,
+    18,
+    "1d4 Golden Bat"
+   ],
+   [
+    19,
+    19,
+    "1 Guntai Ari"
+   ],
+   [
+    20,
+    20,
+    "1 Leão Gigante"
+   ]
+  ],
+  "intro": "Criaturas com os blocos de estatística no Manual dos Inimigos. Um encontro justo: uma criatura com ND igual ou menor que o nível do grupo, ou um grupo de XP fácil, médio ou difícil. Nem todo encontro precisa virar luta.",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "encontro",
+  "id": "urbano",
+  "nome": "Encontros aleatórios urbanos",
+  "dado": 12,
+  "pg": "GN p. 63–64",
+  "itens": [
+   [
+    1,
+    1,
+    "Acompanhante",
+    "Alguém do lugar se interessa amigavelmente pelo grupo. Reviravolta: pode ser um espião mandado para coletar informações."
+   ],
+   [
+    2,
+    2,
+    "Animais à solta",
+    "Um ou mais animais inesperados soltos na rua: de babuínos a um urso, tigre ou elefante que fugiu do circo."
+   ],
+   [
+    3,
+    3,
+    "Anúncio",
+    "Um arauto, pregador ou louco faz um anúncio na rua. Pode pressagiar um evento (execução pública), dar um decreto real ou trazer um augúrio."
+   ],
+   [
+    4,
+    4,
+    "Batedor de carteira",
+    "Um ladrão (use o pirata ardiloso do Manual dos Inimigos) tenta roubar um personagem. Quem tiver Vontade (Percepção) passiva igual ou maior que a Destreza (Prestidigitação) dele pega o gatuno."
+   ],
+   [
+    5,
+    5,
+    "Bêbado",
+    "Um bêbado alegre cambaleia até um membro aleatório do grupo, confundindo-o com outra pessoa."
+   ],
+   [
+    6,
+    6,
+    "Briga",
+    "Uma briga perto dos aventureiros: de bar, entre gangues rivais ou guardas contra criminosos. Podem ser testemunhas, atingidos ou confundidos com um dos lados."
+   ],
+   [
+    7,
+    7,
+    "Cadáver",
+    "Os aventureiros encontram um cadáver humanoide."
+   ],
+   [
+    8,
+    8,
+    "Espetáculo",
+    "Entretenimento público: cantor talentoso, circo de rua, marionetes, mágica, visita real ou execução pública."
+   ],
+   [
+    9,
+    9,
+    "Garoto de rua",
+    "Um garoto de rua se aproxima e persegue o grupo por todo lado até ser afugentado."
+   ],
+   [
+    10,
+    10,
+    "Incêndio",
+    "Um incêndio começa e os personagens podem ajudar a apagar as chamas antes que se espalhem."
+   ],
+   [
+    11,
+    11,
+    "Transação suspeita",
+    "Os personagens veem uma transação suspeita entre duas figuras encapuzadas."
+   ],
+   [
+    12,
+    12,
+    "Valentões",
+    "1d4 + 2 valentões intimidam um forasteiro. Um valentão foge assim que sofrer qualquer dano."
+   ]
+  ],
+  "intro": "Verifique pelo menos uma vez por dia e uma vez por noite, se os personagens estiverem fora. Role de novo se o resultado não fizer sentido na hora do dia.",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "encontro",
+  "id": "mar",
+  "nome": "Encontros marítimos",
+  "dado": 10,
+  "pg": "GN p. 66",
+  "itens": [],
+  "intro": "Ao falhar no Teste de Navegação. Esta é a mesma tabela dos botões da Colinha e da Viagem.",
+  "perguntas": [],
+  "ref": "mar"
+ },
+ {
+  "grupo": "encontro",
+  "id": "submerso",
+  "nome": "Encontros aleatórios submersos",
+  "dado": 10,
+  "pg": "GN p. 68",
+  "itens": [
+   [
+    1,
+    1,
+    "Navio afundado coberto por cracas"
+   ],
+   [
+    2,
+    2,
+    "Navio afundado com um baku zame rondando em volta dele (50% de chance de conter tesouro: role a tabela de tesouros)"
+   ],
+   [
+    3,
+    3,
+    "Rei do mar filhote"
+   ],
+   [
+    4,
+    4,
+    "Tubarão de chifres"
+   ],
+   [
+    5,
+    5,
+    "Campo de ostras gigantes (cada ostra tem 1% de chance de ter uma pérola gigante de ฿ 100.000.000 dentro)"
+   ],
+   [
+    6,
+    6,
+    "Ruína inundada"
+   ],
+   [
+    7,
+    7,
+    "Estátua ou monolito afundado"
+   ],
+   [
+    8,
+    8,
+    "Uma criatura marinha amigável e curiosa"
+   ],
+   [
+    9,
+    9,
+    "Campo de algas enorme"
+   ],
+   [
+    10,
+    10,
+    "Caverna submersa vazia"
+   ]
+  ],
+  "intro": "Pode checar com a mesma frequência dos encontros em terra.",
+  "perguntas": [],
+  "ref": null
+ },
+ {
+  "grupo": "encontro",
+  "id": "batalha",
+  "nome": "Eventos que modificam a batalha naval",
+  "dado": 6,
+  "pg": "GN p. 70",
+  "itens": [
+   [
+    1,
+    1,
+    "Evento inesperado",
+    "Algum dos “Encontros Marítimos” (maremoto, ciclone, tufão) surge no meio da batalha e atrapalha todos, ou ajuda os jogadores ou os inimigos."
+   ],
+   [
+    2,
+    2,
+    "Tormenta",
+    "Uma maré turbulenta começa a afastar ou aproximar os inimigos, ou move todos para locais que complicam o combate."
+   ],
+   [
+    3,
+    3,
+    "Evento de grandes proporções",
+    "Algo grande muda o rumo da aventura: uma Knock Up Stream manda os jogadores para o céu, uma criatura imensa devora o barco, um maremoto separa o grupo do navio e leva a uma ilha desconhecida."
+   ],
+   [
+    4,
+    4,
+    "Ataque inesperado",
+    "Uma imensa criatura marinha ou alada ataca as embarcações inimigas. O grupo decide entre esperar o resultado ou fugir. Se continuar atacando, pode chamar a atenção da criatura."
+   ],
+   [
+    5,
+    5,
+    "Visão obstruída",
+    "Neblina densa ou chuva forte cobre tudo. Pode atingir o ambiente todo ou só um lado, deixando quem está fora sem saber o que ocorre e quem está dentro cego."
+   ],
+   [
+    6,
+    6,
+    "Perigo constante",
+    "O campo de batalha fica mais perigoso: uma nuvem carregada bombardeia com raios, ou um navio submerso emerge e espalha bombas ou ácido. Testes para a embarcação não sofrer grandes danos."
+   ]
+  ],
+  "intro": "Role um d6 para ver quanto o evento dura: 10 minutos para cada número do dado.",
+  "perguntas": [],
+  "ref": null
+ }
+]

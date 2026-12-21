@@ -1,0 +1,4963 @@
+[
+ {
+  "id": "mesa",
+  "titulo": "Nossa mesa",
+  "resumo": "O que combinamos, o que falta decidir e lembretes para narrar.",
+  "cartoes": [
+   {
+    "titulo": "Regras da nossa mesa",
+    "mesa": true,
+    "nota": false,
+    "fonte": "",
+    "blocos": [
+     {
+      "t": [
+       "- **Grupo:** 4 jogadores (um 5º só como exceção).",
+       "- **Nível inicial:** 3º (Proficiência +2).",
+       "- **Nível sobe por marco:** fim de arco, mini-arco ou grande feito = **+1 nível para todos**. Ex.: fugir de Mary Geoise → nível 4.",
+       "- **XP só em encontro improvisado** (o que não estava no roteiro). Ele enche a Barra de Bônus (seção Níveis e XP).",
+       "- **Teto:** no máximo **+2 níveis por arco** (1 do marco + 1 da barra).",
+       "- **Kits de profissão:** com pelo menos 1 kit dá para usar. Se o 1d4 pedir mais do que tem, gasta o que sobrou.",
+       "- **Haki do Rei:** desperta por atitude e decisão do personagem. Nunca é prêmio automático de roteiro.",
+       "- **Técnica com requisito de outra coisa ativa** (ex.: ROOM): o desconto de PP já está no custo impresso."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ainda a decidir",
+    "mesa": true,
+    "nota": false,
+    "fonte": "",
+    "blocos": [
+     {
+      "t": [
+       "! Anote aqui o que for decidido na mesa.",
+       "- **ROOM e inconsciência:** proposta: a ROOM some se a usuária desmaiar.",
+       "- **Uso Alternativo** (Paramecia): vale só para técnicas da fruta ou também do estilo?",
+       "- **Kiri Shigure:** proposta: primeiro rola a Salvaguarda, depois aplica a redução no dano que sobrou.",
+       "- **Dificuldade Inefável no 6º nível:** +2 de CD (leitura do livro) ou +3 (fórmula da ficha)?",
+       "- **CD das técnicas de Akuma no Mi:** o livro diz \"atributo apropriado\". Defina por fruta."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Lembretes de narração",
+    "mesa": true,
+    "nota": false,
+    "fonte": "Dicas · LJ p. 8 · GN p. 106",
+    "blocos": [
+     {
+      "t": [
+       "## O ciclo do jogo",
+       "- **1.** Descreva a cena. **2.** Pergunte: \"o que vocês fazem?\" **3.** Narre o resultado.",
+       "## Quando pedir dado",
+       "- Só se falhar tiver consequência. Fácil demais ou impossível: não rola.",
+       "- Escolha a CD **antes** de ver o dado: 10 fácil, 15 moderado, 20 difícil.",
+       "- Falhar não é \"nada acontece\": avance com um custo (perde tempo, chama atenção, gasta recurso).",
+       "## Na mesa",
+       "- Dê a vez para cada jogador em toda cena. Pergunte primeiro a quem está quieto.",
+       "- Antes do combate: posições, iniciativa e o PV de cada inimigo anotado.",
+       "- Vantagem para ideia criativa, desvantagem para plano ruim.",
+       "- Na dúvida, decida rápido e siga o jogo. Confira a regra depois.",
+       "- Termine a sessão num gancho e anote o que mudou no mundo."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Nomes rápidos",
+    "mesa": false,
+    "nota": false,
+    "fonte": "Dica de mesa",
+    "blocos": [
+     {
+      "table": [
+       [
+        "d6",
+        "Pirata",
+        "Marinheiro",
+        "Civil"
+       ],
+       [
+        "1",
+        "Gancho Bento",
+        "Tenente Morita",
+        "Dona Hana"
+       ],
+       [
+        "2",
+        "Barba-Ferro",
+        "Cabo Daiki",
+        "Velho Tobio"
+       ],
+       [
+        "3",
+        "Rasga-Vela",
+        "Sargento Kuro",
+        "Mika do porto"
+       ],
+       [
+        "4",
+        "Olho-Fundo",
+        "Capitão Nagase",
+        "Seu Genzo"
+       ],
+       [
+        "5",
+        "Dente-de-Ouro",
+        "Soldado Ryu",
+        "Pequena Suzu"
+       ],
+       [
+        "6",
+        "Cinco-Facas",
+        "Comodoro Ishida",
+        "Ferreiro Okubo"
+       ]
+      ],
+      "colW": [
+       0.1,
+       0.3,
+       0.32,
+       0.28
+      ],
+      "align": [
+       "center",
+       "left",
+       "left",
+       "left"
+      ],
+      "d": -0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "turno",
+  "titulo": "Turno e ações",
+  "resumo": "Ordem do combate, o que cabe num turno e como se mover.",
+  "cartoes": [
+   {
+    "titulo": "Ordem do combate",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 284",
+    "blocos": [
+     {
+      "t": [
+       "**1. Surpresa:** quem se esconde rola Des (Furtividade) contra a Percepção passiva do outro lado. Quem não nota a ameaça está surpreso e rola iniciativa com **desvantagem**.",
+       "**2. Posições:** o Narrador define onde todos estão.",
+       "**3. Iniciativa:** teste de Destreza. Grupo de criaturas iguais rola uma vez só. Empate: o Narrador decide (ou cada um rola um d20).",
+       "**4. Turnos** na ordem da iniciativa. 1 rodada = 6 segundos.",
+       "**5. Nova rodada** até a luta acabar."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Seu turno",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 288",
+    "blocos": [
+     {
+      "chips": [
+       "DESLOCAMENTO",
+       "AÇÃO",
+       "AÇÃO PODEROSA"
+      ]
+     },
+     {
+      "t": [
+       "- **Deslocamento:** até o total. Pode dividir antes e depois das ações e entre ataques.",
+       "- **Ação:** uma das ações padrão (cartão Ações padrão), do estilo, da profissão ou improvisada.",
+       "- **Ação Poderosa:** é por ela que saem as **Técnicas de Combate**.",
+       "- **Ação Bônus:** só existe se uma técnica ou característica der. Uma por turno.",
+       "- **Reação:** só se algo der. Uma por rodada; volta no início do seu turno. Pode interromper o turno de outro.",
+       "- **De graça:** falar algo curto e mexer em **1 objeto** (sacar a arma, abrir a porta). O 2º objeto custa uma ação.",
+       "- **Técnicas:** só **1 por turno**, mesmo que sejam diferentes. Exceção: as de ação bônus (uma de ação poderosa + uma de ação bônus)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ações padrão",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 288–289",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Ação",
+        "O que faz"
+       ],
+       [
+        "Atacar",
+        "Ataque corpo a corpo ou à distância. Agarrão e Investida substituem um ataque."
+       ],
+       [
+        "Ajudar",
+        "Aliado tem vantagem no próximo teste da tarefa, ou no 1º ataque contra um alvo a 1,5 m de você."
+       ],
+       [
+        "Disparada",
+        "Ganha deslocamento extra igual ao seu deslocamento."
+       ],
+       [
+        "Esconder",
+        "Teste de Des (Furtividade) para ficar oculto."
+       ],
+       [
+        "Esquivar",
+        "Até seu próximo turno: ataques contra você com desvantagem (se vê o atacante) e vantagem em Salv. de Des."
+       ],
+       [
+        "Estudar",
+        "Teste de Sab para lembrar algo (História, Investigação, Natureza)."
+       ],
+       [
+        "Influenciar",
+        "Persuadir, enganar, intimidar, entreter ou provocar (ver Testes)."
+       ],
+       [
+        "Preparar",
+        "Define um gatilho e o que fará; age com a reação quando ele ocorrer. Técnica preparada: gasta os PP na hora e exige concentração."
+       ],
+       [
+        "Procurar",
+        "Percepção (escondido), Intuição (emoções) ou Sobrevivência (rastros, comida)."
+       ],
+       [
+        "Usar Objeto",
+        "Quando o objeto exige ação ou é o 2º objeto do turno."
+       ],
+       [
+        "Improvisar",
+        "O Narrador diz se dá e qual teste pedir."
+       ]
+      ],
+      "colW": [
+       0.25,
+       0.75
+      ],
+      "boldFirst": true
+     }
+    ]
+   },
+   {
+    "titulo": "Agarrão e Investida",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 291",
+    "blocos": [
+     {
+      "t": [
+       "! Substituem um ataque da ação Atacar. Alvo até 1 tamanho maior e ao alcance.",
+       "- **Agarrar** (1 mão livre): For (Atletismo) contra For (Atletismo) ou Des (Acrobacia) do alvo, ele escolhe. Venceu: alvo **Agarrado**.",
+       "- **Escapar:** gasta uma ação e repete o teste resistido.",
+       "- **Arrastar:** seu deslocamento cai pela metade (a menos que o alvo seja 2 tamanhos menor).",
+       "- **Investida:** mesmo teste. Venceu: derruba (**Caído**) ou empurra 1,5 m."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Movimento",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 286",
+    "blocos": [
+     {
+      "t": [
+       "- **Terreno difícil:** cada 1,5 m custa +1,5 m. O espaço de outra criatura também conta.",
+       "- **Caído:** deitar é de graça; levantar custa metade do deslocamento; rastejar custa o dobro.",
+       "- **Atravessar:** aliados, sim. Hostis, só se tiverem 2 tamanhos de diferença. Nunca termine no espaço de alguém.",
+       "- **Escalar, nadar, rastejar:** cada 1,5 m custa +1,5 m (sem deslocamento próprio).",
+       "- **Voo:** se for derrubado ou ficar com deslocamento 0, cai.",
+       "- **Empurrado para um desnível:** Salv. For CD 15 para parar na borda.",
+       "- **Grid:** 1 quadrado = 1,5 m (9 m = 6 quadrados)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Tamanhos",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 287",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Tamanho",
+        "Espaço"
+       ],
+       [
+        "Miúdo",
+        "0,3 m"
+       ],
+       [
+        "Pequeno e Médio",
+        "1,5 m"
+       ],
+       [
+        "Grande",
+        "3 m"
+       ],
+       [
+        "Enorme",
+        "6 m ou 9 m"
+       ],
+       [
+        "Imenso",
+        "18 m ou mais"
+       ]
+      ],
+      "colW": [
+       0.55,
+       0.45
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Diferente do D&D",
+    "mesa": false,
+    "nota": true,
+    "fonte": "LJ p. 192 e 290",
+    "blocos": [
+     {
+      "t": [
+       "- Não existe **Ataque de Oportunidade** como regra geral. Só quem tem característica (ex.: HB Prodígio do Combate).",
+       "- **Técnicas** são jogadas de ataque especiais: bônus de ataque comum não valem nelas, salvo se a descrição disser.",
+       "- **Duas armas:** o dano é de uma só; as outras só somam efeitos."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Chegar no alvo: deslocamento e Disparada",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 286 e 288",
+    "blocos": [
+     {
+      "t": [
+       "! Cada um só se move **no próprio turno**. No turno dos outros ninguém anda (a não ser por reação, ação preparada ou empurrão).",
+       "- **Deslocamento:** no seu turno você anda até o seu deslocamento (ex.: 9 m). Pode quebrar em pedaços, antes e depois das ações e entre ataques.",
+       "- **Disparada (ação):** ganha deslocamento extra igual ao seu deslocamento neste turno (9 m vira 18 m). Gasta a **ação**: quem dispara não usa a ação Atacar no mesmo turno.",
+       "- **Conta rápida:** alvo a 15 m, deslocamento 9 m. Andando: 9 m no 1º turno, chega e ataca no **2º turno**. Com Disparada: chega **no 1º turno**, mas sem a ação para atacar.",
+       "- **Ação Poderosa continua livre:** a Disparada gasta só a ação. Quem tem técnica ainda pode usá-la depois de correr.",
+       "- **Deslocamento reduzido** (condição, terreno difícil, levantar do chão) reduz a Disparada na mesma medida."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Preparar: esperar o inimigo chegar",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 289",
+    "blocos": [
+     {
+      "t": [
+       "- **Como usa:** gasta a **ação** no seu turno. Diz o **gatilho** (algo que dê para perceber) e o que vai fazer: uma ação ou andar até o seu deslocamento.",
+       "- **Quando dispara:** quando o gatilho acontecer, você age com a **reação** (ou escolhe ignorar). Vale **até o início do seu próximo turno**.",
+       "- **Exemplo:** \"se ele chegar perto, eu ataco\". O inimigo a 15 m com 9 m de deslocamento: se ele só andar, não chega neste turno e a ação preparada **se perde** no começo do seu próximo turno. Se ele usar Disparada, chega e você ataca na hora.",
+       "- **Só 1 reação por rodada.** Se já gastou a reação, não dispara.",
+       "- **Preparar uma Técnica:** usa Preparar junto com a ação poderosa, **gasta o PP na hora** e segura a técnica com **concentração**. Levou dano antes do gatilho: teste de concentração; se falhar, a técnica se perde.",
+       "! Dica de mesa: antes de o jogador preparar, diga a distância e o deslocamento do alvo. Assim ele sabe se o gatilho pode acontecer nesta rodada."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ataque",
+  "titulo": "Ataque, dano e morte",
+  "resumo": "Acertar, causar dano, cair a 0 PV e voltar.",
+  "cartoes": [
+   {
+    "titulo": "Jogada de ataque",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 290",
+    "blocos": [
+     {
+      "t": [
+       "**d20 + modificador + Proficiência ≥ CR** do alvo = acertou.",
+       "- **Corpo a corpo:** For. **À distância:** Des. Acuidade e Arremesso deixam trocar; a arma favorita usa o atributo primário.",
+       "- **Técnica:** Proficiência + atributo definido pelo estilo ou pela fruta.",
+       "- **20 natural:** acerta sempre e é **crítico**: role todos os dados de dano 2 vezes e some os modificadores uma vez.",
+       "- **1 natural:** erra sempre.",
+       "- **Expertise:** crítico natural com arma proficiente ativa o efeito especial da arma (seção Loja e preços)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ataque comum × Técnica",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 37, 192 e 290",
+    "blocos": [
+     {
+      "table": [
+       [
+        "",
+        "Ataque comum (arma)",
+        "Técnica"
+       ],
+       [
+        "Para acertar",
+        "d20 + atributo da arma + Prof. + bônus de ataque",
+        "d20 + Prof. + atributo do estilo ou da fruta"
+       ],
+       [
+        "Atributo",
+        "Corpo a corpo = Força · distância = Destreza · Acuidade escolhe · Arma Favorita pode usar o atributo primário",
+        "O estilo ou a fruta diz qual"
+       ],
+       [
+        "Dano",
+        "Dado da arma + mesmo atributo",
+        "O dano escrito na técnica"
+       ],
+       [
+        "Bônus de \"ataque comum\"",
+        "Valem",
+        "Não valem (só se o texto disser)"
+       ],
+       [
+        "Quantas por turno",
+        "As da ação Atacar",
+        "1 técnica (+1 de ação bônus)"
+       ]
+      ],
+      "colW": [
+       0.24,
+       0.4,
+       0.36
+      ]
+     },
+     {
+      "t": [
+       "! O bônus (+5, +7…) é só para ACERTAR. Ele nunca soma no dano."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Cobertura",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 291",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Cobertura",
+        "Bônus do alvo"
+       ],
+       [
+        "Meia (metade do corpo)",
+        "+2 na CR e nas Salv. de Des"
+       ],
+       [
+        "Três quartos",
+        "+5 na CR e nas Salv. de Des"
+       ],
+       [
+        "Total",
+        "Não pode ser alvo direto (só área)"
+       ]
+      ],
+      "colW": [
+       0.42,
+       0.58
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Dano e resistência",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 292",
+    "blocos": [
+     {
+      "t": [
+       "- Arma: role o dano e some o mesmo modificador do ataque. A técnica diz se soma algo.",
+       "- **Área:** role o dano **uma vez** para todos os alvos.",
+       "- **Desarmado:** 1 + mod. de For, contundente.",
+       "- **Resistência:** metade (para baixo). **Vulnerabilidade:** dobro. Aplique **depois** dos outros modificadores. Duas resistências ao mesmo tipo valem como uma.",
+       "! Ex.: 25 de dano − 5 da pele = 20 → com resistência = 10.",
+       "- **Verdadeiro:** ignora resistência e invulnerabilidade.",
+       "- **Dados extras** sem tipo definido: escolha qualquer dado que já está rolando.",
+       "## Tipos de dano",
+       "Ácido · Contundente · Cortante · Elétrico · Energia · Fogo · Frio · Perfurante · Psíquico · Trovejante · Veneno · **Verdadeiro**"
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Concentração",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 267",
+    "blocos": [
+     {
+      "t": [
+       "- Ao sofrer dano: **Salv. de Con, CD 10 ou metade do dano** (o maior). Uma salvaguarda por fonte de dano.",
+       "- **Perde se:** usar outra coisa que exige concentração, ficar incapacitado ou morrer.",
+       "- Ambiente violento (onda na tempestade): Salv. Con CD 10.",
+       "- Mover e atacar **não** quebram a concentração. Encerrar é de graça."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Zero PV e morte",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 293",
+    "blocos": [
+     {
+      "t": [
+       "- **0 PV:** cai **inconsciente** até receber qualquer cura.",
+       "- **Morte instantânea:** se o dano que sobra depois de zerar for **≥ PV máximo**.",
+       "- **PV negativos:** dano sofrido enquanto está em 0 se acumula. Somou ≥ PV máximo: **morre**. Zera ao ser curado.",
+       "- **Nocautear:** quem zera o alvo com ataque corpo a corpo pode escolher só deixá-lo inconsciente.",
+       "- **Inimigos comuns** morrem em 0. Vilões importantes podem usar as regras de PV negativos.",
+       "- **Descrever:** acima da metade, sem marcas; abaixo da metade, feridas visíveis (\"ensanguentado\")."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "PV temporários e cura",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 292–293",
+    "blocos": [
+     {
+      "t": [
+       "- **PV temporários** são gastos primeiro e podem passar do máximo.",
+       "- **Não somam:** escolha manter os antigos ou ficar com os novos.",
+       "- Cura não devolve PV temporários e eles não acordam quem está em 0.",
+       "- Duram até acabar ou até um descanso longo (salvo outra duração).",
+       "- **Cura** soma aos PV atuais até o máximo; o excesso é perdido.",
+       "- **Kit de primeiros socorros:** 5 minutos, quem está em 0 volta com 1 PV."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vantagem",
+  "titulo": "Vantagem e exaustão",
+  "resumo": "Bônus soma, vantagem rola outro dado. E tudo sobre cansaço.",
+  "cartoes": [
+   {
+    "titulo": "Bônus × Vantagem",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 258",
+    "blocos": [
+     {
+      "t": [
+       "## Bônus = um número que você SOMA",
+       "- Atributo (+3), Proficiência (+2), Promessa Nobre (+2)… Bônus diferentes se somam.",
+       "## Vantagem = um DADO a mais",
+       "- Rola **2d20 e fica com o maior**. Desvantagem: fica com o **menor**. Depois soma os bônus normalmente.",
+       "- Duas fontes de vantagem continuam sendo **só 2 dados**.",
+       "- Vantagem + desvantagem na mesma jogada = **se anulam** (rola 1 dado).",
+       "- Rerrolagem com vantagem: só um dos dois dados é rolado de novo.",
+       "! Ex.: vantagem, sai 6 e 15 → usa 15 → 15 + 6 de bônus = 21."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "De onde vem vantagem e desvantagem",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 258, 269–271 e 288–290",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Situação",
+        "Quem ganha o quê"
+       ],
+       [
+        "Ajudar (ação)",
+        "Aliado: vantagem no próximo teste ou ataque"
+       ],
+       [
+        "Esquivar (ação)",
+        "Atacantes que você vê: desvantagem · você: vantagem em Salv. Des"
+       ],
+       [
+        "Atacar quem não vê você",
+        "Vantagem"
+       ],
+       [
+        "Atacar quem você não vê",
+        "Desvantagem"
+       ],
+       [
+        "Alvo Caído",
+        "Vantagem a 1,5 m · desvantagem de longe"
+       ],
+       [
+        "Alvo Cego, Atordoado, Impedido, Paralisado ou Inconsciente",
+        "Ataques contra ele: vantagem"
+       ],
+       [
+        "Você Invisível",
+        "Seus ataques: vantagem · contra você: desvantagem"
+       ],
+       [
+        "Você Envenenado",
+        "Seus ataques e testes: desvantagem"
+       ],
+       [
+        "Você Amedrontado",
+        "Ataque comum e testes: desvantagem, só com a fonte do medo à vista"
+       ],
+       [
+        "Você Caído",
+        "Seus ataques: desvantagem"
+       ],
+       [
+        "Ataque à distância com hostil a 1,5 m",
+        "Desvantagem"
+       ],
+       [
+        "Além do alcance normal da arma",
+        "Desvantagem"
+       ],
+       [
+        "Ideia criativa / plano ruim",
+        "O Narrador pode dar vantagem / desvantagem"
+       ]
+      ],
+      "colW": [
+       0.52,
+       0.48
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Proficiência e \"metade do máximo\"",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 258–259",
+    "blocos": [
+     {
+      "t": [
+       "## Proficiência",
+       "- Soma **uma vez só** por jogada, mesmo que duas regras mandem somar.",
+       "- Dobrar a proficiência em algo em que você não é proficiente = continua 0.",
+       "## \"O mínimo é metade do máximo\"",
+       "- Calcule o maior resultado possível dos dados e divida por 2. Esse é o piso.",
+       "! Ex.: 3d8 → máximo 24 → piso 12. Rolou 7? Conta 12. Rolou 18? Conta 18."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Exaustão",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 37",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Nível",
+        "Todo d20",
+        "Deslocamento"
+       ],
+       [
+        "1",
+        "−2",
+        "−1,5 m"
+       ],
+       [
+        "2",
+        "−4",
+        "−3 m"
+       ],
+       [
+        "3",
+        "−6",
+        "−4,5 m"
+       ],
+       [
+        "4",
+        "−8",
+        "−6 m"
+       ],
+       [
+        "5",
+        "−10",
+        "−7,5 m"
+       ],
+       [
+        "6",
+        "Desmaio",
+        "Desmaio"
+       ]
+      ],
+      "colW": [
+       0.24,
+       0.36,
+       0.4
+      ],
+      "align": [
+       "center",
+       "center",
+       "center"
+      ]
+     },
+     {
+      "t": [
+       "- **Acumula:** cada nova exaustão sobe 1 nível.",
+       "- Com qualquer exaustão, o descanso longo devolve só **metade dos PP**."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Como ganha e como tira exaustão",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 37, 144, 211, 276 e 280 · GN p. 60",
+    "blocos": [
+     {
+      "t": [
+       "## Ganha",
+       "- **Sobrecarga:** usar técnica sem PP = níveis iguais ao grau da técnica.",
+       "- **Se forçar ao limite** (opcional): gastar mais de 10 + nível em PP num turno = +1 (some no fim do encontro).",
+       "- **Marcha forçada:** cada hora além de 8, Salv. Con CD 10 + 1 por hora extra.",
+       "- **Fome:** depois de 3 + mod. Con dias sem comer, +1 por dia.",
+       "- **Sede:** metade da água = Salv. Con CD 15; menos que metade = +1 direto.",
+       "- **Frio extremo** (Salv. Con CD 10 por hora) e **calor extremo** sem água (CD 5 +1 por hora).",
+       "- Técnicas e características que digam isso no texto.",
+       "## Tira",
+       "- **Descanso longo:** −1 nível. Exaustão de **fome ou sede** só sai depois de comer ou beber.",
+       "- **Cozinheiro:** Refeição do Chef dá −1 a mais no descanso longo e pode tirar −1 fora de combate.",
+       "- **Zoan · Vigor Animalesco:** −1 nível (1× por descanso longo)."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "condicoes",
+  "titulo": "Condições",
+  "resumo": "Cada condição, o que faz e quanto custa em PP numa técnica de Akuma no Mi.",
+  "cartoes": [
+   {
+    "titulo": "Condições A–E",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 269–271",
+    "blocos": [
+     {
+      "t": [
+       "## AGARRADO   ·  1 PP",
+       "Deslocamento 0, sem bônus de deslocamento. **Não dá desvantagem.** Acaba se quem agarra soltar ou ficar incapacitado.",
+       "## AMEDRONTADO   ·  1 PP",
+       "Desvantagem em testes e ataques (comum) enquanto vê a fonte do medo. Não pode se aproximar dela.",
+       "## ATORDOADO   ·  6 PP",
+       "**Incapacitado.** Não se move, fala com dificuldade. Falha em Salv. de For e Des. Ataques contra: vantagem. Crítico nele: +2 dados.",
+       "## BÊBADO   ·  1 PP",
+       "Desvantagem em Salvaguardas e testes de Des. Acaba com descanso, café forte, água fria ou um choque.",
+       "## CAÍDO   ·  1 PP",
+       "Só rasteja. Desvantagem nos ataques. Ataques contra: vantagem a 1,5 m, desvantagem de longe. Levantar = metade do deslocamento.",
+       "## CEGO   ·  1 PP",
+       "Falha em testes que dependem de visão. Ataques contra: vantagem. Seus ataques: desvantagem.",
+       "## EMPODERADO ✦   ·  3 PP",
+       "Ataque corpo a corpo comum vira 1d12 + mod. PP de técnica que erra não são gastos. Ignora terreno difícil.",
+       "## ENFEITIÇADO   ·  2 PP",
+       "Não pode atacar nem prejudicar quem o enfeitiçou, que tem vantagem nos testes sociais com ele."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Condições E–I",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 269–271",
+    "blocos": [
+     {
+      "t": [
+       "## ENFRAQUECIDO   ·  — PP",
+       "**Água do mar e Kairoseki.** Incapacitado; metade do deslocamento; não nada; sem poderes de Akuma no Mi; desvantagem em testes; ataques contra: vantagem; **falha em todas as Salvaguardas**. Acaba ao tirar a causa.",
+       "## ENFURECIDO   ·  1 PP",
+       "Persegue e ataca a fonte da fúria com desvantagem; ataca quem atrapalhar. Sem concentração. +1d4 de dano corpo a corpo. Dura 1 min (acaba se terminar o turno sem atacar nem sofrer dano). Acalmar: ação + Persuasão CD 13.",
+       "## ENVENENADO   ·  1 PP",
+       "Desvantagem em ataques e testes. Veneno comum passa após 1 dia de descanso.",
+       "## ESTREMECIDO   ·  2 PP",
+       "Desvantagem nos ataques. Não usa técnicas nem concentração. Cada 1,5 m custa +1,5 m.",
+       "## IMPEDIDO   ·  2 PP",
+       "Deslocamento 0. Ataques contra: vantagem. Seus ataques e Salv. de Des: desvantagem.",
+       "## INCAPACITADO   ·  4 PP",
+       "Sem ação, ação poderosa, ação bônus ou reação.",
+       "## INCONSCIENTE   ·  8 PP",
+       "Incapacitado, caído, solta tudo. Falha em Salv. For/Des. Ataques contra: vantagem; acerto a 1,5 m é crítico.",
+       "## INVISÍVEL ✦   ·  5 PP",
+       "Só é achado por barulho ou rastro. Ataques contra: desvantagem. Seus ataques: vantagem."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Condições L–S",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 269–271",
+    "blocos": [
+     {
+      "t": [
+       "## LETÁRGICO   ·  2 PP",
+       "Sem técnicas. Por turno, só uma: ação, ação poderosa ou ação bônus. Dano dos ataques pela metade (menos armas de fogo).",
+       "## PARALISADO   ·  8 PP",
+       "Incapacitado, não se move nem fala. Falha em Salv. For/Des. Ataques contra: vantagem; acerto a 1,5 m é crítico; crítico: +2 dados.",
+       "## QUEIMADO   ·  1 PP",
+       "1d6 de fogo (não reduz) após o 1º ataque de cada turno. Sem concentração. Tratar: ação + Medicina CD 10 ou Sobrevivência CD 16.",
+       "## SANGRAMENTO   ·  1 PP",
+       "1d6 cortante (não reduz) antes de se mover pela 1ª vez no turno. Tratar: ação + Medicina CD 10 ou Sobrevivência CD 16.",
+       "## SONOLENTO   ·  1 PP",
+       "Sem reações. No máximo 1 ataque corpo a corpo por turno. Desvantagem em testes de Des e Sab.",
+       "## SUFOCADO   ·  1 PP",
+       "Não fala. Após 1 + mod. Con rodadas: Salv. Con CD 10 no início de cada turno (+2 por turno) ou cai Inconsciente. Inconsciente e sufocado por mais de 1 min: morre.",
+       "## SURDO   ·  1 PP",
+       "Falha em testes que dependem de audição."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Doente",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 273",
+    "blocos": [
+     {
+      "t": [
+       "- Metade do deslocamento e **metade dos PV máximos**.",
+       "- Desvantagem em Furtividade e Percepção.",
+       "- Falha em salvaguardas de concentração.",
+       "- Todo dano também reduz o PV máximo; se chegar a 0, morre.",
+       "- O PV máximo só volta com a cura completa."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Lembretes",
+    "mesa": false,
+    "nota": true,
+    "fonte": "LJ p. 269",
+    "blocos": [
+     {
+      "t": [
+       "- A mesma condição não acumula: ou tem ou não tem. Cada fonte conta sua duração.",
+       "- **✦** = condição benéfica.",
+       "- **PP** = custo para pôr a condição numa técnica de Akuma no Mi."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "testes",
+  "titulo": "Testes e CDs",
+  "resumo": "Como pedir teste, qual CD usar e o que cada perícia cobre.",
+  "cartoes": [
+   {
+    "titulo": "Como testar",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 259",
+    "blocos": [
+     {
+      "t": [
+       "! Só peça rolagem se falhar tiver consequência.",
+       "**d20 + mod. do atributo + Proficiência** (se proficiente na perícia) **≥ CD**. Empatar com a CD é sucesso."
+      ]
+     },
+     {
+      "table": [
+       [
+        "Dificuldade",
+        "CD"
+       ],
+       [
+        "Muito fácil",
+        "5"
+       ],
+       [
+        "Fácil",
+        "10"
+       ],
+       [
+        "Moderada",
+        "15"
+       ],
+       [
+        "Difícil",
+        "20"
+       ],
+       [
+        "Muito difícil",
+        "25"
+       ],
+       [
+        "Quase impossível",
+        "30"
+       ]
+      ],
+      "colW": [
+       0.72,
+       0.28
+      ],
+      "align": [
+       "left",
+       "center"
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Atributo e Proficiência",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 13 e 258",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Valor",
+        "Mod.",
+        "Valor",
+        "Mod."
+       ],
+       [
+        "1",
+        "−5",
+        "16–17",
+        "+3"
+       ],
+       [
+        "2–3",
+        "−4",
+        "18–19",
+        "+4"
+       ],
+       [
+        "4–5",
+        "−3",
+        "20–21",
+        "+5"
+       ],
+       [
+        "6–7",
+        "−2",
+        "22–23",
+        "+6"
+       ],
+       [
+        "8–9",
+        "−1",
+        "24–25",
+        "+7"
+       ],
+       [
+        "10–11",
+        "+0",
+        "26–27",
+        "+8"
+       ],
+       [
+        "12–13",
+        "+1",
+        "28–29",
+        "+9"
+       ],
+       [
+        "14–15",
+        "+2",
+        "30",
+        "+10"
+       ]
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "d": -0.5
+     },
+     {
+      "table": [
+       [
+        "Nível",
+        "1–4",
+        "5–8",
+        "9–12",
+        "13–16",
+        "17–20"
+       ],
+       [
+        "Prof.",
+        "+2",
+        "+3",
+        "+4",
+        "+5",
+        "+6"
+       ]
+      ],
+      "colW": [
+       0.2,
+       0.14,
+       0.14,
+       0.16,
+       0.18,
+       0.18
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Tipos de teste",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 259–261",
+    "blocos": [
+     {
+      "t": [
+       "- **Vantagem/Desvantagem:** role 2d20, fique com o maior/menor. Várias fontes não somam; vantagem + desvantagem se anulam.",
+       "- **Passivo:** 10 + modificadores (+5 com vantagem, −5 com desvantagem). Ex.: Percepção passiva.",
+       "- **Resistido:** os dois rolam; maior vence. **Empate: nada muda.**",
+       "- **Em equipe:** quem lidera rola com vantagem. Só ajuda quem conseguiria fazer sozinho.",
+       "- **Perícia com outro atributo:** o Narrador pode trocar (Con + Atletismo para nadar longe; For + Intimidação ao quebrar a mesa)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Salvaguardas",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 261",
+    "blocos": [
+     {
+      "t": [
+       "- d20 + mod. (+ Prof. se o estilo der) contra a CD do efeito.",
+       "- Só contra **técnicas, armadilhas, venenos, doenças** e ameaças parecidas."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Influenciar (ação)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 289",
+    "blocos": [
+     {
+      "t": [
+       "- **Voluntária:** faz sem teste. **Relutante:** não faz, sem teste. **Hesitante:** pede teste.",
+       "- Amigável: vantagem. Hostil: desvantagem.",
+       "- **CD 15 ou a Sabedoria da criatura** (o maior).",
+       "- Falhou: só tenta do mesmo jeito em 24 h."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Força",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 261–265",
+    "blocos": [
+     {
+      "t": [
+       "**Atletismo:** escalar, saltar, nadar contra corrente",
+       "**Outros:** se soltar, forçar porta, erguer peso"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Destreza",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 261–265",
+    "blocos": [
+     {
+      "t": [
+       "**Acrobacia:** equilíbrio, cambalhotas, convés balançando",
+       "**Furtividade:** esconder-se, passar sem ser notado",
+       "**Prestidigitação:** truques, roubar, esconder objeto",
+       "**Outros:** iniciativa, pilotar, abrir fechadura"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Constituição",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 261–265",
+    "blocos": [
+     {
+      "t": [
+       "**Sem perícia:** concentração, prender o fôlego, ficar sem comer ou dormir"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Sabedoria",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 261–265",
+    "blocos": [
+     {
+      "t": [
+       "**História:** eventos, figuras lendárias, reinos",
+       "**Investigação:** achar pistas e deduzir",
+       "**Medicina:** tratar ferimentos, Queimado e Sangramento",
+       "**Natureza:** terreno, plantas, animais, clima",
+       "**Sobrevivência:** rastrear, caçar, se orientar, prever o tempo",
+       "**Outros:** ofícios, avaliar itens, jogos de habilidade"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Vontade",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 261–265",
+    "blocos": [
+     {
+      "t": [
+       "**Haki:** usar e resistir ao Haki do Rei, ignorar efeitos de Akuma no Mi",
+       "**Intuição:** perceber intenções e mentiras, prever movimentos",
+       "**Percepção:** ver, ouvir, sentir presenças",
+       "**Sobrenatural:** identificar poderes de Akuma no Mi, façanhas com o próprio poder",
+       "**Sorte:** quando o acaso é o que decide",
+       "**Outros:** sentir a força do oponente, levantar depois de derrotado"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Presença",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 261–265",
+    "blocos": [
+     {
+      "t": [
+       "**Atuação:** entreter com música, dança, histórias",
+       "**Enganação:** esconder a verdade de forma convincente",
+       "**Intimidação:** ameaça aberta ou violência",
+       "**Persuasão:** tato, gentileza, boa índole",
+       "**Provocação:** fazer alguém reagir: atacar você ou agir sem pensar",
+       "**Outros:** arrancar informação, parecer mais ameaçador"
+      ],
+      "d": -0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "poderes",
+  "titulo": "Técnicas, Akuma no Mi e Haki",
+  "resumo": "Regras das técnicas, limites por grau, frutas e Haki.",
+  "cartoes": [
+   {
+    "titulo": "Regras das Técnicas",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 192 e 267",
+    "blocos": [
+     {
+      "t": [
+       "- Saem pela **Ação Poderosa**. Auxiliares: ação bônus ou reação.",
+       "- **1 técnica por turno.** Exceção: a de ação bônus.",
+       "- **CD = 8 + Proficiência + mod. do atributo.** **Ataque = Proficiência + mod.** O estilo diz qual atributo (Samurai: For ou Des). Na Akuma no Mi o livro diz \"atributo apropriado\": a mesa define por fruta.",
+       "- **Área:** salvaguarda (quase sempre Des). Falhou, dano todo; passou, metade.",
+       "- Dano **e** condição: só quem falhou na 1ª salvaguarda faz a 2ª.",
+       "- Efeitos sobre a mesma coisa (CR, dano, deslocamento) **não acumulam**: vale o maior.",
+       "- À distância: alcance = a Linha do grau. Toque usa o alcance da arma.",
+       "- O ponto de origem pode ser posto até o alcance da Linha do grau."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "PP e Sobrecarga",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 36–37",
+    "blocos": [
+     {
+      "t": [
+       "- **PP máximo = 4 × nível.** Descanso longo devolve tudo (só metade com exaustão).",
+       "- **Sobrecarga:** sem PP, usa a técnica de graça e ganha **níveis de exaustão = grau**. Não pode passar do 5º nível (desmaia antes). Não vale para 6º e 7º grau.",
+       "- **Se forçar ao limite** (opcional): até 10 + nível em PP por turno. Passou disso, +1 exaustão até o fim do encontro."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Limites por grau",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 194–195",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Grau",
+        "Nível",
+        "PP",
+        "1 alvo",
+        "Área",
+        "Raio",
+        "Cone",
+        "Linha"
+       ],
+       [
+        "1º",
+        "1",
+        "2",
+        "2d10",
+        "2d6",
+        "3 m",
+        "12 m",
+        "9 m"
+       ],
+       [
+        "2º",
+        "3",
+        "4",
+        "4d10",
+        "4d6",
+        "4,5 m",
+        "15 m",
+        "15 m"
+       ],
+       [
+        "3º",
+        "6",
+        "6",
+        "6d10",
+        "6d6",
+        "6 m",
+        "18 m",
+        "21 m"
+       ],
+       [
+        "4º",
+        "9",
+        "8",
+        "8d10",
+        "8d6",
+        "7,5 m",
+        "21 m",
+        "27 m"
+       ],
+       [
+        "5º",
+        "12",
+        "10",
+        "10d10",
+        "10d6",
+        "9 m",
+        "24 m",
+        "33 m"
+       ],
+       [
+        "6º",
+        "16",
+        "12",
+        "12d10",
+        "12d6",
+        "10,5 m",
+        "27 m",
+        "39 m"
+       ],
+       [
+        "7º",
+        "20",
+        "14",
+        "14d10",
+        "14d6",
+        "12 m",
+        "30 m",
+        "45 m"
+       ],
+       [
+        "Aux.",
+        "1/6/12",
+        "10",
+        "—",
+        "—",
+        "6 m",
+        "18 m",
+        "21 m"
+       ]
+      ],
+      "colW": [
+       0.1,
+       0.13,
+       0.08,
+       0.14,
+       0.13,
+       0.15,
+       0.13,
+       0.14
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     },
+     {
+      "t": [
+       "! 1 PP = 1d10 (alvo único) ou 1d6 (área). Auxiliar não causa dano. Akuma no Mi: 4º e 5º grau exigem Usuário Avançado; 6º e 7º, Desperto. Usuário Simples só ganha Auxiliar no 6º nível."
+      ],
+      "d": -1
+     }
+    ]
+   },
+   {
+    "titulo": "Ataque Combinado (AC)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 36",
+    "blocos": [
+     {
+      "t": [
+       "- **Quando:** no fim do turno de qualquer criatura, se ninguém do AC estiver incapacitado.",
+       "- Abre uma **rodada especial**: cada participante usa 1 técnica. Ninguém se move nem usa ações ou reações.",
+       "- Não gasta a ação poderosa, mas **gasta PP**.",
+       "- O **alvo** mantém os bônus ativos e ganha uma **reação extra** só para o AC.",
+       "- **Técnica válida:** de combate, causa dano, ação poderosa, instantânea, sem condição, não é esfera/cilindro centrado em você.",
+       "- **Todas precisam acertar.** Se uma falhar, todas falham.",
+       "- Ou: um abre mão do dano para dar vantagem aos outros e desvantagem nas salvaguardas contra eles.",
+       "- **1 vez por descanso longo** (2 no 11º nível, 1 por encontro). Depois, a iniciativa segue de onde parou."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Akuma no Mi",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 191–192 e 211",
+    "blocos": [
+     {
+      "t": [
+       "- **Água** (metade do corpo submersa, qualquer líquido) ou **Kairoseki**: fica **Enfraquecido**.",
+       "- **Inimigo natural:** o elemento rival anula ou atrapalha o poder (ex.: areia e água).",
+       "- **Adaptação:** quem come o fruto acima do 1º nível só soma Proficiência após 1 h por nível acima do 1º.",
+       "- **Logia · Intangível:** ataques comuns atravessam; Haki do Armamento, Kairoseki e inimigo natural acertam. Antes do 6º nível é reação (usos = nível).",
+       "- **Paramecia · Uso Alternativo:** 1 técnica **instantânea** que ele já tem, de qualquer grau, sem gastar PP. 1 vez por descanso longo.",
+       "- **Zoan · Vigor:** recupera 20 + nível PV ou −1 exaustão. 1 vez por descanso longo.",
+       "- **MP** (Manifestação de Poder): não gasta PP e não causa dano."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Haki",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 231–234",
+    "blocos": [
+     {
+      "t": [
+       "- **Desperta no 8º nível:** 5 PA, depois +12 PA por nível. Antes disso, só se o Narrador liberar (2 PA + 2 por nível).",
+       "- **Estágios:** Inexperiente 1–20 PA · Treinado 21–70 (proficiente em Haki) · Perito 71+.",
+       "- **CD do Haki = 8 + Proficiência + Vontade.**",
+       "- **Haki do Rei:** quem tem Vontade menor faz Salv. de Vontade ou desmaia por 5 min. Imunes: Vontade 18+, ações lendárias, imunes a medo, outro Rei.",
+       "- **Ganhar PA:** luta de vida ou morte (+10, 1 por descanso longo); voltar de 0 PV, Sobrecarga ou crítico com Armamento (+1); 20 natural em Haki, Intuição, Percepção, Sorte, Intimidação ou Persuasão (+2, 1 por dia)."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "inimigos",
+  "titulo": "Inimigos e encontros",
+  "resumo": "Montar uma luta na hora para 4 jogadores e criar inimigo pelo ND.",
+  "cartoes": [
+   {
+    "titulo": "Limite do grupo de 4",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 45–46",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Nível",
+        "Fácil",
+        "Médio",
+        "Difícil",
+        "Mortal"
+       ],
+       [
+        "3º",
+        "300",
+        "600",
+        "900",
+        "1.600"
+       ],
+       [
+        "4º",
+        "500",
+        "1.000",
+        "1.500",
+        "2.000"
+       ],
+       [
+        "5º",
+        "1.000",
+        "2.000",
+        "3.000",
+        "4.400"
+       ],
+       [
+        "6º",
+        "1.200",
+        "2.400",
+        "3.600",
+        "5.600"
+       ],
+       [
+        "7º",
+        "1.400",
+        "3.000",
+        "4.400",
+        "6.800"
+       ],
+       [
+        "8º",
+        "1.800",
+        "3.600",
+        "5.600",
+        "8.400"
+       ],
+       [
+        "9º",
+        "2.200",
+        "4.400",
+        "6.400",
+        "9.600"
+       ],
+       [
+        "10º",
+        "2.400",
+        "4.800",
+        "7.600",
+        "11.200"
+       ]
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true
+     },
+     {
+      "t": [
+       "! Já é o limite de 1 personagem × 4. Compare com o XP **ajustado** (XP × multiplicador).",
+       "- **5 jogadores:** some mais um personagem e use o multiplicador de baixo."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Encontros prontos · nível 3 (4 jogadores)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "MI · GN p. 45–46",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Encontro",
+        "XP total",
+        "Ajustado",
+        "Dificuldade",
+        "XP cada"
+       ],
+       [
+        "4 Piratas Novatos (ND 1/2)",
+        "400",
+        "× 2 = 800",
+        "Médio",
+        "100"
+       ],
+       [
+        "1 Pirata (ND 2) + 3 Novatos",
+        "750",
+        "× 2 = 1.500",
+        "Difícil",
+        "~ 190"
+       ],
+       [
+        "Patrulha: 1 Cabo (ND 1) + 3 Soldados de 1ª Classe (ND 1/2)",
+        "500",
+        "× 2 = 1.000",
+        "Difícil",
+        "125"
+       ],
+       [
+        "1 F-Wani (ND 3)",
+        "700",
+        "× 1 = 700",
+        "Médio",
+        "175"
+       ],
+       [
+        "2 Peixes Voadores (ND 2)",
+        "900",
+        "× 1,5 = 1.350",
+        "Difícil",
+        "225"
+       ],
+       [
+        "1 Sargento Major (ND 3) + 2 Soldados de 1ª Classe",
+        "900",
+        "× 2 = 1.800",
+        "Mortal",
+        "225"
+       ],
+       [
+        "Rei dos Mares improvisado ND 4 (criar pela tabela de ND)",
+        "1.100",
+        "× 1 = 1.100",
+        "Difícil",
+        "275"
+       ]
+      ],
+      "colW": [
+       0.42,
+       0.13,
+       0.17,
+       0.15,
+       0.13
+      ],
+      "align": [
+       "left",
+       "center",
+       "center",
+       "center",
+       "center"
+      ]
+     },
+     {
+      "t": [
+       "- Fichas no Manual dos Inimigos (Marinha, Piratas, Animais). Trocar nome e visual não muda o ND.",
+       "- O Manual ainda é prévia: **não tem Rei dos Mares**. Monte um com a tabela de ND."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Limite de XP por personagem",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 45",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Nível",
+        "Fácil",
+        "Média",
+        "Difícil",
+        "Mortal"
+       ],
+       [
+        "1º",
+        "25",
+        "50",
+        "75",
+        "100"
+       ],
+       [
+        "2º",
+        "50",
+        "100",
+        "150",
+        "200"
+       ],
+       [
+        "3º",
+        "75",
+        "150",
+        "225",
+        "400"
+       ],
+       [
+        "4º",
+        "125",
+        "250",
+        "375",
+        "500"
+       ],
+       [
+        "5º",
+        "250",
+        "500",
+        "750",
+        "1.100"
+       ],
+       [
+        "6º",
+        "300",
+        "600",
+        "900",
+        "1.400"
+       ],
+       [
+        "7º",
+        "350",
+        "750",
+        "1.100",
+        "1.700"
+       ],
+       [
+        "8º",
+        "450",
+        "900",
+        "1.400",
+        "2.100"
+       ],
+       [
+        "9º",
+        "550",
+        "1.100",
+        "1.600",
+        "2.400"
+       ],
+       [
+        "10º",
+        "600",
+        "1.200",
+        "1.900",
+        "2.800"
+       ],
+       [
+        "11º",
+        "800",
+        "1.500",
+        "2.400",
+        "3.600"
+       ],
+       [
+        "12º",
+        "1.000",
+        "2.000",
+        "3.000",
+        "4.500"
+       ],
+       [
+        "13º",
+        "1.100",
+        "2.200",
+        "3.400",
+        "5.100"
+       ],
+       [
+        "14º",
+        "1.250",
+        "2.500",
+        "3.800",
+        "5.700"
+       ],
+       [
+        "15º",
+        "1.400",
+        "2.800",
+        "4.300",
+        "6.500"
+       ],
+       [
+        "16º",
+        "1.600",
+        "3.200",
+        "4.800",
+        "7.200"
+       ],
+       [
+        "17º",
+        "2.000",
+        "3.900",
+        "5.900",
+        "8.800"
+       ],
+       [
+        "18º",
+        "2.100",
+        "4.200",
+        "6.300",
+        "9.500"
+       ],
+       [
+        "19º",
+        "2.400",
+        "4.900",
+        "7.300",
+        "10.900"
+       ],
+       [
+        "20º",
+        "2.800",
+        "5.700",
+        "8.500",
+        "12.700"
+       ]
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     },
+     {
+      "t": [
+       "## Como montar o encontro",
+       "- **1.** Some o limite de cada personagem (por dificuldade).",
+       "- **2.** Some o XP das criaturas (tabela de ND).",
+       "- **3.** Multiplique pelo número de criaturas (cartão Multiplicador).",
+       "- **4.** O maior limite que esse total alcança é a dificuldade.",
+       "! Ex.: grupo de 4 no 3º nível → Média 600, Difícil 900, Mortal 1.600."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Multiplicador de criaturas",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 46",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Criaturas",
+        "1",
+        "2",
+        "3–6",
+        "7–10",
+        "11–14",
+        "15+"
+       ],
+       [
+        "× XP",
+        "1",
+        "1,5",
+        "2",
+        "2,5",
+        "3",
+        "4"
+       ]
+      ],
+      "colW": [
+       0.22,
+       0.1,
+       0.12,
+       0.13,
+       0.15,
+       0.15,
+       0.13
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true
+     },
+     {
+      "t": [
+       "- **Grupo com menos de 3 PJs:** use o próximo multiplicador acima (1 criatura = ×1,5).",
+       "- **Grupo com 5 ou mais PJs:** use o de baixo (1 criatura = ×0,5).",
+       "- Ignore criaturas bem mais fracas que as outras.",
+       "! O multiplicador só mede dificuldade; o XP dado é o normal."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ajustando a luta",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 47",
+    "blocos": [
+     {
+      "t": [
+       "- **Sobe 1 passo** se o grupo tiver uma desvantagem que o inimigo não tem: grupo surpreso, inimigo com cobertura, inimigo invisível, dano de ambiente só no grupo, grupo pendurado ou preso.",
+       "- **Desce 1 passo** se for o contrário. Benefício e desvantagem se anulam.",
+       "- **ND acima do nível médio** é perigoso em nível baixo: um golpe pode derrubar um PJ.",
+       "- **1 criatura de ND = nível do grupo** já é um desafio razoável para 4 PJs.",
+       "- **Em ondas:** cada onda é um encontro, sem descanso curto entre elas.",
+       "- **Dia de aventura:** 6 a 8 encontros médios ou difíceis e uns 2 descansos curtos."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Inimigo rápido por Nível de Desafio (ND)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 124–126",
+    "blocos": [
+     {
+      "table": [
+       [
+        "ND",
+        "XP",
+        "Prof.",
+        "PP",
+        "CR",
+        "PV",
+        "Ataque",
+        "Dano/rodada",
+        "CD"
+       ],
+       [
+        "0",
+        "0–10",
+        "+2",
+        "—",
+        "≤13",
+        "1–6",
+        "≤+3",
+        "0–1",
+        "≤13"
+       ],
+       [
+        "1/8",
+        "25",
+        "+2",
+        "—",
+        "13",
+        "7–10",
+        "+3",
+        "2–3",
+        "13"
+       ],
+       [
+        "1/4",
+        "50",
+        "+2",
+        "—",
+        "13",
+        "11–20",
+        "+3",
+        "4–5",
+        "13"
+       ],
+       [
+        "1/2",
+        "100",
+        "+2",
+        "—",
+        "13",
+        "21–30",
+        "+3",
+        "6–8",
+        "13"
+       ],
+       [
+        "1",
+        "200",
+        "+2",
+        "5",
+        "14",
+        "31–60",
+        "+5",
+        "9–14",
+        "13"
+       ],
+       [
+        "2",
+        "450",
+        "+2",
+        "10",
+        "15",
+        "56–85",
+        "+5",
+        "15–20",
+        "13"
+       ],
+       [
+        "3",
+        "700",
+        "+2",
+        "15",
+        "16",
+        "81–130",
+        "+6",
+        "21–26",
+        "13"
+       ],
+       [
+        "4",
+        "1.100",
+        "+2",
+        "20",
+        "16",
+        "121–170",
+        "+6",
+        "27–32",
+        "14"
+       ],
+       [
+        "5",
+        "1.800",
+        "+3",
+        "25",
+        "16",
+        "161–220",
+        "+7",
+        "33–38",
+        "15"
+       ],
+       [
+        "6",
+        "2.300",
+        "+3",
+        "30",
+        "17",
+        "201–260",
+        "+7",
+        "39–44",
+        "15"
+       ],
+       [
+        "7",
+        "2.900",
+        "+3",
+        "35",
+        "17",
+        "241–300",
+        "+7",
+        "45–50",
+        "15"
+       ],
+       [
+        "8",
+        "3.900",
+        "+3",
+        "40",
+        "17",
+        "281–440",
+        "+8",
+        "51–56",
+        "16"
+       ],
+       [
+        "9",
+        "5.000",
+        "+4",
+        "45",
+        "18",
+        "421–561",
+        "+8",
+        "57–62",
+        "16"
+       ],
+       [
+        "10",
+        "5.900",
+        "+4",
+        "50",
+        "18",
+        "542–650",
+        "+8",
+        "63–68",
+        "16"
+       ],
+       [
+        "11",
+        "7.200",
+        "+4",
+        "55",
+        "18",
+        "601–710",
+        "+9",
+        "69–74",
+        "17"
+       ],
+       [
+        "12",
+        "8.400",
+        "+4",
+        "60",
+        "18",
+        "661–770",
+        "+9",
+        "75–80",
+        "17"
+       ],
+       [
+        "13",
+        "10.000",
+        "+5",
+        "65",
+        "19",
+        "721–815",
+        "+9",
+        "81–86",
+        "18"
+       ],
+       [
+        "14",
+        "11.500",
+        "+5",
+        "70",
+        "19",
+        "766–860",
+        "+10",
+        "87–92",
+        "18"
+       ],
+       [
+        "15",
+        "13.000",
+        "+5",
+        "75",
+        "19",
+        "811–905",
+        "+10",
+        "93–98",
+        "18"
+       ],
+       [
+        "16",
+        "15.000",
+        "+5",
+        "80",
+        "19",
+        "856–950",
+        "+10",
+        "99–104",
+        "18"
+       ],
+       [
+        "17",
+        "18.000",
+        "+6",
+        "85",
+        "20",
+        "901–1.010",
+        "+11",
+        "105–110",
+        "19"
+       ],
+       [
+        "18",
+        "20.000",
+        "+6",
+        "90",
+        "20",
+        "961–1.070",
+        "+11",
+        "111–116",
+        "19"
+       ],
+       [
+        "19",
+        "22.000",
+        "+6",
+        "95",
+        "20",
+        "1.021–1.130",
+        "+11",
+        "117–122",
+        "19"
+       ],
+       [
+        "20",
+        "25.000",
+        "+6",
+        "100",
+        "20",
+        "1.081–1.300",
+        "+11",
+        "123–140",
+        "19"
+       ]
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Criar em 4 passos",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 124",
+    "blocos": [
+     {
+      "t": [
+       "- **1.** Escolha o ND pretendido e copie a linha.",
+       "- **2.** Ajuste ao conceito (pele dura = mais CR).",
+       "- **3.** Cada 2 pontos de CR ou ataque fora da tabela: ND ±1.",
+       "- **4.** ND final = média do ND defensivo (PV e CR) e do ofensivo (dano e ataque ou CD)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Atalhos",
+    "mesa": false,
+    "nota": false,
+    "fonte": "Dica de mesa",
+    "blocos": [
+     {
+      "t": [
+       "- Adapte um bloco do Manual dos Inimigos: trocar nome, visual ou arma não muda o ND.",
+       "- **Crítico com dano médio:** role os dados do ataque e some a média.",
+       "- Marque os inimigos (\"o da cicatriz: 57\") e anote o PV de cada um."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Improvisando dano",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 114",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Dano",
+        "Exemplo"
+       ],
+       [
+        "1d10",
+        "Brasa, estante caindo, agulha envenenada"
+       ],
+       [
+        "2d10",
+        "Raio, cair numa fogueira"
+       ],
+       [
+        "4d10",
+        "Túnel desabando, tanque de ácido"
+       ],
+       [
+        "10d10",
+        "Paredes esmagando, rio de lava"
+       ],
+       [
+        "18d10",
+        "Mergulhar na lava, escombros imensos"
+       ],
+       [
+        "24d10",
+        "Redemoinho de fogo, monstro colossal"
+       ]
+      ],
+      "colW": [
+       0.2,
+       0.8
+      ],
+      "d": -0.5
+     },
+     {
+      "table": [
+       [
+        "Nível",
+        "Incômodo",
+        "Perigoso",
+        "Mortal"
+       ],
+       [
+        "1º–4º",
+        "1d10",
+        "2d10",
+        "4d10"
+       ],
+       [
+        "5º–10º",
+        "2d10",
+        "6d10",
+        "14d10"
+       ],
+       [
+        "11º–16º",
+        "4d10",
+        "12d10",
+        "25d10"
+       ],
+       [
+        "17º–20º",
+        "10d10",
+        "24d10",
+        "36d10"
+       ]
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Ataques da turba",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 115",
+    "blocos": [
+     {
+      "t": [
+       "! d20 mínimo = CR do alvo − bônus de ataque. A cada N atacantes, 1 acerta."
+      ],
+      "d": -1
+     },
+     {
+      "table": [
+       [
+        "d20 mínimo",
+        "1–5",
+        "6–12",
+        "13–14",
+        "15–16",
+        "17–18",
+        "19",
+        "20"
+       ],
+       [
+        "Atacantes",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "10",
+        "20"
+       ]
+      ],
+      "colW": [
+       0.23,
+       0.11,
+       0.11,
+       0.11,
+       0.11,
+       0.11,
+       0.11,
+       0.11
+      ],
+      "align": [
+       "left",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     },
+     {
+      "t": [
+       "! Ex.: 8 piratas +5 contra CR 19 → precisam de 14 → 1 acerto a cada 3 → 2 acertos."
+      ],
+      "d": -1
+     }
+    ]
+   },
+   {
+    "titulo": "Quantos pega a área",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Área",
+        "Alvos (arred. para cima)"
+       ],
+       [
+        "Cone",
+        "tamanho ÷ 3"
+       ],
+       [
+        "Esfera / Cilindro",
+        "raio ÷ 1,5"
+       ],
+       [
+        "Linha",
+        "comprimento ÷ 9"
+       ]
+      ],
+      "colW": [
+       0.45,
+       0.55
+      ],
+      "d": -0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "xp",
+  "titulo": "Níveis e XP",
+  "resumo": "Marcos, a Barra de Bônus dos encontros improvisados, PT e PA.",
+  "cartoes": [
+   {
+    "titulo": "Marcos (milestone)",
+    "mesa": true,
+    "nota": false,
+    "fonte": "GN p. 120–121",
+    "blocos": [
+     {
+      "t": [
+       "- O grupo sobe **1 nível** quando fecha um **arco ou mini-arco**, ou faz um **grande feito**.",
+       "- **Etapa** (dá prêmio, não nível): concluir um objetivo, achar um lugar ou segredo, chegar a um destino.",
+       "- **Prêmios de etapa:** um descanso curto na hora · 1 Dado de Vida ou alguns PP de volta · recuperar usos de características."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Barra de Bônus (XP de improviso)",
+    "mesa": true,
+    "nota": false,
+    "fonte": "LJ p. 13 · GN p. 120",
+    "blocos": [
+     {
+      "t": [
+       "! Só encontro **não planejado** dá XP: Rei dos Mares, pirata ou Marinha que apareceu no dado, briga que nasceu da escolha dos jogadores.",
+       "- **1.** Some o XP das criaturas derrotadas (tabela de ND ou ficha da criatura).",
+       "- **2.** Divida pelo número de jogadores. Cada um soma na própria barra.",
+       "- **3.** Barra cheia = **+1 nível extra no próximo marco**. A barra zera.",
+       "- **4.** No máximo 1 nível extra por arco."
+      ]
+     },
+     {
+      "table": [
+       [
+        "Nível atual",
+        "3º",
+        "4º",
+        "5º",
+        "6º",
+        "7º",
+        "8º",
+        "9º",
+        "10º"
+       ],
+       [
+        "Barra cheia (XP)",
+        "1.800",
+        "3.800",
+        "7.500",
+        "9.000",
+        "11.000",
+        "14.000",
+        "16.000",
+        "21.000"
+       ]
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true
+     },
+     {
+      "t": [
+       "! A barra cheia é o XP que o livro pede do nível atual para o próximo. Achou lento? Use metade.",
+       "- **Desafio sem combate** com risco real (fuga, negociação tensa) também pode contar, como um encontro da mesma dificuldade."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Quanto XP rende um encontro",
+    "mesa": true,
+    "nota": false,
+    "fonte": "GN p. 45",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Encontro improvisado",
+        "XP por jogador (grupo de 4, nível 3)"
+       ],
+       [
+        "Fácil",
+        "~ 75"
+       ],
+       [
+        "Médio",
+        "~ 150"
+       ],
+       [
+        "Difícil",
+        "~ 225"
+       ],
+       [
+        "Mortal",
+        "~ 400"
+       ]
+      ],
+      "colW": [
+       0.5,
+       0.5
+      ],
+      "align": [
+       "left",
+       "center"
+      ]
+     },
+     {
+      "t": [
+       "- Regra rápida: cada jogador ganha mais ou menos o **limite da dificuldade para o nível dele**.",
+       "- No nível 3, a barra (1.800) enche com uns **8 encontros difíceis**. Subir 2 níveis num arco fica raro, como a mesa quer."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Pontos de Treinamento e de Ambição",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 176 e 234",
+    "blocos": [
+     {
+      "t": [
+       "## Pontos de Treinamento (PT)",
+       "- **Automático:** 3 PT em cada nível par até o 10º (15 no total).",
+       "- **Bônus opcional** por boa interpretação: aventura padrão +1 PT por nível par · épica 2–3 · difícil nenhum.",
+       "- Alguns traços de espécie dão PT igual ao mod. de Sabedoria (só se positivo).",
+       "## Pontos de Ambição (PA, Haki)",
+       "- Haki desperta no 8º nível. Entre níveis, o Narrador pode dar: difícil até 4 PA · padrão até 7 · épica 10–16.",
+       "- Bons momentos para dar PA: plano criativo, interpretação forte, risco pelo grupo, chegar na hora, ajudar fora da mesa."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mar",
+  "titulo": "Mar e navegação",
+  "resumo": "Quem rola, qual CD, o que acontece quando falha e o clima.",
+  "cartoes": [
+   {
+    "titulo": "Teste de Navegação",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 65 · LJ p. 156",
+    "blocos": [
+     {
+      "t": [
+       "- **Quando:** viagem entre ilhas ou mar aberto, na frequência da tabela.",
+       "- **Quem rola:** o **Navegador**, com **Sabedoria + Proficiência** (é teste da profissão).",
+       "- **Sem navegador nem timoneiro:** rola a **Vontade do capitão, com desvantagem**, sem proficiência.",
+       "- **Falhou:** role **1d10** em Encontros Marítimos.",
+       "- **Com terra à vista:** ninguém se perde."
+      ]
+     },
+     {
+      "table": [
+       [
+        "Mar",
+        "CD",
+        "Rei dos Mares",
+        "Testes"
+       ],
+       [
+        "East Blue",
+        "15",
+        "até ND 8",
+        "1 por viagem"
+       ],
+       [
+        "North/South/West Blue",
+        "16",
+        "até ND 10",
+        "até 2"
+       ],
+       [
+        "Mares do Céu",
+        "18",
+        "—",
+        "até 3"
+       ],
+       [
+        "Paradise",
+        "20",
+        "até ND 16",
+        "até 5"
+       ],
+       [
+        "Calm Belt *",
+        "22",
+        "até ND 28",
+        "até 5"
+       ],
+       [
+        "Novo Mundo",
+        "24",
+        "até ND 28",
+        "até 7"
+       ]
+      ],
+      "colW": [
+       0.4,
+       0.12,
+       0.25,
+       0.23
+      ],
+      "align": [
+       "left",
+       "center",
+       "center",
+       "center"
+      ]
+     },
+     {
+      "t": [
+       "! * No Calm Belt, maremoto, redemoinho, tempestade e tufão viram Rei dos Mares. Sem vento e sem corrente: só anda com motor.",
+       "- \"Até ND 8\" é o **máximo**, não o obrigatório. Para 4 jogadores de nível 3, uma criatura ND 3 já é média e ND 4 já é difícil."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Nosso grupo não tem navegador",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 66 · LJ p. 317",
+    "blocos": [
+     {
+      "t": [
+       "! Hoje o grupo tem Médico, Cozinheiro e Ferreiro. Isso pesa no mar:",
+       "- **Teste de Navegação:** Vontade do capitão, com desvantagem e sem proficiência.",
+       "- **Teste de Desastre Natural** (maremoto, redemoinho, tufão): só Navegador ou Timoneiro rolam. Sem eles, o navio leva **o dano todo**.",
+       "- **Regra do livro:** sem ninguém capaz de guiar, a viagem atrasa **1d4 meses**, e o Narrador pode pedir testes de Desastre que falham sozinhos.",
+       "- **Saídas na história:** contratar ou recrutar um navegador, viajar colado na costa, Eternal Pose (฿ 300.000), seguir outro navio, mapa de quem conhece a rota."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Encontros Marítimos (1d10)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 66",
+    "blocos": [
+     {
+      "table": [
+       [
+        "d10",
+        "Evento",
+        "O que acontece"
+       ],
+       [
+        "1",
+        "Animal Alado",
+        "Até 3 criaturas aladas."
+       ],
+       [
+        "2",
+        "Ataque Pirata",
+        "Até 3 navios piratas."
+       ],
+       [
+        "3",
+        "Frota da Marinha",
+        "Até 3 navios da Marinha."
+       ],
+       [
+        "4",
+        "Maremoto",
+        "Desastre CD 20: 20d10 no navio."
+       ],
+       [
+        "5",
+        "Chuva",
+        "Só desconforto."
+       ],
+       [
+        "6",
+        "Perder o Trajeto",
+        "2d6 dias para achar a rota."
+       ],
+       [
+        "7",
+        "Redemoinho",
+        "Desastre CD 16: 10d10 no navio."
+       ],
+       [
+        "8",
+        "Rei dos Mares",
+        "Até 2, com o ND máximo do mar."
+       ],
+       [
+        "9",
+        "Tempestade",
+        "Novo teste CD 25. Se falhar e o d10 der 4, 7 ou 10, o navio falha no Desastre."
+       ],
+       [
+        "10",
+        "Tufão",
+        "Desastre CD 18: 15d10 no navio."
+       ]
+      ],
+      "colW": [
+       0.11,
+       0.31,
+       0.58
+      ],
+      "align": [
+       "center",
+       "left",
+       "left"
+      ]
+     },
+     {
+      "t": [
+       "- **Teste de Desastre Natural:** só **Navegador** ou **Timoneiro** rolam. Passou: metade do dano. Sem eles a bordo, o navio leva o dano todo."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Clima no mar",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 60 e 66",
+    "blocos": [
+     {
+      "table": [
+       [
+        "d20",
+        "Temperatura",
+        "d20",
+        "Vento",
+        "Chuva"
+       ],
+       [
+        "1–14",
+        "Normal",
+        "1–12",
+        "Nenhum",
+        "Nenhuma"
+       ],
+       [
+        "15–17",
+        "1d4 × 5 °C mais frio",
+        "13–17",
+        "Fraco",
+        "Fraca"
+       ],
+       [
+        "18–20",
+        "1d4 × 5 °C mais quente",
+        "18–20",
+        "Forte",
+        "Forte"
+       ]
+      ],
+      "colW": [
+       0.13,
+       0.38,
+       0.13,
+       0.17,
+       0.19
+      ],
+      "align": [
+       "center",
+       "left",
+       "center",
+       "left",
+       "left"
+      ],
+      "d": -0.5
+     },
+     {
+      "t": [
+       "- **Vento forte + chuva forte = tormenta:** sem pontos de referência e desvantagem para navegar.",
+       "- **Vento forte:** desvantagem em ataques à distância; quem voa pousa ou cai.",
+       "- **Calmaria:** só no remo. **Vento contra:** metade da velocidade."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Correntes e visibilidade",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 317 · GN p. 65",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Corrente",
+        "Efeito na velocidade"
+       ],
+       [
+        "0 · Calm Belt",
+        "Parada: só com motor"
+       ],
+       [
+        "1 · Normal",
+        "± 6 nós (12 km/h)"
+       ],
+       [
+        "2 · Tempestade",
+        "± 20 nós; pode desviar a rota"
+       ],
+       [
+        "3 · Desastre",
+        "± 40 nós; navio sem controle"
+       ]
+      ],
+      "colW": [
+       0.38,
+       0.62
+      ]
+     },
+     {
+      "t": [
+       "- A favor soma, contra subtrai.",
+       "- Do mastro, com céu limpo, vê navio ou costa a **15 km** (nublado: metade).",
+       "- Sem navegador, a viagem leva **1d4 meses** a mais."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Tripulação mínima do navio",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 300",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Navio",
+        "Navegar mín.",
+        "Necessário",
+        "Limpeza",
+        "Vigia"
+       ],
+       [
+        "Pequeno",
+        "1",
+        "2",
+        "1–2",
+        "2–4"
+       ],
+       [
+        "Médio",
+        "2",
+        "3",
+        "2–3",
+        "2–4"
+       ],
+       [
+        "Grande",
+        "3",
+        "5",
+        "4–6",
+        "5–7"
+       ],
+       [
+        "Enorme",
+        "7",
+        "10",
+        "15–20",
+        "5–7"
+       ],
+       [
+        "Colossal",
+        "12",
+        "15",
+        "30–50",
+        "7–10"
+       ]
+      ],
+      "align": [
+       "left",
+       "center",
+       "center",
+       "center",
+       "center"
+      ]
+     },
+     {
+      "t": [
+       "- **Sem o mínimo:** o navio não navega.",
+       "- **Mínimo mas não o necessário:** Teste de Navegação com desvantagem e sem Ações de Manobra.",
+       "- Qualquer tripulante faz essas funções (até 2 funções por pessoa)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Navios à venda",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 320",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Navio",
+        "CR",
+        "PV",
+        "Veloc.",
+        "Canhões",
+        "Preço"
+       ],
+       [
+        "Pequeno",
+        "10",
+        "150",
+        "10 nós",
+        "1",
+        "10 mi"
+       ],
+       [
+        "Médio",
+        "12",
+        "300",
+        "12 nós",
+        "3",
+        "30 mi"
+       ],
+       [
+        "Grande",
+        "15",
+        "500",
+        "12 nós",
+        "5",
+        "100 mi"
+       ],
+       [
+        "Enorme",
+        "15",
+        "750",
+        "24 nós",
+        "8",
+        "150 mi"
+       ],
+       [
+        "Colossal",
+        "16",
+        "1.000",
+        "16 nós",
+        "12",
+        "200 mi"
+       ]
+      ],
+      "colW": [
+       0.22,
+       0.1,
+       0.13,
+       0.18,
+       0.17,
+       0.2
+      ],
+      "align": [
+       "left",
+       "center",
+       "center",
+       "center",
+       "center",
+       "right"
+      ],
+      "d": -0.5
+     },
+     {
+      "t": [
+       "! Preço em Bellys (mi = milhões). Vêm com âncora e cômodos vazios.",
+       "- **Bote** ฿ 160.000 · **Barco** ฿ 200.000 · **Barco a remo** ฿ 240.000.",
+       "- **Combustível** (10 L) ฿ 90.000 · **Carvão** ฿ 200.000 · **Pólvora** (1 tiro) ฿ 20.000."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "naval",
+  "titulo": "Batalha naval",
+  "resumo": "O turno do navio, manobras, canhões, colisão e dano no casco.",
+  "cartoes": [
+   {
+    "titulo": "Ordem da batalha naval",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 314",
+    "blocos": [
+     {
+      "t": [
+       "- **1. Iniciativa:** o navio entra na ordem. O **capitão rola Presença**.",
+       "- **2. Movimento:** o navio anda todo turno no rumo e na velocidade atuais. **2 nós = 1,5 m por rodada** (20 nós = 15 m).",
+       "- **3. Turno do navio:** o capitão ordena **1 Ação de Manobra + 1 Ação de Combate**, na ordem que quiser.",
+       "- **4. Personagens:** quem não está pilotando nem nos canhões age normalmente no próprio turno.",
+       "! Mudar rumo ou velocidade só com Ação de Manobra."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ações de Manobra",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 314",
+    "blocos": [
+     {
+      "t": [
+       "! Precisa do efetivo de navegação. Quem faz: capitão, Navegador ou Timoneiro.",
+       "- **Acelerar/Desacelerar:** escolhe uma velocidade entre 2 nós e o máximo, mudando no máximo **6 nós** por manobra.",
+       "- **Virar:** até **45°** para bombordo (esquerda) ou estibordo (direita). Meia-volta = 4 manobras.",
+       "- **Baixar/Subir âncora:** única forma de parar. Âncora baixa = velocidade 0 no fim do turno.",
+       "- **Mover com âncora baixa:** 8d10 contundente no navio a cada 6 nós. A cada 80 de dano assim, Vontade (Sorte): 5 ou menos = a âncora se solta."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Atacar com o navio",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 315–316",
+    "blocos": [
+     {
+      "t": [
+       "- **Acerto:** d20 + (Presença do capitão **ou** maior Destreza entre os atiradores, o que for maior) + bônus da arma ≥ **CR do alvo**.",
+       "- **Canhões:** no início do turno, 1 ataque por canhão, se tiver gente para operar e ele estiver apontado.",
+       "- **Mais de 3 canhões:** cada um a mais vira **Bombardeio** (+metade do dano num acerto) ou **Tiro de teste** (+3 no próximo ataque).",
+       "- **Área:** rola o dano uma vez e aplica em todos.",
+       "- **Salvaguarda de Estrutura:** Salvaguarda de **Vontade do comandante**."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Armas de navio",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 315–316 e 254",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Arma",
+        "Alcance (m)",
+        "Acerto",
+        "Dano",
+        "Preço ฿"
+       ],
+       [
+        "Canhão Comum",
+        "90/120",
+        "+2",
+        "Munição",
+        "1,5 mi"
+       ],
+       [
+        "Canhão Aprimorado",
+        "120/240",
+        "+4",
+        "Munição",
+        "2 mi"
+       ],
+       [
+        "Canhão Superior",
+        "45/90",
+        "+6",
+        "2× munição",
+        "5 mi"
+       ],
+       [
+        "Longo Alcance",
+        "500/750",
+        "+5",
+        "½ munição",
+        "10 mi"
+       ],
+       [
+        "Canhão de Energia",
+        "linha 500",
+        "Des CD 18",
+        "50d12 energia",
+        "só construindo"
+       ],
+       [
+        "Lançador de Arpão",
+        "45/90",
+        "+5",
+        "4d10 perf. + prende",
+        "2,5 mi"
+       ],
+       [
+        "Bola Acorrentada",
+        "90/120",
+        "+3",
+        "Estrutura CD 17 ou perde o mastro",
+        "40.000"
+       ],
+       [
+        "Estilhaços",
+        "cone 15/30",
+        "Des CD 19",
+        "6d6 perf. (só convés)",
+        "improviso"
+       ]
+      ],
+      "colW": [
+       0.27,
+       0.16,
+       0.14,
+       0.25,
+       0.18
+      ],
+      "align": [
+       "left",
+       "center",
+       "center",
+       "left",
+       "right"
+      ]
+     },
+     {
+      "t": [
+       "- **Munição:** bola de chumbo 3d10 contundente · explosiva 3d10 + 3d6 de fogo num raio de 1,5 m (Salv. Des CD 16 para metade).",
+       "- **Arpão:** solta com For CD 20 ou Estrutura CD 17."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Colisão e dano no navio",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 309 e 316–317",
+    "blocos": [
+     {
+      "t": [
+       "- **Colisão** acima de 14 nós: o dano usa o **maior tamanho** envolvido. Navio com CR maior leva metade; CR igual, os dois levam tudo."
+      ]
+     },
+     {
+      "table": [
+       [
+        "Tamanho",
+        "Pequeno",
+        "Médio",
+        "Grande",
+        "Enorme",
+        "Colossal",
+        "Maior"
+       ],
+       [
+        "Dano",
+        "5d10",
+        "10d10",
+        "15d10",
+        "20d10",
+        "30d10",
+        "40d10"
+       ]
+      ],
+      "align": [
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center",
+       "center"
+      ],
+      "boldFirst": true
+     },
+     {
+      "t": [
+       "- **Bônus de Resistência (BR):** todo dano no navio cai pelo BR da madeira."
+      ]
+     },
+     {
+      "table": [
+       [
+        "Madeira",
+        "CR",
+        "BR"
+       ],
+       [
+        "Cedro",
+        "10",
+        "5"
+       ],
+       [
+        "Carvalho",
+        "12",
+        "10"
+       ],
+       [
+        "Cerejeira",
+        "15",
+        "15"
+       ],
+       [
+        "Adam",
+        "18",
+        "30"
+       ]
+      ],
+      "align": [
+       "left",
+       "center",
+       "center"
+      ]
+     },
+     {
+      "table": [
+       [
+        "Estado",
+        "PV",
+        "Conserto",
+        "Velocidade"
+       ],
+       [
+        "Normal",
+        "≤ 99%",
+        "5 dias · até 20% do valor",
+        "—"
+       ],
+       [
+        "Avariado",
+        "≤ 80%",
+        "12 dias · até 45%",
+        "−4 nós"
+       ],
+       [
+        "Muito danificado",
+        "≤ 50%",
+        "50 dias · até 100%",
+        "−8 nós"
+       ],
+       [
+        "Irreparável",
+        "≤ 5%",
+        "—",
+        "−20 nós"
+       ]
+      ],
+      "colW": [
+       0.27,
+       0.15,
+       0.36,
+       0.22
+      ]
+     },
+     {
+      "t": [
+       "- A velocidade nunca cai abaixo de **8 nós**. PV 0 = não navega."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ações dos tripulantes",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 314",
+    "blocos": [
+     {
+      "t": [
+       "- **Proteger o navio:** personagem de **8º nível ou mais** pula o turno e dá **+1 de CR** ao navio até o próximo turno (máximo +3).",
+       "- **Ajudante de emergência:** com um Carpinteiro usando Reparo Emergencial, outros pulam o turno para maximizar o reparo (1 ajudante no Pequeno, +1 por tamanho)."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "profissoes",
+  "titulo": "Profissões do grupo",
+  "resumo": "Médico, Cozinheiro e Ferreiro: o que fazem, o que gastam e como ganham dinheiro.",
+  "cartoes": [
+   {
+    "titulo": "Graduação (todas as profissões)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 131–132",
+    "blocos": [
+     {
+      "t": [
+       "- **Ordem:** Profissional → Especialista → Mestre → Grão-Mestre.",
+       "- **Como sobe:** Grande Feito (ação marcante na história, o Narrador decide; ou CD 26+ num teste da profissão em **uma jogada só**, sem vantagem nem rerrolagem) **ou** escolher no 5º, 10º, 15º e 20º nível em vez de nova profissão."
+      ]
+     },
+     {
+      "table": [
+       [
+        "Grau",
+        "Benefício",
+        "Preço",
+        "CD",
+        "Dado de cura"
+       ],
+       [
+        "Especialista",
+        "vantagem 3× por desc. longo",
+        "−10%",
+        "−1",
+        "d6 → d8"
+       ],
+       [
+        "Mestre",
+        "9 ou menos no d20 vira 10",
+        "−20%",
+        "−2",
+        "d8 → d10"
+       ],
+       [
+        "Grão-Mestre",
+        "falha vira sucesso (3 usos)",
+        "−50%",
+        "−3",
+        "d10 → d12"
+       ]
+      ],
+      "colW": [
+       0.2,
+       0.36,
+       0.12,
+       0.1,
+       0.22
+      ],
+      "align": [
+       "left",
+       "left",
+       "center",
+       "center",
+       "center"
+      ]
+     },
+     {
+      "t": [
+       "- Teste da profissão soma a **Proficiência** mesmo em atributo diferente (ex.: médico usando Força para tirar uma costela do lugar)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Médico",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 153–154",
+    "blocos": [
+     {
+      "t": [
+       "- **Tratar Ferimentos:** **2 Dados Curativos (d6) por nível**. Ação bônus, a 1,5 m. Rola quantos quiser por uso. **Em combate: metade.** Teto: cada pessoa recupera até 20 × o nível dela entre descansos longos. Custo: **1d4 kits médico por uso**.",
+       "- **Especialista em Cura:** curas por dado de outras fontes sobem 1 passo e o mínimo vira metade do máximo. Cura fixa +50%.",
+       "- **Paramedicina:** ação bônus, Sabedoria **CD 18**, em quem está a 0 PV ou morreu há menos de 3 min. Falha: tira condições comuns + 50 PV temporários. Sucesso: volta com metade dos PV por 1 min. 1d4 kits de primeiros socorros.",
+       "- **Tratar Doenças:** 1 min de exame + ação = 24 h sem sintomas. Curar: CD 18 (específica) ou 16 (comum, 1d4+1 dias, ฿ 30.000). CD − Con do paciente, +1 por dia sem tratar.",
+       "- **Inspeção Médica:** 1 semana junto, sem exaustão e com mais da metade dos PV = vantagem nas Salvaguardas contra Envenenado, Letárgico, Queimado, Sangramento e doença. Some com mais de 3 dias sem contato.",
+       "- **Cirurgia:** CD 13–18 conforme a lesão, de 1 a 12 h, ฿ 75k/100k/125k + 1d4 kits médico."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Cozinheiro",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 143–144",
+    "blocos": [
+     {
+      "t": [
+       "## Refeição do Chef",
+       "- Quem come 1 prato ganha, até o próximo descanso longo:",
+       "- **Alimento Medicinal:** −1 exaustão a mais no descanso longo · doente sobrevive o dobro do tempo sem tratamento.",
+       "- **Descanso Pleno:** no descanso curto, gastou Dado de Vida? Recupera dados extras = Proficiência · ao subir de nível, 1–3 no dado de vida rola de novo.",
+       "- **Nutrição Superior:** 1×/dia, uma ação para curar 2 × nível em PV · cura por dado sai no máximo.",
+       "- **Custo:** 1d4 kits de temperos + ฿ 3.000 em comida **por prato**.",
+       "## Preparo Perfeito (fora de combate)",
+       "- Quem comeu escolhe: −1 exaustão · vantagem em Salv. Con por 1 min · cura 5 × mod. Con. Usos = mod. Con (1 a 3).",
+       "## Alimento Energético",
+       "- **Dados Calóricos (d6):** 1 + 1 a cada 2 níveis (nível 3 = 2d6). Recupera PP. Divididos entre quem come. Em combate: uma ação e metade do resultado. Teto: 2 × nível em PP entre descansos longos."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ferreiro",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 149 e 247",
+    "blocos": [
+     {
+      "t": [
+       "- **Forjar equipamento:** qualquer arma ou item do capítulo de equipamentos. Teste de For, Des ou Sab **CD 16**. Custo e material: o Narrador decide.",
+       "- **Pontos de Forja (PF):** 1 a cada 10 anos de vida · +1 a cada 10 lâminas comuns · +2 por graduação. **Começa com 2 a 4 PF** (recomendado).",
+       "- **Lâmina lendária** (ganha maldição Yoto): Wazamono 2 PF · Ryo 4 · Ô 6 · Saijo Ô 10.",
+       "- **Melhorias com PF:** trocar Expertise (1) · Expertise extra (2) · ignorar resistência a um tipo (1) · indestrutível (1) · ignorar invulnerabilidade (2) · dano +1 passo (2).",
+       "- **Aprimorar/Consertar** (CD 16, item sem modificação): revestir com Kairoseki · 20 munições de 1d12 · +6 m de alcance · +3 para acertar (perde 1 a cada 3 encontros). **Tirou 1 no d20:** o item quebra para sempre.",
+       "- **Custo de cada uso:** 1 lingote (฿ 6.000) + ฿ 20.000 ou 20% do preço do item (o que for maior)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Ganhar dinheiro parando em ilhas",
+    "mesa": true,
+    "nota": false,
+    "fonte": "LJ p. 244–245 e 279",
+    "blocos": [
+     {
+      "t": [
+       "## O que o livro diz",
+       "- No tempo livre, o personagem pode trabalhar, vender o que cria ou usar o talento. Médicos cobram consultas e tratamentos.",
+       "- O livro não dá valores fixos. A tabela abaixo é **proposta da mesa**."
+      ]
+     },
+     {
+      "table": [
+       [
+        "Profissão",
+        "Como ganha",
+        "Referência de preço"
+       ],
+       [
+        "Médico",
+        "Consultas e tratamentos na cidade",
+        "Doença comum: ฿ 30.000 por tratamento"
+       ],
+       [
+        "Cozinheiro",
+        "Vender pratos ou cozinhar num restaurante",
+        "Refeição modesta ฿ 2.000 · rica ฿ 6.000 · banquete ฿ 10.000 por pessoa"
+       ],
+       [
+        "Ferreiro",
+        "Consertar, forjar e vender armas",
+        "Livro: arma em bom estado vende por metade do preço da loja · Mesa: arma nova forjada por ele vende pelo preço cheio"
+       ]
+      ],
+      "colW": [
+       0.2,
+       0.38,
+       0.42
+      ]
+     },
+     {
+      "t": [
+       "## Proposta de dia de trabalho",
+       "- Teste da profissão **CD 15**: passou = ฿ 10.000 × nível · passou por 5 ou mais = o dobro · falhou = só paga o próprio sustento.",
+       "- Desconte material: kits, temperos, lingotes."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "viagem",
+  "titulo": "Viagem e descanso",
+  "resumo": "Andar, descansar, comer, enxergar e treinar entre aventuras.",
+  "cartoes": [
+   {
+    "titulo": "Viagem",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 275",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Ritmo",
+        "Hora",
+        "Dia (8 h)",
+        "Efeito"
+       ],
+       [
+        "Rápido",
+        "6 km",
+        "45 km",
+        "−5 Percepção passiva"
+       ],
+       [
+        "Normal",
+        "4,5 km",
+        "36 km",
+        "—"
+       ],
+       [
+        "Lento",
+        "3 km",
+        "27 km",
+        "Pode usar Furtividade"
+       ]
+      ],
+      "colW": [
+       0.2,
+       0.17,
+       0.2,
+       0.43
+      ]
+     },
+     {
+      "t": [
+       "- **Terreno difícil:** metade da distância.",
+       "- **Marcha forçada:** cada hora além de 8: Salv. Con CD 10 + 1 por hora extra, ou +1 exaustão.",
+       "- **Barco a remo:** 8 h/dia. **Navio tripulado:** o dia todo.",
+       "- **Ordem de marcha:** frente, meio e retaguarda definem quem percebe e quem é pego primeiro."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Atividades na viagem",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 276",
+    "blocos": [
+     {
+      "t": [
+       "! Quem faz uma atividade não soma a Percepção passiva do grupo.",
+       "- **Navegar:** Sab (Sobrevivência) para não se perder.",
+       "- **Desenhar mapa:** sem teste; ajuda a voltar ao caminho.",
+       "- **Rastrear:** Sab (Sobrevivência).",
+       "- **Forragear:** Sab (Sobrevivência) para comida e água."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Saltos",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 277",
+    "blocos": [
+     {
+      "t": [
+       "- **Distância** (com 3 m de corrida): 1,5 m × mod. For (mín. 1,5 m). Proficiente em Atletismo: dobra. Sem corrida: metade.",
+       "- **Altura** (com corrida): 1 + metade do mod. For, em metros.",
+       "- O salto gasta deslocamento normalmente."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Descanso",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 278",
+    "blocos": [
+     {
+      "t": [
+       "## Curto: 30 minutos ou mais",
+       "- Gaste Dados de Vida (máx. = nível): role cada um + mod. Con e recupere esse tanto de PV.",
+       "## Longo: 8 horas, 1 por 24 h",
+       "- Recupera **todos os PV** e **todos os PP** (metade se tiver exaustão), metade dos Dados de Vida (mín. 1) e **−1 exaustão**.",
+       "- Precisa começar com pelo menos 1 PV. Até 2 h de vigia é permitido.",
+       "- Lutar, usar habilidades ou andar 1 h interrompe: recomece."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Comida, água, ar e queda",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 279–280",
+    "blocos": [
+     {
+      "t": [
+       "- **Comida:** 0,5 kg/dia. Aguenta 3 + mod. Con dias (mín. 1); depois, +1 exaustão por dia.",
+       "- **Água:** 3 L/dia (6 L no calor). Metade: Salv. Con CD 15 ou +1 exaustão. Menos que metade: +1 exaustão direto.",
+       "- **Fôlego:** 1 + mod. Con minutos (mín. 30 s). Depois fica **Sufocado**. Sem ar não recupera PV.",
+       "- **Queda:** 1d6 contundente a cada 6 m (máx. 30d6) e cai Caído.",
+       "- **Frio extremo** (−12 °C ou menos): Salv. Con CD 10 por hora ou +1 exaustão.",
+       "- **Calor extremo** (40 °C ou mais, sem água): Salv. Con por hora, CD 5 +1 por hora, ou +1 exaustão."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Luz e visão",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 279",
+    "blocos": [
+     {
+      "t": [
+       "- **Escuridão leve** (penumbra, névoa): desvantagem em Percepção pela visão.",
+       "- **Escuridão densa** (breu, neblina espessa): na prática, **Cego** ao olhar através dela.",
+       "- **Visão no escuro:** breu vira penumbra (sem cores).",
+       "- **Percepção às cegas:** sente tudo no raio sem precisar ver."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Carga",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 12",
+    "blocos": [
+     {
+      "t": [
+       "- **Carregar:** 10 × Força em kg.",
+       "- **Arrastar ou erguer:** até 20 × Força; acima da carga, deslocamento cai para 1,5 m.",
+       "- **Miúdo:** metade. Cada tamanho acima de Médio: dobra.",
+       "- **Opcional:** acima de 3 × For, −3 m; acima de 6 × For, −6 m e desvantagem em For, Des e Con."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Entre aventuras",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 176 e 278–279",
+    "blocos": [
+     {
+      "t": [
+       "- **Pontos de Treinamento:** 3 PT nos níveis pares até o 10º. Treino = 6 h por dia (sem trabalhar nem lutar).",
+       "- **Tutor:** ฿ 30.000 por dia. Se o treino não exige tutor, ter um corta o tempo pela metade.",
+       "- **Recuperar-se:** a cada 3 semanas de repouso, Salv. Con CD 15.",
+       "- **Construir junto:** cada ajudante tira 10% do tempo (máx. 50%)."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "loja",
+  "titulo": "Loja e preços",
+  "resumo": "Armas, kits, comida, hospedagem e itens de viagem, por categoria.",
+  "cartoes": [
+   {
+    "titulo": "Armas corpo a corpo e munição",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 252–254",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Arma",
+        "Dano",
+        "Propriedades",
+        "฿",
+        "kg",
+        "Expertise (crítico natural)"
+       ],
+       [
+        {
+         "text": "ARMAS CORTANTES",
+         "options": {
+          "colspan": 6,
+          "bold": true,
+          "color": "8A6510",
+          "fill": {
+           "color": "E5DDCA"
+          },
+          "charSpacing": 1
+         }
+        }
+       ],
+       [
+        "Adaga / Kunai",
+        "1d4 cort./perf.",
+        "Acuidade, Arremesso 6/15",
+        "20.000",
+        "0,5",
+        "Alvo Sangrando"
+       ],
+       [
+        "Daito",
+        "1d6 (1d8 c/ 2 mãos)",
+        "Acuidade, Versátil",
+        "80.000",
+        "1,6",
+        "Próx. ataque contra você falha"
+       ],
+       [
+        "Montante",
+        "2d6 cortante",
+        "Alcance, Cerco, 2 Mãos, Pesada",
+        "150.000",
+        "6",
+        "+2 CR até seu próx. turno"
+       ],
+       [
+        "Katana",
+        "1d6 cortante",
+        "Acuidade",
+        "70.000",
+        "1,2",
+        "Dados de dano no máximo"
+       ],
+       [
+        "Kogatana",
+        "1d4 cortante",
+        "Acuidade",
+        "30.000",
+        "0,5",
+        "Alvo Sangrando"
+       ],
+       [
+        "Machado",
+        "1d6 cortante",
+        "Arremesso 6/15",
+        "55.000",
+        "1,5",
+        "Você fica Empoderado"
+       ],
+       [
+        "Machado grande",
+        "1d12 cortante",
+        "Alcance, 2 Mãos, Pesada",
+        "90.000",
+        "3",
+        "1d6 em todos a até 3 m"
+       ],
+       [
+        "Nodachi",
+        "1d8 cortante",
+        "Alcance, 2 Mãos, Pesada",
+        "100.000",
+        "2,8",
+        "Próx. ataque: crítico 16–20"
+       ],
+       [
+        "Rapieira",
+        "1d6 cort./perf.",
+        "Acuidade",
+        "70.000",
+        "1",
+        "Próx. Salv. Des: sucesso"
+       ],
+       [
+        "Sabre",
+        "1d6 cortante",
+        "—",
+        "70.000",
+        "1,1",
+        "20 PV temporários"
+       ],
+       [
+        "Shikomizue",
+        "1d6 cortante",
+        "Acuidade",
+        "75.000",
+        "1",
+        "+3 no próx. ataque"
+       ],
+       [
+        {
+         "text": "ARMAS MARCIAIS · dano = desarmado +1 passo",
+         "options": {
+          "colspan": 6,
+          "bold": true,
+          "color": "8A6510",
+          "fill": {
+           "color": "E5DDCA"
+          },
+          "charSpacing": 1
+         }
+        }
+       ],
+       [
+        "Bastão",
+        "contundente",
+        "Alcance, 2 Mãos",
+        "40.000",
+        "1,5",
+        "Alvo Caído"
+       ],
+       [
+        "Kanabo / Tacape",
+        "cont./perf.",
+        "Cerco, 2 Mãos, Pesada",
+        "60.000",
+        "4,5",
+        "Empurra 6 m ou +1d8"
+       ],
+       [
+        "Luva de Ferro",
+        "cont./perf.",
+        "—",
+        "20.000",
+        "0,8",
+        "+3 no próx. ataque"
+       ],
+       [
+        "Nunchaku",
+        "contundente",
+        "Acuidade",
+        "25.000",
+        "1",
+        "+1d12 contundente"
+       ],
+       [
+        "Par de Tonfas",
+        "contundente",
+        "2 Mãos",
+        "42.000",
+        "2",
+        "+2 CR até seu próx. turno"
+       ],
+       [
+        {
+         "text": "MUNIÇÃO",
+         "options": {
+          "colspan": 6,
+          "bold": true,
+          "color": "8A6510",
+          "fill": {
+           "color": "E5DDCA"
+          },
+          "charSpacing": 1
+         }
+        }
+       ],
+       [
+        "Bola de chumbo",
+        "3d10 contund.",
+        "Cerco, Pesada",
+        "15.000",
+        "3,5",
+        "—"
+       ],
+       [
+        "Bola explosiva",
+        "3d10 + 3d6 fogo",
+        "Cerco, Pesada; 1,5 m, Des CD 16",
+        "32.000",
+        "3,8",
+        "—"
+       ],
+       [
+        "Esférica",
+        "1d8 contund.",
+        "pistola, mosquete",
+        "500",
+        "0,1",
+        "—"
+       ],
+       [
+        "Perfurante",
+        "1d8 perfurante",
+        "pistola, mosquete",
+        "1.000",
+        "0,1",
+        "—"
+       ],
+       [
+        "Kairoseki",
+        "1d8 perfurante",
+        "usuário fica Enfraquecido",
+        "1.000.000",
+        "0,1",
+        "—"
+       ],
+       [
+        "Flecha",
+        "1d6 perfurante",
+        "arco",
+        "500",
+        "0,2",
+        "—"
+       ],
+       [
+        "Dardo",
+        "1 perfurante",
+        "zarabatana",
+        "200",
+        "0,1",
+        "—"
+       ]
+      ],
+      "colW": [
+       0.18,
+       0.15,
+       0.23,
+       0.11,
+       0.06,
+       0.27
+      ],
+      "align": [
+       "left",
+       "left",
+       "left",
+       "right",
+       "center",
+       "left"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Armas de fogo e especiais",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 252–254",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Arma",
+        "Dano",
+        "Propriedades",
+        "฿",
+        "kg",
+        "Expertise (crítico natural)"
+       ],
+       [
+        {
+         "text": "ARMAS DE FOGO",
+         "options": {
+          "colspan": 6,
+          "bold": true,
+          "color": "8A6510",
+          "fill": {
+           "color": "E5DDCA"
+          },
+          "charSpacing": 1
+         }
+        }
+       ],
+       [
+        "Canhão / Bazuca",
+        "munição",
+        "Dist. 21/30, 2 Mãos, Pesada, Recarga",
+        "350.000",
+        "12",
+        "+6 m de deslocamento"
+       ],
+       [
+        "Escopeta",
+        "Des CD 16 ou 3d8",
+        "Cone 3 m, 10 munições, Recarga",
+        "150.000",
+        "3,5",
+        "—"
+       ],
+       [
+        "Metralhadora",
+        "Des CD 16: 4d6 perf.",
+        "Cone 6 m, 20 munições, Recarga",
+        "380.000",
+        "5",
+        "—"
+       ],
+       [
+        "Mosquete",
+        "munição",
+        "Dist. 18/24, 2 Mãos",
+        "100.000",
+        "4",
+        "Próx. ataque: crítico 16–20"
+       ],
+       [
+        "Pistola",
+        "munição",
+        "Dist. 9/15",
+        "70.000",
+        "1,5",
+        "Se errou no turno: +2 ataques"
+       ],
+       [
+        {
+         "text": "ARMAS ESPECIAIS",
+         "options": {
+          "colspan": 6,
+          "bold": true,
+          "color": "8A6510",
+          "fill": {
+           "color": "E5DDCA"
+          },
+          "charSpacing": 1
+         }
+        }
+       ],
+       [
+        "Arco/Estilingue",
+        "munição",
+        "Dist. 18/24, 2 Mãos",
+        "22.500",
+        "0,5",
+        "Alvo Enfurecido"
+       ],
+       [
+        "Chicote",
+        "1d6 cortante",
+        "Acuidade, Alcance",
+        "7.500",
+        "1,5",
+        "Alvo Incapacitado (1 turno)"
+       ],
+       [
+        "Dinamite",
+        "Des CD 16: 3d6 fogo",
+        "Arremesso 7,5 m; +1d6 por banana",
+        "25.000",
+        "0,6",
+        "—"
+       ],
+       [
+        "Escudo de Ferro",
+        "1d4 contund.",
+        "+1 CR a você e aliados a 1,5 m",
+        "50.000",
+        "4",
+        "20 PV temporários"
+       ],
+       [
+        "Foice",
+        "1d8 cortante",
+        "Alcance, 2 Mãos (conta como cortante)",
+        "50.000",
+        "3",
+        "Puxa 1,5 m ou +1d8"
+       ],
+       [
+        "Lança",
+        "1d10 perf.",
+        "Alcance, 2 Mãos, Arremesso 6/12",
+        "70.000",
+        "2,5",
+        "Se errou no turno: +2 ataques"
+       ],
+       [
+        "Mangual",
+        "1d10 perf.",
+        "Cerco, Pesada",
+        "30.000",
+        "4,5",
+        "+ metade da CR do alvo"
+       ],
+       [
+        "Martelo de guerra",
+        "1d12 contund.",
+        "Cerco, 2 Mãos, Pesada",
+        "80.000",
+        "7",
+        "Empurra 6 m ou +1d8"
+       ],
+       [
+        "Naginata",
+        "1d10 (1d12)",
+        "Alcance, Pesada, Versátil",
+        "100.000",
+        "7,5",
+        "1d6 em todos a até 3 m"
+       ],
+       [
+        "Shuriken",
+        "1d4 perfurante",
+        "Acuidade, Arremesso 6/12",
+        "500",
+        "0,1",
+        "Alvo Sangrando"
+       ],
+       [
+        "Tridente",
+        "1d10 perf.",
+        "Alcance, 2 Mãos",
+        "70.000",
+        "3,5",
+        "Deslocamento do alvo à metade"
+       ],
+       [
+        "Zarabatana",
+        "munição",
+        "Dist. 6/9",
+        "8.000",
+        "0,3",
+        "Alvo Impedido (1 turno)"
+       ]
+      ],
+      "colW": [
+       0.18,
+       0.15,
+       0.23,
+       0.11,
+       0.06,
+       0.27
+      ],
+      "align": [
+       "left",
+       "left",
+       "left",
+       "right",
+       "center",
+       "left"
+      ],
+      "boldFirst": true,
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Propriedades",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 251",
+    "blocos": [
+     {
+      "twocol": [
+       [
+        "**Acuidade:** usa For ou Des.",
+        "**Alcance:** +1,5 m corpo a corpo.",
+        "**Cerco:** dano dobrado em estruturas.",
+        "**Distância:** desvantagem além da normal.",
+        "**Pesada:** Pequeno ou menor tem desvantagem."
+       ],
+       [
+        "**Recarga:** só 1 disparo por rodada.",
+        "**Versátil:** dano maior com 2 mãos.",
+        "**Improvisada:** 1d4; arremesso 6/18 m.",
+        "**Marcial:** 1 → 1d4 → 1d6 → 1d8 → 1d10 → 1d12.",
+        "**Vender:** metade do preço."
+       ]
+      ],
+      "d": -1
+     }
+    ]
+   },
+   {
+    "titulo": "Hospedagem e estilo de vida",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 255",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Padrão",
+        "Estalagem (diária)",
+        "Estilo de vida (dia)"
+       ],
+       [
+        "Miserável",
+        "—",
+        "—"
+       ],
+       [
+        "Esquálido",
+        "1.000",
+        "2.000"
+       ],
+       [
+        "Pobre",
+        "3.000",
+        "5.000"
+       ],
+       [
+        "Modesto",
+        "5.000",
+        "10.000"
+       ],
+       [
+        "Confortável",
+        "10.000",
+        "20.000"
+       ],
+       [
+        "Rico",
+        "25.000",
+        "70.000"
+       ],
+       [
+        "Aristocrático",
+        "40.000",
+        "100.000+"
+       ]
+      ],
+      "colW": [
+       0.34,
+       0.33,
+       0.33
+      ],
+      "align": [
+       "left",
+       "right",
+       "right"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Comida e bebida",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 245",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Item",
+        "฿"
+       ],
+       [
+        "Refeição pobre / modesta",
+        "1.200 / 2.000"
+       ],
+       [
+        "Refeição confortável / rica",
+        "3.000 / 6.000"
+       ],
+       [
+        "Refeição aristocrática",
+        "10.000"
+       ],
+       [
+        "Pão · Queijo · Carne",
+        "80 · 60 · 800"
+       ],
+       [
+        "Banquete (por pessoa)",
+        "10.000"
+       ],
+       [
+        "Saquê: jarra / fino",
+        "1.800 / 5.000"
+       ],
+       [
+        "Vinho: caneca / garrafa / jarra",
+        "1.000 / 2.000 / 3.000"
+       ],
+       [
+        "Ração de viagem (1 dia)",
+        "2.000"
+       ],
+       [
+        "Ração militar (+20 PV temp.)",
+        "8.000"
+       ]
+      ],
+      "colW": [
+       0.55,
+       0.45
+      ],
+      "align": [
+       "left",
+       "right"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Raridade e serviços",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 244",
+    "blocos": [
+     {
+      "t": [
+       "- **Comum:** qualquer vila. **Incomum:** cidades grandes. **Raro:** caro e controlado.",
+       "- **Mercado Negro:** só com contatos; preço pode variar até 100×.",
+       "- **Tutor:** ฿ 30.000 por dia. **Vender** item usado: metade do preço."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Kits e ferramentas",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 246",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Item (kg)",
+        "฿"
+       ],
+       [
+        "Ferramenta de Profissão (4)",
+        "80.000"
+       ],
+       [
+        "Livro de Profissão (3)",
+        "500.000"
+       ],
+       [
+        "Kit Médico (2)",
+        "15.000"
+       ],
+       [
+        "Primeiros Socorros (1): uso único, 0 PV → 1 PV",
+        "10.000"
+       ],
+       [
+        "Kit de Cozinha (6)",
+        "60.000"
+       ],
+       [
+        "Kit de Temperos (1,5)",
+        "15.000"
+       ],
+       [
+        "Kit de Chaves (3) · Construção (2,5)",
+        "10.000 · 3.000"
+       ],
+       [
+        "Kit de Disfarce (3)",
+        "45.000"
+       ],
+       [
+        "Kit de Escalada (4,5)",
+        "30.000"
+       ],
+       [
+        "Kit de Pesquisa (3,5) · Herbalismo (1,5)",
+        "60.000 · 50.000"
+       ],
+       [
+        "Abrir Cadeado (0,5): 10 usos",
+        "15.000"
+       ],
+       [
+        "Kit de Venenos (1,5): Mercado Negro",
+        "80.000"
+       ],
+       [
+        "Falsificação (1): Mercado Negro",
+        "20% do item"
+       ],
+       [
+        "Instrumento musical (1–8)",
+        "10–15 mil"
+       ]
+      ],
+      "colW": [
+       0.68,
+       0.32
+      ],
+      "align": [
+       "left",
+       "right"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Prender e capturar",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 247–248",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Item",
+        "฿"
+       ],
+       [
+        "Algemas: braços = Incapacitado; pernas = 1,5 m",
+        "5.000"
+       ],
+       [
+        "Algemas de Kairoseki (+ Enfraquecido)",
+        "2.000.000"
+       ],
+       [
+        "Grilhões de transporte",
+        "15.000"
+       ],
+       [
+        "Rede (6 m, Impedido)",
+        "1.500"
+       ],
+       [
+        "Rede de Kairoseki (+ Enfraquecido)",
+        "3.000.000"
+       ],
+       [
+        "Corda (15 m)",
+        "1.500"
+       ],
+       [
+        "Corrente (por metro)",
+        "1.200"
+       ]
+      ],
+      "colW": [
+       0.72,
+       0.28
+      ],
+      "align": [
+       "left",
+       "right"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Navegação e Den-Den Mushi",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 249",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Item",
+        "฿"
+       ],
+       [
+        "Log Pose",
+        "50.000"
+       ],
+       [
+        "Log Pose de 3 agulhas",
+        "500.000"
+       ],
+       [
+        "Eternal Pose",
+        "300.000"
+       ],
+       [
+        "Vivre Card",
+        "2.000.000"
+       ],
+       [
+        "Den-Den Mushi padrão / bebê (ilha)",
+        "50.000"
+       ],
+       [
+        "Den-Den Mushi preto (discreto)",
+        "120.000"
+       ],
+       [
+        "Den-Den Mushi branco (grampo)",
+        "600.000"
+       ],
+       [
+        "Den-Den Mushi câmera / alto-falante",
+        "40.000 / 32.000"
+       ]
+      ],
+      "colW": [
+       0.68,
+       0.32
+      ],
+      "align": [
+       "left",
+       "right"
+      ],
+      "d": -0.5
+     }
+    ]
+   },
+   {
+    "titulo": "Exploração e química",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 247–250",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Item",
+        "฿"
+       ],
+       [
+        "Mochila P / M / G (30 / 60 / 100 kg)",
+        "10 / 15 / 20 mil"
+       ],
+       [
+        "Cantil (2 L)",
+        "2.000"
+       ],
+       [
+        "Lanterna (cone 4,5 m)",
+        "800"
+       ],
+       [
+        "Ganchos de escalada (sem teste)",
+        "10.000"
+       ],
+       [
+        "Asa-delta (voo 9 m)",
+        "260.000"
+       ],
+       [
+        "Mergulho: roupa / tanque 1 h",
+        "15.000 / 35.000"
+       ],
+       [
+        "Óculos de visão noturna",
+        "85.000"
+       ],
+       [
+        "Roupa especial (clima) / de gala",
+        "40.000 / 400.000"
+       ],
+       [
+        "Antídoto (tira Envenenado)",
+        "40.000"
+       ],
+       [
+        "Anestesia (Letárgico 1 min)",
+        "180.000"
+       ],
+       [
+        "Frasco de ácido (3d8, 6 m)",
+        "20.000"
+       ],
+       [
+        "Veneno básico (Con CD 10)",
+        "80.000"
+       ],
+       [
+        "Bastão de fumaça (6 m, Cego)",
+        "10.000"
+       ],
+       [
+        "Gás do sono (Con CD 18, Sonolento)",
+        "80.000"
+       ],
+       [
+        "Gás inflamável (Des CD 15, 6d6 fogo)",
+        "150.000"
+       ]
+      ],
+      "colW": [
+       0.66,
+       0.34
+      ],
+      "align": [
+       "left",
+       "right"
+      ],
+      "d": -0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tesouro",
+  "titulo": "Tesouros e recompensas",
+  "resumo": "Tesouro no d100, armas Meito e o que uma recompensa significa.",
+  "cartoes": [
+   {
+    "titulo": "Tesouros aleatórios (d100)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 82",
+    "blocos": [
+     {
+      "table": [
+       [
+        "d100",
+        "Tesouro"
+       ],
+       [
+        "01–05",
+        "Nada"
+       ],
+       [
+        "06–10",
+        "Moeda de ฿ 10"
+       ],
+       [
+        "11–15",
+        "Moeda de ฿ 100"
+       ],
+       [
+        "16–20",
+        "Nota de ฿ 1.000"
+       ],
+       [
+        "21–25",
+        "Garrafa de bebida"
+       ],
+       [
+        "26–30",
+        "Livro velho com informação útil"
+       ],
+       [
+        "31–35",
+        "Nota de ฿ 10.000"
+       ],
+       [
+        "36–40",
+        "Semente Pop Green"
+       ],
+       [
+        "41–45",
+        "Kit de Ferramentas"
+       ],
+       [
+        "46–50",
+        "Dial Cotidiano"
+       ],
+       [
+        "51–55",
+        "Veneno Básico"
+       ],
+       [
+        "56–60",
+        "Semente de Planta Mãe"
+       ],
+       [
+        "61–65",
+        "Joias/arte: ฿ 100.000"
+       ],
+       [
+        "66–70",
+        "Meito Wazamono"
+       ],
+       [
+        "71–75",
+        "Dial Bélico"
+       ],
+       [
+        "76",
+        "Eternal Pose"
+       ],
+       [
+        "77",
+        "Dial Restrito"
+       ],
+       [
+        "78",
+        "Joias/arte: ฿ 500.000"
+       ],
+       [
+        "79",
+        "Livro de Profissão"
+       ],
+       [
+        "80",
+        "Den-Den Mushi Branco"
+       ],
+       [
+        "81",
+        "Joias/arte: ฿ 1.000.000"
+       ],
+       [
+        "82",
+        "Algemas de Kairoseki"
+       ],
+       [
+        "83",
+        "Rede de Kairoseki"
+       ],
+       [
+        "84",
+        "Akuma no Mi, categoria C"
+       ],
+       [
+        "85",
+        "Joias/arte: ฿ 30 mi"
+       ],
+       [
+        "86",
+        "Joias/arte: ฿ 50 mi"
+       ],
+       [
+        "87",
+        "Meito Ryo Wazamono"
+       ],
+       [
+        "88",
+        "Equipamento Engenhado"
+       ],
+       [
+        "89",
+        "Joias/arte: ฿ 150 mi *"
+       ],
+       [
+        "90",
+        "Akuma no Mi, categoria B"
+       ],
+       [
+        "91",
+        "Objeto Usuário de Akuma no Mi"
+       ],
+       [
+        "92",
+        "Joias/arte: ฿ 250 mi *"
+       ],
+       [
+        "93",
+        "Meito Ô Wazamono"
+       ],
+       [
+        "94",
+        "Joias/arte: ฿ 500 mi *"
+       ],
+       [
+        "95",
+        "Akuma no Mi, categoria A"
+       ],
+       [
+        "96",
+        "3d10 munições de Kairoseki"
+       ],
+       [
+        "97",
+        "Joias/arte: ฿ 1 bi *"
+       ],
+       [
+        "98",
+        "Meito Saijo Ô Wazamono"
+       ],
+       [
+        "99",
+        "Akuma no Mi, categoria S"
+       ],
+       [
+        "100",
+        "Raid Suit"
+       ]
+      ],
+      "colW": [
+       0.22,
+       0.78
+      ],
+      "align": [
+       "center",
+       "left"
+      ]
+     },
+     {
+      "t": [
+       "! * Abaixo do 11º nível, o personagem recebe metade desse valor."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Armas Meito",
+    "mesa": false,
+    "nota": false,
+    "fonte": "GN p. 98",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Grau",
+        "Quantas",
+        "Dano mín.",
+        "Acerto",
+        "Crítico",
+        "Dados extras em Técnica"
+       ],
+       [
+        "Wazamono",
+        "muitas",
+        "1d6",
+        "—",
+        "—",
+        "+1"
+       ],
+       [
+        "Ryo Wazamono",
+        "50",
+        "1d8",
+        "+1",
+        "—",
+        "+2"
+       ],
+       [
+        "Ô Wazamono",
+        "21",
+        "1d10",
+        "+2",
+        "19–20",
+        "+3"
+       ],
+       [
+        "Saijo Ô Wazamono",
+        "12",
+        "1d12",
+        "+3",
+        "18–20",
+        "+4 e rola o dano 2× (3 usos)"
+       ]
+      ],
+      "colW": [
+       0.24,
+       0.12,
+       0.13,
+       0.11,
+       0.12,
+       0.28
+      ],
+      "align": [
+       "left",
+       "center",
+       "center",
+       "center",
+       "center",
+       "left"
+      ]
+     },
+     {
+      "t": [
+       "- **Dados extras:** só ajudam a técnica a chegar no dano máximo dela, nunca passam dele.",
+       "- **Kokuto** (lâmina negra): mais alcance nas técnicas cortantes e desvantagem na Salvaguarda contra elas.",
+       "- **Yoto:** amaldiçoada. O dono pode quebrar a maldição com uma provação de determinação, vida ou sangue.",
+       "- **Como conseguir:** tesouro, túmulo de espadachim, Arqueólogo, Contrabandista, forjar (Ferreiro) ou prêmio de arco."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Recompensa (cartaz de procurado)",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 301",
+    "blocos": [
+     {
+      "table": [
+       [
+        "Recompensa",
+        "Mercado Negro",
+        "ND trip.",
+        "Conhecido em"
+       ],
+       [
+        "฿ 10 mi",
+        "Salão Principal",
+        "1/8",
+        "Toda a Marinha"
+       ],
+       [
+        "฿ 30 mi",
+        "Nível 1",
+        "1/4",
+        "Terra natal"
+       ],
+       [
+        "฿ 50 mi",
+        "Nível 2",
+        "1/2",
+        "Seu Blue"
+       ],
+       [
+        "฿ 100 mi",
+        "Nível 3",
+        "1",
+        "Todos os Blues"
+       ],
+       [
+        "฿ 300 mi",
+        "Ala C",
+        "2",
+        "Paradise"
+       ],
+       [
+        "฿ 500 mi",
+        "Ala B",
+        "3",
+        "Convite a Shichibukai"
+       ],
+       [
+        "฿ 700 mi",
+        "Ala A",
+        "4",
+        "Novo Mundo"
+       ],
+       [
+        "฿ 2 bi",
+        "Ala S",
+        "5",
+        "Talvez Yonkou"
+       ]
+      ],
+      "colW": [
+       0.22,
+       0.27,
+       0.15,
+       0.36
+      ],
+      "align": [
+       "left",
+       "left",
+       "center",
+       "left"
+      ],
+      "d": -0.5
+     },
+     {
+      "t": [
+       "! Fama atrai caçadores de recompensa e uma Marinha mais preparada."
+      ],
+      "d": -0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "duvidas",
+  "titulo": "Dúvidas frequentes",
+  "resumo": "As perguntas que sempre voltam na mesa, respondidas curto.",
+  "cartoes": [
+   {
+    "titulo": "Personagem",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 12, 37, 38, 153, 176 e 258",
+    "blocos": [
+     {
+      "t": [
+       "**Quantas Habilidades Básicas no nível 3?** 4: a inata + 1 no 1º, 2º e 3º nível. As Características de Combate do estilo são outra coisa.",
+       "**Pontos de Treinamento?** 3 a cada nível par até o 10º. Mais o bônus opcional de interpretação.",
+       "**Arma sem Acuidade usa qual atributo?** Corpo a corpo = Força. Acuidade deixa escolher Força ou Destreza. A **Arma Favorita** do estilo pode usar o atributo primário no ataque e no dano.",
+       "**Bônus de proficiência soma duas vezes?** Nunca. Uma vez por jogada.",
+       "**Dados Curativos do Médico?** 2 por nível (nível 3 = 6d6)."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Rolagens",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 131, 192, 258 e 290",
+    "blocos": [
+     {
+      "t": [
+       "**O +X é para acertar ou para dano?** Só para acertar. O dano é dado da arma + atributo.",
+       "**Bônus de ataque comum vale na Técnica?** Não, a não ser que o texto diga.",
+       "**Duas vantagens = 3 dados?** Não. Sempre 2.",
+       "**\"Mínimo é metade do máximo\"?** Maior resultado possível ÷ 2 é o piso da rolagem.",
+       "**Grande Feito com CD 26?** Bônus normais valem. Não valem vantagem e rerrolagem."
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Poderes e custos",
+    "mesa": false,
+    "nota": false,
+    "fonte": "LJ p. 36–37, 153 e 192 · Ope-Ope p. 1–2",
+    "blocos": [
+     {
+      "t": [
+       "**Gasta kit por dado ou por uso?** Por uso: rola 1d4 de kits, não importa quanto curou.",
+       "**Requisito de outra técnica ou ROOM dá desconto na hora?** Não. O desconto já está no custo impresso.",
+       "**ROOM fica aberta quanto tempo?** Até a usuária desfazer. Não anda com ela.",
+       "**Técnica por turno?** 1. Mais 1 se tiver uma de ação bônus.",
+       "**PP máximo?** 4 × nível. Volta tudo no descanso longo (metade com exaustão)."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
