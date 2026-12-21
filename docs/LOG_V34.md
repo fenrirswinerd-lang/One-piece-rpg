@@ -13,7 +13,8 @@ Feito junto com o GPT pelo Obsidian: as artes do Den Den Mushi e de Casca Branca
 6. **Teste de Guerra** (Painel do mestre › Comando › Teste de Guerra; tabelas no Escudo › Batalha naval): a conta do livro (LJ p. 301–305) para batalha grande sem os jogadores lutarem direto. Forças prontas do livro (Vila até Yonkou) e **O bando** puxado do navio, do efetivo e do capitão. Rola 3d20 de cada lado, mostra para você e só vai para a tela de todos quando você toca em **Mostrar para a mesa**. Não mexe no efetivo nem na abordagem.
 7. **Subiu de nível**: quando o jogador atualiza a ficha e o nível subiu, aparece um cartão para ele com o que ganha e o que pode escolher: o que o estilo dá naquele nível, Técnicas (com a do livro para ler ali), Akuma no Mi, Dado de Vida, PP, Proficiência, Pontos de Treinamento. **Ler tudo** abre o texto do livro ali mesmo. Na aba **Ficha** tem o botão para ver qualquer nível. No Grupo, o seu aviso "subiu de nível" abre o mesmo guia. **Não muda nada na ficha.**
 8. **Chegada na ilha** aceita as artes do site (Mundo › arte da chegada › Artes do site), além da imagem enviada.
-9. **Update log**: Versão 34 · "A mesa ganhou voz", para o jogador, sem spoiler (Casca Branca não aparece no texto).
+9. **Registrar vitória** (Encontro): a confirmação agora lista **quem entra** no XP. Quem não lutou, desmarque em "Quem está neste encontro" (regra da mesa: XP só de quem participou).
+10. **Update log**: Versão 34 · "A mesa ganhou voz", para o jogador, sem spoiler (Casca Branca não aparece no texto).
 
 ## Como testar
 - **Fala:** Painel › Em cena › escolha um NPC › escreva › Falar. **Certo:** aparece para o jogador embaixo, com retrato; some sozinha depois de uns segundos (ou fica, se marcou Fixa). Com Den Den Mushi, o caracol toca e depois mexe a boca.
@@ -28,9 +29,8 @@ Feito junto com o GPT pelo Obsidian: as artes do Den Den Mushi e de Casca Branca
 - **Guia de nível:** os resumos saem do texto do PDF. Pode ter um ou outro texto cortado estranho ou um nível sem item quando o livro escreve diferente. Os 5 estilos exclusivos 2.1 não têm página do livro (o texto vem do catálogo). Multiestilo: o guia supõe que os próximos níveis vão no estilo que está selecionado.
 - **Akuma no Mi no guia:** usa a Categoria e o Tipo de Usuário da ficha. Se estiverem vazios, mostra a regra de Logia/Paramecia simples.
 - **Casca Branca:** só o Gen tem descrição (jovem negro, de dreads, carpinteiro). Os outros NPCs não têm retrato: o GPT perguntou como eles são.
-- **Lore para confirmar:** o GPT notou que a casca é "Hakuji, fosca" na lore que você colou, mas uma nota antiga do vault fala em cera/gesso. Qual vale?
 - **O Oco (cena secreta)** ficou **fora** do site e da prévia, para nenhum jogador achar. Quando for usar, suba pelo Quadro › Enviar imagens (o arquivo está na pasta do GPT no Obsidian).
 - **Efeito com a cara do personagem** (a Amy clica na rolagem dela e aparece tinta e arte na tela): anotado em PARA_DEPOIS, não feito.
-- **Obsidian:** o PC estava fora do ar, então a nota do projeto, o "Retomar aqui" e a Leva 5 do GPT ainda não foram atualizados no vault.
+- **Leva 5 do GPT:** pedida no Obsidian (Log Pose, Vivre Card, News Coo, jornal, fundos de guerra, revisão do código, os 10% e a revisão visual com 11 prints). Ainda sem resposta.
 - **Na prévia** (o link do Claude): o "Ler tudo" do guia de nível não mostra o texto do livro (o livro não cabe na prévia; no site ele aparece) e botões de baixar arquivo não funcionam.
 - Nunca testado com Firebase de verdade (só no modo de teste, com 2 a 3 pessoas).
