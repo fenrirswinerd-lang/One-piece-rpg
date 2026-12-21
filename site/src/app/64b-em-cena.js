@@ -38,7 +38,7 @@ const Cena = {
   ver() {
     const e = M.estado || {};
     /* fala */
-    const f = e.fala;
+    const f = null;   // fala de NPC desligada (21/12)
     if (!f || !f.on) { if (f && this.falaN !== undefined && f.n === this.falaN) this.esconderFala(); this.falaN = f ? f.n : null; }
     else if (f.n !== this.falaN) {
       this.falaN = f.n;
@@ -163,26 +163,8 @@ function cnNpcs() {
 }
 const cnRecentes = () => { try { return JSON.parse(lembrar('cn-recentes') || '[]'); } catch (e) { return []; } };
 PainelMestre.cena = function (e) {
-  const L = cnNpcs(), sel = Cena.sel || (L[0] ? L[0].v : 'livre'), atual = L.find(x => x.v === sel), f = e.fala, falando = f && f.on;
-  const ret = sel === 'livre' ? Cena.livreRet : atual && atual.ret, nome = Cena.nome != null ? Cena.nome : atual ? atual.nome : '';
-  const grupos = [...new Set(L.map(x => x.grupo))];
-  const rec = cnRecentes().filter(r => r.v === 'livre' || L.some(x => x.v === r.v)).slice(0, 6);
-  const modo = Cena.modo || 'voz';
-  return `<p class="pm-sub">${ic('mesa:npc', 20)} Fala de NPC</p>
-    <div class="cn-fala">
-      <div class="cn-prev">${retratoHTML(ret || null, nome || '?', 64)}</div>
-      <div class="cn-campos">
-        <select id="cn-npc" data-chg="cn-npc" aria-label="Quem fala">${grupos.map(g => `<optgroup label="${esc(g)}">${L.filter(x => x.grupo === g).map(x => `<option value="${esc(x.v)}" ${x.v === sel ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</optgroup>`).join('')}<option value="livre" ${sel === 'livre' ? 'selected' : ''}>Outro (escrevo o nome)</option></select>
-        <input id="cn-nome" maxlength="40" placeholder="Nome que aparece (ex.: ???)" value="${esc(nome)}" data-chg="cn-nome">
-        ${sel === 'livre' ? `<button class="bt fino" data-act="cn-ret">${ic('mesa:imagem', 20)} Escolher retrato</button>` : ''}
-      </div>
-    </div>
-    ${rec.length ? `<div class="chips cn-rec">${rec.map(r => `<button class="chip" data-act="cn-rec" data-v="${esc(r.v)}" data-n="${esc(r.nome)}">${esc(r.nome)}</button>`).join('')}</div>` : ''}
-    <textarea id="cn-txt" rows="3" maxlength="240" placeholder="A fala, do jeito que você quer que apareça. Pode deixar vazio: aparece só o retrato e o nome.">${esc(Cena.txtRasc || '')}</textarea>
-    <div class="cn-linha"><span class="chips">${[['voz', 'Na cena'], ['denden', 'Den Den Mushi']].map(([k, t]) => `<button class="chip ${modo === k ? 'on' : ''}" data-act="cn-modo" data-m="${k}">${k === 'denden' ? ic('mesa:denden', 20) : ''}${t}</button>`).join('')}</span>
-      <label class="check"><input type="checkbox" id="cn-fixa" ${Cena.fixa ? 'checked' : ''} data-chg="cn-fixa"> fica até eu tirar</label></div>
-    <div class="pm-bts"><button class="bt bom" data-act="cn-falar">${ic('mesa:npc', 32)} Falar na tela de todos</button>${falando ? `<button class="bt fino" data-act="cn-calar">Tirar da tela (${esc(f.nome || '')})</button>` : ''}</div>
-    <p class="pm-sub">${ic('modos:capitao', 20)} Efeito na tela de todos</p>
+  /* 21/12: a fala de NPC na tela saiu (quem dá voz aos NPCs é o Fenrir, narrando). Ficam efeitos, escuridão, palavra e pedir teste. */
+  return `<p class="pm-sub">${ic('modos:capitao', 20)} Efeito na tela de todos</p>
     <div class="cn-fx">${CN_FX.map(([k, t, d]) => `<button class="bt fino cn-fx-b fxb-${k}" data-act="cn-fx" data-k="${k}" title="${esc(d)}">${esc(t)}</button>`).join('')}
       <button class="bt fino ${e.escuro ? 'on' : ''}" data-act="cn-escuro" title="Escurece as bordas da tela de todos até você desligar">${e.escuro ? 'Escuridão: ligada' : 'Escuridão'}</button></div>
     <div class="cn-linha"><label class="cn-don">Palavra na tela <input id="cn-don" maxlength="12" value="${esc(Cena.don || 'DON!')}" data-chg="cn-don"></label><small class="nota">Cada jogador pode desligar os efeitos no próprio aparelho.</small></div>
@@ -248,6 +230,6 @@ document.addEventListener('toggle', ev => { const d = ev.target; if (d && d.data
 })();
 ACT['fx-lig'] = el => { lembrar('fx-' + (Eu.uid || 'anon'), el.checked ? '1' : '0'); Cena.ver(); };
 
-AVISOS_SOM.push(['fala', 'Fala de NPC'], ['fala_denden', 'Fala pelo Den Den Mushi'], ['fx_tremor', 'Efeito: Tremor'], ['fx_haki', 'Efeito: Haki do Rei'], ['fx_don', 'Efeito: Palavra na tela'], ['fx_clarao', 'Efeito: Clarão']);
+AVISOS_SOM.push(['fx_tremor', 'Efeito: Tremor'], ['fx_haki', 'Efeito: Haki do Rei'], ['fx_don', 'Efeito: Palavra na tela'], ['fx_clarao', 'Efeito: Clarão']);
 Mesa.on(ch => { if (ch === 'estado' && Mesa.aberta) { Cena.ver(); if (App.rota === 'mesa') TelaMesa.quadro(); } });
 if (window.__expor) Object.assign(window, { Cena, cnNpcs, CN_CENAS });

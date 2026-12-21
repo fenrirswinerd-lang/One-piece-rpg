@@ -1816,6 +1816,16 @@
    "file": "cena_casca_base.webp",
    "w": 512,
    "h": 341
+  },
+  "guerra_mar": {
+   "file": "cena_guerra_mar.webp",
+   "w": 1024,
+   "h": 683
+  },
+  "guerra_terra": {
+   "file": "cena_guerra_terra.webp",
+   "w": 1024,
+   "h": 683
   }
  },
  "tex": {

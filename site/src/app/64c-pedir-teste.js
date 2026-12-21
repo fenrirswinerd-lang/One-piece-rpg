@@ -38,10 +38,10 @@ const Pedido = {
     c.innerHTML = `<div class="pedido-c ${feito ? 'feito' : ''}" role="alertdialog" aria-label="O mestre pede um teste">
       ${MANIFEST.anims.dado2 ? anim('dado2', 1) : ic('mesa:d20', 64)}
       <div class="pedido-corpo"><p class="pedido-tit">O mestre pede: <b>${esc(ptRotulo(p))}</b>${p.cd && p.cdVer ? ` <span class="pedido-cd">CD ${p.cd}</span>` : ''}</p>
-      ${feito ? `<p class="pedido-ok">Enviado: <b>${meu.total}</b>${p.secreto ? ' (só o mestre vê)' : ''}</p>`
+      ${feito ? `<p class="pedido-ok">Enviado: <b>${meu.total}</b>${p.secreto ? ' (fora do registro de dados)' : ''}</p>`
         : `<div class="pedido-bts"><button class="bt bom grande" data-act="pt-rolar">Rolar d20${bTxt}</button>
           <span class="pedido-mao"><input id="pt-mao" inputmode="numeric" maxlength="3" placeholder="—" aria-label="Rolei na mão: total"><button class="bt fino" data-act="pt-mao">Rolei na mão</button></span></div>
-          <p class="nota">${b == null ? 'Sem ficha ligada: o site rola só o d20. ' : 'O bônus vem da sua ficha. '}${p.secreto ? 'O resultado vai só para o mestre.' : 'Todo mundo vê a rolagem.'}</p>`}</div>
+          <p class="nota">${b == null ? 'Sem ficha ligada: o site rola só o d20. ' : 'O bônus vem da sua ficha. '}${p.secreto ? 'O resultado não aparece no registro de dados da mesa.' : 'Todo mundo vê a rolagem.'}</p>`}</div>
       ${feito ? '' : '<button class="pedido-x" data-act="pt-fechar" aria-label="Esconder">×</button>'}</div>`;
     if (feito) setTimeout(() => { const x = document.getElementById('pedido-j'); if (x && x.dataset.k === chave) x.remove(); }, 4000);
   },
@@ -71,21 +71,21 @@ function pedidoPainelHTML(e) {
   const J = ptJogadores(), quem = aberto ? ptQuem(p) : (PT.quem || []);
   const linhas = J.map(j => {
     const b = ptBonus(j, alvo), pas = b == null ? null : 10 + b, r = aberto && j.pedido && j.pedido.n === p.n ? j.pedido : null, vai = !quem.length || quem.includes(j.uid);
-    const ok = r && p.cd ? r.total >= p.cd : null;
+    const ok = r && ptCd(p) ? r.total >= ptCd(p) : null;
     return `<tr class="${vai ? '' : 'fora'}"><td><button class="chip ${vai ? 'on' : ''}" data-act="pt-quem" data-u="${esc(j.uid)}" ${aberto ? 'disabled' : ''} title="${aberto ? '' : 'Tocar para tirar ou pôr no pedido'}">${esc(nomeJ(j))}</button></td>
       <td>${b == null ? '<small>sem ficha</small>' : sg(b)}</td><td title="Passiva = 10 + bônus (LJ p. 260)">${pas == null ? '—' : pas}</td>
       <td>${!aberto || !vai ? '' : r ? `<b class="${ok === true ? 'bom' : ok === false ? 'ruim' : ''}">${r.total}</b>${r.nat === 20 ? ' ★' : r.nat === 1 ? ' ✗' : ''}${r.mao ? ' <small>na mão</small>' : ''}` : '<small>aguardando…</small>'}</td></tr>`;
   }).join('');
   const resp = aberto ? J.filter(j => (!quem.length || quem.includes(j.uid)) && j.pedido && j.pedido.n === p.n) : [], tot = aberto ? J.filter(j => !quem.length || quem.includes(j.uid)).length : 0;
-  const passou = p && p.cd ? resp.filter(j => j.pedido.total >= p.cd).length : 0;
-  const grupo = aberto && p.grupo && p.cd && resp.length === tot && tot ? `<p class="pt-grupo ${passou * 2 >= tot ? 'bom' : 'ruim'}">Teste em grupo: <b>${passou * 2 >= tot ? 'o grupo passa' : 'o grupo falha'}</b> (${passou} de ${tot} passaram; precisa de pelo menos metade · LJ p. 261)</p>` : '';
+  const passou = p && ptCd(p) ? resp.filter(j => j.pedido.total >= ptCd(p)).length : 0;
+  const grupo = aberto && p.grupo && ptCd(p) && resp.length === tot && tot ? `<p class="pt-grupo ${passou * 2 >= tot ? 'bom' : 'ruim'}">Teste em grupo: <b>${passou * 2 >= tot ? 'o grupo passa' : 'o grupo falha'}</b> (${passou} de ${tot} passaram; precisa de pelo menos metade · LJ p. 261)</p>` : '';
   return `<div class="pt-bloco"><p class="pm-sub">${ic('mesa:d20', 20)} Pedir teste</p>
-    ${aberto ? `<p class="pt-aberto">Pedido aberto: <b>${esc(ptRotulo(p))}</b>${p.cd ? ` · CD ${p.cd}${p.cdVer ? '' : ' (escondida)'}` : ''}${p.secreto ? ' · secreto' : ''} <span class="nota">${resp.length} de ${tot} responderam</span></p>`
+    ${aberto ? `<p class="pt-aberto">Pedido aberto: <b>${esc(ptRotulo(p))}</b>${ptCd(p) ? ` · CD ${ptCd(p)}${p.cdVer ? '' : ' (escondida, só no seu aparelho)'}` : ''}${p.secreto ? ' · secreto' : ''} <span class="nota">${resp.length} de ${tot} responderam</span></p>`
       : `<div class="pt-form"><select id="pt-sel" data-chg="pt-sel" aria-label="Qual teste">${ptOpcoes().map(([g, L]) => `<optgroup label="${esc(g)}">${L.map(([v, t]) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label class="pt-cd">CD <input id="pt-cd" inputmode="numeric" maxlength="2" placeholder="—" value="${esc(PT.cd || '')}" data-chg="pt-cd"></label></div>
         <div class="cn-linha"><label class="check"><input type="checkbox" id="pt-cdver" ${PT.cdVer ? 'checked' : ''} data-chg="pt-opt" data-o="cdVer"> mostrar a CD</label>
           <label class="check"><input type="checkbox" ${PT.grupo ? 'checked' : ''} data-chg="pt-opt" data-o="grupo"> teste em grupo</label>
-          <label class="check"><input type="checkbox" ${PT.secreto ? 'checked' : ''} data-chg="pt-opt" data-o="secreto"> secreto (só eu vejo)</label></div>`}
+          <label class="check"><input type="checkbox" ${PT.secreto ? 'checked' : ''} data-chg="pt-opt" data-o="secreto"> secreto (o resultado não vai para o registro de dados)</label></div>`}
     ${J.length ? `<table class="pt-tab"><thead><tr><th>Quem</th><th>Bônus</th><th>Passiva</th><th>${aberto ? 'Resultado' : ''}</th></tr></thead><tbody>${linhas}</tbody></table>` : '<p class="nota">Nenhum jogador entrou ainda.</p>'}
     ${grupo}
     <div class="pm-bts">${aberto ? `<button class="bt" data-act="pt-encerrar">Encerrar o pedido</button>` : `<button class="bt bom" data-act="pt-pedir" ${J.length ? '' : 'disabled'}>${ic('mesa:d20', 32)} Pedir agora</button>`}</div>
@@ -100,6 +100,8 @@ function ptAtualizarBloco() {
   const novo = t.firstElementChild; if (novo && novo.innerHTML !== b.innerHTML) b.replaceWith(novo);
 }
 const PT = { sel: null, cd: '', cdVer: false, grupo: false, secreto: false, quem: [] };
+/* CD escondida: não vai para mesa/estado (todo mundo lê); fica guardada só no aparelho do mestre, pelo número do pedido */
+const ptCd = p => { if (!p) return 0; if (p.cd) return p.cd; if (!souMestre()) return 0; try { return +(JSON.parse(lembrar('pt-cds') || '{}')[p.n] || 0); } catch (e) { return 0; } };
 const ptRedesenhar = () => { const a = document.activeElement; if (a && a.blur) a.blur(); PainelMestre.desenhar(); };
 ACT['pt-sel'] = el => { PT.sel = el.value; ptRedesenhar(); };
 ACT['pt-cd'] = el => { PT.cd = el.value.replace(/\D/g, '').slice(0, 2); };
@@ -108,7 +110,9 @@ ACT['pt-quem'] = el => { const u = el.dataset.u, J = ptJogadores().map(j => j.ui
 ACT['pt-pedir'] = () => {
   if (!souMestre()) return;
   const sel = (($('#pt-sel') || {}).value) || PT.sel || 'per:Percepção', k = sel.split(':')[0], x = sel.slice(sel.indexOf(':') + 1), cd = parseInt((($('#pt-cd') || {}).value || PT.cd || ''), 10) || 0;
-  const p = { n: novoId(), em: Date.now(), on: true, k, nome: k === 'per' ? x : '', attr: k === 'per' ? PER_ATTR[x] : x, cd, cdVer: !!PT.cdVer, grupo: !!PT.grupo, secreto: !!PT.secreto, quemj: JSON.stringify(PT.quem || []) };
+  const n = novoId();
+  if (cd && !PT.cdVer) { let m = {}; try { m = JSON.parse(lembrar('pt-cds') || '{}'); } catch (e) {} m[n] = cd; lembrar('pt-cds', JSON.stringify(Object.fromEntries(Object.entries(m).slice(-30)))); }
+  const p = { n, em: Date.now(), on: true, k, nome: k === 'per' ? x : '', attr: k === 'per' ? PER_ATTR[x] : x, cd: PT.cdVer ? cd : 0, cdVer: !!PT.cdVer, grupo: !!PT.grupo, secreto: !!PT.secreto, quemj: JSON.stringify(PT.quem || []) };
   gravarEstado({ pedido: p }).then(ptRedesenhar); toast(`Pedido enviado: <b>${esc(ptRotulo(p))}</b>.`, { tipo: 'bom' });
 };
 ACT['pt-encerrar'] = () => gravarEstado({ pedido: { on: false } }).then(ptRedesenhar);

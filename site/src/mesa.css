@@ -2256,7 +2256,7 @@ body.nav-cima #nav > :last-child { margin-right: auto; }
 @keyframes gr-dado { from { opacity: 0; transform: rotate(-200deg) scale(.2); } }
 @media (max-width: 760px) { .gr-lados, .gr-rls { grid-template-columns: 1fr; } .gr-vs { justify-self: center; } }
 /* a faixa na tela de todos */
-.gr-cine .cine-meio { min-height: clamp(240px, 46vh, 460px); background: radial-gradient(ellipse at center, rgba(70, 22, 12, .95), rgba(8, 4, 2, .97)); }
+.gr-cine .cine-meio { min-height: clamp(240px, 46vh, 460px); background: radial-gradient(ellipse at center, rgba(40, 12, 6, .86) 30%, rgba(8, 4, 2, .55) 100%), var(--gr-bg, none) center / cover, #1a0d07; image-rendering: pixelated; }
 .gr-pc { position: relative; z-index: 1; width: min(1000px, 94vw); text-align: center; }
 .gr-pls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(8px, 3vw, 40px); }
 .gr-pl { display: grid; justify-items: center; gap: 8px; min-width: 0; animation: gr-entra .7s ease-out both; }
@@ -2306,3 +2306,6 @@ body.nav-cima #nav > :last-child { margin-right: auto; }
 .nv-cc p { margin: 0 0 6px; }
 .nv-x { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; cursor: pointer; font: 700 17px var(--pixel); color: var(--ink); background: var(--paper2, #e9cf9a); border: 2px solid var(--ink); }
 @media (max-width: 560px) { .nv-card { right: 16px; left: 16px; width: auto; } .nv-nav { justify-content: center; } }
+
+/* guia de nível: ao abrir "Ler tudo", o resumo some (não repete o mesmo começo) */
+.nv-it:has(> details.nv-ler[open]) > .nv-t { display: none; }

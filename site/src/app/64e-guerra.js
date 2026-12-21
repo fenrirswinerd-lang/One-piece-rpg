@@ -108,6 +108,7 @@ function grRolar(A, B, m, dado = grD20) {
 }
 /* resultado (LJ p. 305) e Sorte Grande: dois 20 naturais entre os 3 primeiros dados sobem 2 graus; se os dois lados tiverem, ninguém ganha */
 function grResultado(r, A, B, empates = []) {
+  if (r.ta === r.tb) return { ...r, dif: 0, ga: 2, gb: 2, sorte: '', empates, empate: true, pa: { comb: 0, nav: 0 }, pb: { comb: 0, nav: 0 } };
   const dif = Math.abs(r.ta - r.tb), venceA = r.ta > r.tb, gV = dif <= 5 ? 3 : dif <= 14 ? 4 : 5;
   let ga = venceA ? gV : 5 - gV, gb = 5 - ga;
   const sg = d => d.slice(0, 3).filter(x => x === 20).length >= 2, sa = sg(r.da), sb = sg(r.db);
@@ -153,7 +154,7 @@ function grLadoHTML(l) {
 }
 function grContaHTML() {
   const m = grMods(GR.a, GR.b), na = esc(GR.a.nome || 'Lado A'), nb = esc(GR.b.nome || 'Lado B'), cel = v => `<td class="gr-v ${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v ? grSinal(v) : '·'}</td>`;
-  const dA = 3 + Math.max(0, Math.round(grN(GR.a.aliados))), dB = 3 + Math.max(0, Math.round(grN(GR.b.aliados)));
+  const dA = 3 + Math.max(0, Math.min(6, Math.round(grN(GR.a.aliados)))), dB = 3 + Math.max(0, Math.min(6, Math.round(grN(GR.b.aliados))));
   return `<table class="tab gr-tab"><thead><tr><th>Fator</th><th>${na}</th><th>${nb}</th><th>Por quê</th></tr></thead><tbody>
     ${m.L.map(x => `<tr><td>${x.t}${x.pg ? ` <small>${x.pg}</small>` : ''}</td>${cel(x.a)}${cel(x.b)}<td class="gr-nt">${esc(x.nota)}</td></tr>`).join('')}</tbody>
     <tfoot><tr><th>Modificador</th><th class="gr-v">${grSinal(m.a)}</th><th class="gr-v">${grSinal(m.b)}</th><th class="gr-nt">${dA}d20 × ${dB}d20 · soma os 2 maiores (LJ p. 304)</th></tr></tfoot></table>`;
@@ -162,6 +163,7 @@ const grDadosHTML = (d, cls = '') => { const k = d.map((x, i) => [x, i]).sort((p
   return `<span class="gr-dds ${cls}">${d.map((x, i) => `<b class="gr-dd ${k.includes(i) ? 'fica' : 'sai'} ${x === 20 ? 'v20' : x === 1 ? 'v1' : ''} ${i >= 3 ? 'extra' : ''}" style="--i:${i}" title="${i >= 3 ? 'dado de força aliada' : 'd20'}">${x}</b>`).join('')}</span>`; };
 function grResHTML() {
   const r = GR.res; if (!r) return '';
+  if (r.empate) return '<div class="gr-res"><p class="nota">Empatou muitas vezes seguidas. Pelo livro, rola de novo (LJ p. 304).</p><div class="pm-bts"><button class="bt fino" data-act="gr-rolar">Rolar de novo</button></div></div>';
   const A = r.A, B = r.B, lado = (F, d, t, g, p, l) => `<div class="gr-rl ${g >= 3 ? 'vence' : 'perde'}"><p class="gr-rn">${esc(F.nome || (l === 'a' ? 'Lado A' : 'Lado B'))}</p>
     ${grDadosHTML(d)}<p class="gr-rt">${t}</p><p class="gr-rg">${GR_GRAUS[g]}</p>
     <p class="gr-rp">Perde ${GR_PERDA[g]}%: <b>~${fmt(p.comb)} combatente${p.comb === 1 ? '' : 's'}</b>${grN(F.nav) ? ` e <b>${p.nav} navio${p.nav === 1 ? '' : 's'}</b>` : ''}</p></div>`;
@@ -191,7 +193,8 @@ function grLer(el) {
   return true;
 }
 function grLigar(m) {
-  const conta = () => { const c = m.querySelector('.gr-conta'); if (c) c.innerHTML = grContaHTML(); grGuardar(); };
+  const conta = () => { const c = m.querySelector('.gr-conta'); if (c) c.innerHTML = grContaHTML(); grGuardar();
+    if (GR.res) { GR.res = null; const sd = m.querySelector('.gr-saida'), bt = m.querySelector('.gr-bts'); if (sd) sd.innerHTML = '<p class="nota">Você mudou a conta: role de novo.</p>'; if (bt) bt.hidden = false; } };
   const redesenhar = l => { const s = m.querySelector(`.gr-lado[data-lado="${l}"]`); if (s) s.outerHTML = grLadoHTML(l); conta(); };
   m.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.gr && e.target.type !== 'checkbox' && e.target.tagName !== 'SELECT') { grLer(e.target); conta(); } });
   m.addEventListener('change', e => {
@@ -209,9 +212,10 @@ ACT['gr-rolar'] = () => {
   try { Som.tocar('dado'); } catch (e) {}
 };
 ACT['gr-mostrar'] = () => {
-  const r = GR.res; if (!souMestre() || !r) return;
+  const r = GR.res; if (!souMestre() || !r || r.empate) return;
   const lado = (F, d, t, g) => ({ nome: String(F.nome || '').slice(0, 40), d, t, g });
-  avisar('guerra', `${r.A.nome || 'Lado A'} × ${r.B.nome || 'Lado B'}`, { a: lado(r.A, r.da, r.ta, r.ga), b: lado(r.B, r.db, r.tb, r.gb), sorte: r.sorte, emp: r.empates.length })
+  const fundo = grN(r.A.nav) || grN(r.B.nav) ? 'mar' : 'terra';   // fundos da Leva 5 do GPT
+  avisar('guerra', `${r.A.nome || 'Lado A'} × ${r.B.nome || 'Lado B'}`, { a: lado(r.A, r.da, r.ta, r.ga), b: lado(r.B, r.db, r.tb, r.gb), sorte: r.sorte, emp: r.empates.length, fundo })
     .then(() => { Modal.fechar(); toast('Resultado na tela de todo mundo.'); });
 };
 
@@ -220,7 +224,8 @@ function grPalcoHTML(a) {
   const d = a.dados || {}, A = d.a || {}, B = d.b || {}, venceA = (A.g ?? 0) >= 3;
   const lado = (X, l) => `<div class="gr-pl ${X.g >= 3 ? 'vence' : 'perde'} gr-pl-${l}"><p class="gr-pn">${esc(X.nome || '')}</p>${grDadosHTML(X.d || [], 'grande')}
     <p class="gr-pt">${X.t ?? ''}</p><p class="gr-pg">${GR_GRAUS[X.g] || ''}</p></div>`;
-  return `<div class="cine gr-cine"><div class="cine-barra"></div><div class="cine-meio"><div class="gr-pc">
+  const bg = (MANIFEST.images || {})['guerra_' + (d.fundo || 'mar')] ? `style="--gr-bg:url('${img('guerra_' + (d.fundo || 'mar'))}')"` : '';
+  return `<div class="cine gr-cine"><div class="cine-barra"></div><div class="cine-meio" ${bg}><div class="gr-pc">
     <p class="cine-sup">Teste de Guerra</p>
     <div class="gr-pls">${lado(A, 'a')}<div class="gr-px" aria-hidden="true">×</div>${lado(B, 'b')}</div>
     ${d.sorte && d.sorte !== 'ambos' ? `<p class="gr-psorte">★ Sorte Grande: ${esc((d.sorte === 'a' ? A : B).nome || '')}</p>` : ''}

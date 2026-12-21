@@ -6,13 +6,12 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 
 ## Versão 34 · A mesa ganhou voz
 
-> Agora a cena acontece na tela de todo mundo: NPC falando, tela tremendo, chuva no Quadro. E subir de nível ficou mais fácil: o site mostra o que você ganha, sem caçar no Docs.
+> Agora a cena acontece na tela de todo mundo: tela tremendo, Haki do Rei, chuva no Quadro. E subir de nível ficou mais fácil: o site mostra o que você ganha, sem caçar no Docs.
 
 **🎭 Na tela de todos**
-- [novo] **NPC falando**: quando o mestre põe um NPC para falar, aparece o retrato, o nome e a fala, letra por letra. Se for pelo **Den Den Mushi**, o caracol toca e depois fala, junto do retrato de quem está do outro lado da linha.
 - [novo] **Efeitos de cena**: a tela pode **tremer**, sentir a pressão do **Haki do Rei**, dar um **clarão**, mostrar uma **palavra gigante** (DON!, BOOM...) ou **escurecer**. Não curtiu? Desligue só no seu aparelho: Mesa › janela **Música** › ⚙ Ajustes deste aparelho › **Efeitos na tela**.
 - [novo] **Cenário no Quadro**: o Quadro da Mesa pode mostrar onde a cena está (no mar, no navio, em terra) com o tempo junto: chuva, tempestade, neve, neblina e a luz da hora do dia.
-- [novo] **Teste de Guerra**: em batalha grande, entre exércitos ou frotas, o resultado aparece numa faixa: os dados de cada lado, o total e o resultado, de Grande Vitória a Grande Derrota. Regra do livro (LJ p. 301–305).
+- [novo] **Teste de Guerra**: em batalha grande, entre exércitos ou frotas, o resultado aparece numa faixa com o mar ou a muralha ao fundo: os dados de cada lado, o total e o resultado, de Grande Vitória a Grande Derrota. Regra do livro (LJ p. 301–305).
 
 **🎲 Testes**
 - [novo] **O mestre pede, você rola**: quando o mestre pedir um teste (Percepção, Furtividade, uma Salvaguarda...), aparece um cartão com o bônus da sua ficha. Toque em **Rolar** ou digite o que tirou no dado físico em **Rolei na mão**.
@@ -23,11 +22,10 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 - [novo] Na aba **Ficha** tem o botão para ver qualquer nível, o seu e os próximos. O site **não muda a sua ficha**: você decide e anota no Docs.
 
 **👀 Voltou para a aba?**
-- [novo] Se você sair da aba do site e voltar depois de um tempo, aparece um resumo do que rolou: quem falou, rolagens e quanto tempo passou no relógio da mesa.
+- [novo] Se você sair da aba do site e voltar depois de um tempo, aparece um resumo do que rolou: efeitos, rolagens e quanto tempo passou no relógio da mesa.
 
 **🛠️ Ajustes**
-- [ajuste] Arte nova do Den Den Mushi e cenários novos em pixel art.
-- [ajuste] No celular, a fala de NPC fica com o retrato pequeno e o texto na largura toda.
+- [ajuste] Cenários novos em pixel art.
 
 ---
 
