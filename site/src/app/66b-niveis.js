@@ -157,4 +157,4 @@ ACT['pc-subiu'] = el => { const p = pcPorId(el.dataset.id); if (!p || !p.subiu) 
   nvAbrir(p.sheet, +p.subiu.para, { extra: `<p class="nota">${esc(nomePC(p))} subiu do nível ${p.subiu.de} para o ${p.subiu.para}. Quem anota é o jogador, na ficha do Docs; o site só avisa e relê.</p>
     <div class="linha-bts"><button class="bt bom" data-act="pc-subiu-ok" data-id="${p.id}">Já vi</button></div>` }); };
 
-if (window.__expor) Object.assign(window, { NIV, nvEstilos, nvFruta, nvGerais, nvAbrir, nvConferir, nvModalHTML, minhaFicha, gravarEu, lembrar, catCarregar, Eu });
+if (window.__expor) Object.assign(window, { NIV, nvEstilos, nvFruta, nvGerais, nvAbrir, nvConferir, nvModalHTML, minhaFicha, gravarEu, lembrar, catCarregar, Eu, S, Store });

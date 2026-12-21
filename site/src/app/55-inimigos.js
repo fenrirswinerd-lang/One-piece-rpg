@@ -126,7 +126,8 @@ ACT['enc-vitoria'] = () => {
   const d = dificuldade(niveisGrupo(s), itens.map(i => ({ xp: i.m.xp, qtd: i.qtd })));
   const desc = itens.map(i => `${i.qtd}× ${i.m.nome}`).join(', ');
   if (!s.encontro.improvisado) return confirmar(`Encontro planejado não dá XP pela regra da mesa. Só limpar o encontro?`, () => Store.set(x => { x.encontro.itens = []; }, `Vitória: ${desc}`));
-  confirmar(`Registrar <b>${fmt(d.total)} XP</b> (${fmt(d.xpCada)} para cada um) na Barra de Bônus do arco <b>${esc(s.xp.arco)}</b>?`, () => {
+  const quem = s.party.filter(p => p.sheet && participaEnc(s, p) && !p.aliado && !p.pdm).map(p => esc(nomePC(p)));   // regra da mesa: XP só de quem participou
+  confirmar(`Registrar <b>${fmt(d.total)} XP</b> (${fmt(d.xpCada)} para cada um) na Barra de Bônus do arco <b>${esc(s.xp.arco)}</b>?<br>Quem entra: <b>${quem.join(', ') || 'ninguém marcado'}</b>. Quem não lutou, desmarque em “Quem está neste encontro”.`, () => {
     Store.set(x => { x.xp.registros.push({ id: uid(), arco: x.xp.arco, desc, xp: d.total, partes: Math.max(1, niveisGrupo(x).length), jogadores: x.party.filter(p => p.sheet && participaEnc(x, p) && !p.aliado && !p.pdm).map(p => p.id), t: Date.now() }); x.encontro.itens = []; }, `Vitória em encontro improvisado: ${desc} (${d.total} XP)`);
     Som.tocar('nivel'); App.ir('barra');
   }, { ok: 'Registrar' });
