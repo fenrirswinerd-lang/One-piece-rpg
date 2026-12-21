@@ -2,18 +2,17 @@
    Tudo nasce no Painel do mestre (aba "Em cena" e aba "Quadro") e aparece para todos, em qualquer aba do site.
    Inspirado nos "Theatre Inserts" das mesas virtuais (retrato do NPC entrando na tela com a fala), com cara de anime.
    · fala: retrato grande + nome + a fala que o MESTRE escreveu (o site não inventa fala nenhuma). Pode vir pelo Den Den Mushi.
-   · efeitos: Tremor (Gura Gura), Haki do Rei, DON!, Clarão e Escuridão. Cada pessoa pode desligar no próprio aparelho;
+   · efeitos gerais (servem para qualquer cena): Tremor, Clarão, Palavra na tela e Escuridão. Cada pessoa pode desligar no próprio aparelho;
      quem pede menos movimento no sistema vê a versão parada.
    · cenário: o fundo do quadro quando nada está sendo mostrado (artes do site ou imagens enviadas), com o clima por cima.
    Estado (mesa/estado): fala {n, em, on, nome, retj, txt, modo, fixa}, fx {n, em, k, txt}, escuro (bool), cenario {k, nome, clima}.
    O retrato vai como texto JSON (retj) porque o banco mistura objetos ao gravar: assim um retrato antigo nunca sobra no novo. */
 
-const CN_FX = [
-  ['tremor', 'Tremor', 'Como o Gura Gura: a tela toda treme e o ar racha.'],
-  ['haki', 'Haki do Rei', 'Uma onda escura passa pela tela de todos.'],
-  ['don', 'DON!', 'A palavra gigante da entrada dramática.'],
-  ['clarao', 'Clarão', 'Tudo fica branco por um instante (explosão, raio).']
-];
+const CN_FX = [   // só efeitos que servem para qualquer cena (pedido do Fenrir, 21/12): nada preso a um poder ou personagem
+  ['tremor', 'Tremor', 'A tela de todo mundo treme: explosão, pancada, terremoto, navio batendo.'],
+  ['clarao', 'Clarão', 'Tudo fica branco por um instante: explosão, raio, revelação.'],
+  ['don', 'Palavra', 'Uma palavra gigante na tela (DON!, BOOM, CRASH…): escreva no campo ao lado.']
+]
 const CN_CENAS = [
   ['Casca Branca', [['casca_chegada', 'Casca Branca vista do mar'], ['casca_escadaria', 'Pé da grande escadaria'], ['casca_vila', 'Vila em cima da casca'], ['casca_base', 'Base da Marinha']]],
   ['No mar', [['h_amanhecer', 'Amanhecer no mar'], ['h_tarde', 'Mar à tarde'], ['h_por_do_sol', 'Pôr do sol no mar'], ['h_noite', 'Mar à noite'], ['h_calmaria', 'Calmaria'], ['h_neblina', 'Neblina'], ['h_tempestade', 'Tempestade'], ['h_neve', 'Mar com neve'], ['conves', 'Convés à noite'], ['cat_viagem', 'Leme ao pôr do sol'], ['cat_combate', 'Convés em batalha']]],
@@ -101,19 +100,13 @@ const Cena = {
     if (!cnFxLigado()) return;
     const L = this.camada('fx-tela', 'fx-tela'), menos = cnMenos(), d = document.createElement('div');
     d.className = 'fx fx-' + k + (menos ? ' menos' : '');
-    const linhas = (n, cor) => `<svg class="fx-rachas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: n }, () => {
-      const cx = 50 + (Math.random() - 0.5) * 18, cy = 50 + (Math.random() - 0.5) * 14, ang = Math.random() * Math.PI * 2; let x = cx, y = cy, pts = `${x},${y}`;
-      for (let s = 0; s < 6; s++) { const a = ang + (Math.random() - 0.5) * 0.9, r = 5 + Math.random() * 9; x += Math.cos(a) * r; y += Math.sin(a) * r; pts += ` ${x.toFixed(1)},${y.toFixed(1)}`; }
-      return `<polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="0.55" vector-effect="non-scaling-stroke" stroke-linejoin="miter"/>`; }).join('')}</svg>`;
-    if (k === 'tremor') d.innerHTML = linhas(7, '#fffaf0');
-    if (k === 'haki') d.innerHTML = `<div class="fx-onda"></div><div class="fx-anel a1"></div><div class="fx-anel a2"></div><div class="fx-anel a3"></div>${linhas(9, '#1a0505')}`;
     if (k === 'don') d.innerHTML = `<div class="fx-linhas"></div><p class="fx-don">${esc((txt || 'DON!').slice(0, 12))}</p>`;
-    if (k === 'clarao') d.innerHTML = '';
+    if (!CN_FX.some(x => x[0] === k)) return;   // efeito antigo que saiu (Haki do Rei): ignora
     L.appendChild(d);
-    const tempo = { tremor: 1500, haki: 2100, don: 1900, clarao: 900 }[k] || 1500;
+    const tempo = { tremor: 1300, don: 1900, clarao: 900 }[k] || 1300;
     setTimeout(() => d.remove(), tempo + 100);
-    if (!menos && (k === 'tremor' || k === 'haki' || k === 'don')) {
-      const r = document.getElementById('raiz'), f = k === 'tremor' ? 9 : k === 'haki' ? 4 : 6, n = k === 'tremor' ? 14 : 6, quadros = [];
+    if (!menos && (k === 'tremor' || k === 'don')) {
+      const r = document.getElementById('raiz'), f = k === 'tremor' ? 9 : 6, n = k === 'tremor' ? 14 : 6, quadros = [];
       for (let i = 0; i < n; i++) { const a = f * (1 - i / n); quadros.push({ transform: `translate(${((i % 2 ? 1 : -1) * a * (0.6 + Math.random() * 0.4)).toFixed(1)}px, ${((Math.random() - 0.5) * a).toFixed(1)}px)` }); }
       quadros.push({ transform: 'translate(0,0)' });
       try { if (r) r.animate(quadros, { duration: k === 'tremor' ? 1200 : 600, easing: 'linear', delay: k === 'don' ? 120 : 0 }); } catch (e) { /* sem animação */ }
@@ -124,7 +117,6 @@ const Cena = {
     const id = ((M.estado || {}).sons || {})['fx_' + k]; if (id && (M.arquivos || []).some(a => a.id === id)) return Som2.efeito(id);
     if (!Som.ok()) return;
     if (k === 'tremor') { Som.ruido(1.3, 70, 0.6, 0, 0.6); Som.tom(55, 30, 1.3, 'sine', 0.45); Som.ruido(0.25, 900, 0.18, 0.1, 2); }
-    if (k === 'haki') { Som.tom(140, 35, 1.6, 'sawtooth', 0.08); Som.tom(70, 30, 1.6, 'sine', 0.4); Som.ruido(0.9, 260, 0.25, 0.05, 0.8); }
     if (k === 'don') { Som.tom(90, 40, 0.7, 'sine', 0.55); Som.ruido(0.35, 380, 0.4, 0, 1); }
     if (k === 'clarao') { Som.ruido(0.6, 2200, 0.28, 0, 0.6); Som.tom(70, 35, 0.8, 'sine', 0.35, 0.05); }
   }
@@ -185,7 +177,7 @@ PainelMestre.cena = function (e) {
     <p class="pm-sub">${ic('modos:capitao', 20)} Efeito na tela de todos</p>
     <div class="cn-fx">${CN_FX.map(([k, t, d]) => `<button class="bt fino cn-fx-b fxb-${k}" data-act="cn-fx" data-k="${k}" title="${esc(d)}">${esc(t)}</button>`).join('')}
       <button class="bt fino ${e.escuro ? 'on' : ''}" data-act="cn-escuro" title="Escurece as bordas da tela de todos até você desligar">${e.escuro ? 'Escuridão: ligada' : 'Escuridão'}</button></div>
-    <div class="cn-linha"><label class="cn-don">Palavra do DON! <input id="cn-don" maxlength="12" value="${esc(Cena.don || 'DON!')}" data-chg="cn-don"></label><small class="nota">Cada jogador pode desligar os efeitos no próprio aparelho.</small></div>
+    <div class="cn-linha"><label class="cn-don">Palavra na tela <input id="cn-don" maxlength="12" value="${esc(Cena.don || 'DON!')}" data-chg="cn-don"></label><small class="nota">Cada jogador pode desligar os efeitos no próprio aparelho.</small></div>
     ${typeof pedidoPainelHTML === 'function' ? pedidoPainelHTML(e) : ''}`;
 };
 const cnRedesenhar = () => { const a = document.activeElement; if (a && a.blur) a.blur(); PainelMestre.desenhar(); };
@@ -242,12 +234,12 @@ document.addEventListener('toggle', ev => { const d = ev.target; if (d && d.data
     orig.apply(this, arguments);
     const box = $('#mt-som .som-aparelho'); if (!box || box.querySelector('[data-chg="fx-lig"]')) return;
     const l = document.createElement('label'); l.className = 'check';
-    l.innerHTML = `<input type="checkbox" data-chg="fx-lig" ${cnFxLigado() ? 'checked' : ''}> Efeitos na tela <small class="nota">(tremor, Haki do Rei, DON!, clarão e escuridão que o mestre solta)</small>`;
+    l.innerHTML = `<input type="checkbox" data-chg="fx-lig" ${cnFxLigado() ? 'checked' : ''}> Efeitos na tela <small class="nota">(tremor, clarão, palavra e escuridão que o mestre solta)</small>`;
     const ref = box.querySelector('[data-chg="reac-lig"]'); if (ref && ref.closest('label')) ref.closest('label').after(l); else box.prepend(l);
   };
 })();
 ACT['fx-lig'] = el => { lembrar('fx-' + (Eu.uid || 'anon'), el.checked ? '1' : '0'); Cena.ver(); };
 
-AVISOS_SOM.push(['fala', 'Fala de NPC'], ['fala_denden', 'Fala pelo Den Den Mushi'], ['fx_tremor', 'Efeito: Tremor'], ['fx_haki', 'Efeito: Haki do Rei'], ['fx_don', 'Efeito: DON!'], ['fx_clarao', 'Efeito: Clarão']);
+AVISOS_SOM.push(['fala', 'Fala de NPC'], ['fala_denden', 'Fala pelo Den Den Mushi'], ['fx_tremor', 'Efeito: Tremor'], ['fx_don', 'Efeito: Palavra na tela'], ['fx_clarao', 'Efeito: Clarão']);
 Mesa.on(ch => { if (ch === 'estado' && Mesa.aberta) { Cena.ver(); if (App.rota === 'mesa') TelaMesa.quadro(); } });
 if (window.__expor) Object.assign(window, { Cena, cnNpcs, CN_CENAS });

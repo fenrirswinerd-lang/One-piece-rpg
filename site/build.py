@@ -97,7 +97,8 @@ def dados(assets):
     ])
 
 def catalogo():  # frutas, estilos exclusivos e espécie nova: arquivo à parte, carregado só quando alguém abre o Catálogo
-    return 'window.CATALOGO=' + js({'frutas': json.loads((D / 'frutas.json').read_text()), 'extra': json.loads((D / 'catalogo_extra.json').read_text())}) + ';'
+    import sys; sys.path.insert(0, str(R / 'tools')); import niveis   # o que cada estilo dá em cada nível (guia de subir de nível)
+    return 'window.CATALOGO=' + js({'frutas': json.loads((D / 'frutas.json').read_text()), 'extra': json.loads((D / 'catalogo_extra.json').read_text()), 'niveis': niveis.niveis()}) + ';'
 
 def livro():  # texto dos livros para a busca do Pergunte ao livro: arquivo à parte, baixado só na primeira pergunta
     return 'window.LIVRO=' + js(json.loads((D / 'livro_texto.json').read_text())) + ';'
@@ -149,8 +150,9 @@ index = f'''<!doctype html>
 (SITE / 'index.html').write_text(index)
 (SITE / '_headers').write_text('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.js\n  Cache-Control: public, max-age=0, must-revalidate\n')
 
-# ───── 2) prévia (Artifact): corpo com tudo embutido; sem Firebase = modo de teste ─────
-previa = ('<title>Mesa One Piece</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
+# ───── 2) prévia (Artifact): página inteira com tudo embutido; sem Firebase = modo de teste ─────
+# (com <!doctype html>: sem ele o navegador entra no modo antigo e as tabelas não herdam a cor da janela no tema noite)
+previa = ('<!doctype html>\n<html lang="pt-BR">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Mesa One Piece</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
           f'<style>\n{css(True)}\n</style>\n{tpl}\n<script>\n{dados(url_prev)}\n{catalogo().replace("</", "<\\/")}\n</script>\n<script>\n{DADOFIS.read_text().replace("</script", "<\\/script")}\n</script>\n<script>\n{app.replace("</script", "<\\/script")}\n</script>\n')
 (OUT / 'previa.html').write_text(previa)
 # prévia só para teste local (não vai para o Artifact: passa do limite de tamanho): igual, com o texto do livro embutido
