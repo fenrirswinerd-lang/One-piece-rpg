@@ -15,6 +15,7 @@ const CN_FX = [
   ['clarao', 'Clarão', 'Tudo fica branco por um instante (explosão, raio).']
 ];
 const CN_CENAS = [
+  ['Casca Branca', [['casca_chegada', 'Casca Branca vista do mar'], ['casca_escadaria', 'Pé da grande escadaria'], ['casca_vila', 'Vila em cima da casca'], ['casca_base', 'Base da Marinha']]],
   ['No mar', [['h_amanhecer', 'Amanhecer no mar'], ['h_tarde', 'Mar à tarde'], ['h_por_do_sol', 'Pôr do sol no mar'], ['h_noite', 'Mar à noite'], ['h_calmaria', 'Calmaria'], ['h_neblina', 'Neblina'], ['h_tempestade', 'Tempestade'], ['h_neve', 'Mar com neve'], ['conves', 'Convés à noite'], ['cat_viagem', 'Leme ao pôr do sol'], ['cat_combate', 'Convés em batalha']]],
   ['No navio', [['t_cabine', 'Cabine do capitão'], ['t_conves', 'Convés em festa'], ['t_porao', 'Porão'], ['t_quarto', 'Quarto'], ['cat_tripulacao', 'Cozinha do navio'], ['cat_bordo', 'Salão do capitão'], ['cat_treino', 'Treino no convés'], ['cat_arquivos', 'Porão de carga'], ['t_mesa', 'Mesa do mapa']]],
   ['Em terra', [['t_login', 'Porto ao pôr do sol'], ['cat_mural', 'Praça do porto'], ['cat_loja', 'Mercado'], ['cat_recompensas', 'Escritório da Marinha'], ['cat_jornal', 'Gráfica do jornal'], ['cat_guia', 'Biblioteca'], ['t_biblioteca', 'Biblioteca na árvore'], ['cat_catalogo', 'Sala do colecionador'], ['cat_tesouro', 'Caverna do tesouro'], ['cat_mundo', 'Sala de mapas'], ['t_estudo', 'Estudo']]],
@@ -57,7 +58,8 @@ const Cena = {
     const el = this.camada('fala-npc', 'fala-npc'), ret = cnRet(f), dd = f.modo === 'denden';
     clearTimeout(this.timer); clearInterval(this.tipo);
     const retrato = ret ? retratoHTML(ret, f.nome, 192) : retratoHTML(null, f.nome, 192);
-    const ddHTML = dd ? `<span class="fala-dd">${MANIFEST.anims.denden_chamada ? anim('denden_chamada', 1.4) : MANIFEST.anims.denden ? anim('denden', 1.5, { dur: 1.4 }) : ic('mesa:denden', 96)}</span>` : '';
+    const novo = MANIFEST.anims.denden_toca && MANIFEST.anims.denden_fala;   // Den Den Mushi da Leva 4 (GPT): toca, depois fala
+    const ddHTML = dd ? `<span class="fala-dd">${novo ? anim('denden_toca', 1.4, { dur: 0.5 }) : MANIFEST.anims.denden ? anim('denden', 1.5, { dur: 1.4 }) : ic('mesa:denden', 96)}</span>` : '';
     el.className = 'fala-npc' + (dd ? ' via-dd' : '');
     el.innerHTML = `<div class="fala-caixa" role="status" aria-live="polite">
       <div class="fala-ret">${retrato}${ddHTML}</div>
@@ -66,17 +68,21 @@ const Cena = {
       <button class="fala-x" data-act="fala-fechar" aria-label="Fechar a fala só para mim">×</button></div>`;
     carregarArquivos(el);
     requestAnimationFrame(() => el.classList.add('on'));
-    const comecar = () => this.digitar(el.querySelector('.fala-txt'), f.txt || '');
+    const ddEl = () => el.querySelector('.fala-dd');
+    const comecar = () => {
+      if (dd && novo && ddEl()) ddEl().innerHTML = anim('denden_fala', 1.4, { dur: 0.7 });
+      this.digitar(el.querySelector('.fala-txt'), f.txt || '', () => { if (dd && novo && ddEl()) ddEl().innerHTML = anim('denden_fala', 1.4, { classe: 'parado' }); });
+    };
     if (dd) { this.somDenden(); setTimeout(comecar, cnMenos() ? 300 : 1500); } else { this.somFala(); setTimeout(comecar, 250); }
     if (isFinite(resta)) this.timer = setTimeout(() => this.esconderFala(), resta);
   },
-  digitar(p, txt) {
+  digitar(p, txt, fim) {
     if (!p) return; clearInterval(this.tipo);
-    if (!txt) { p.innerHTML = ''; p.hidden = true; return; }
+    if (!txt) { p.innerHTML = ''; p.hidden = true; if (fim) setTimeout(fim, 1600); return; }
     p.hidden = false;
-    if (cnMenos()) { p.textContent = txt; return; }
+    if (cnMenos()) { p.textContent = txt; if (fim) fim(); return; }
     let i = 0; p.textContent = ''; p.classList.add('digitando');
-    this.tipo = setInterval(() => { i += txt[i] === ' ' ? 2 : 1; p.textContent = txt.slice(0, i); if (i >= txt.length) { clearInterval(this.tipo); p.classList.remove('digitando'); } }, 26);
+    this.tipo = setInterval(() => { i += txt[i] === ' ' ? 2 : 1; p.textContent = txt.slice(0, i); if (i >= txt.length) { clearInterval(this.tipo); p.classList.remove('digitando'); if (fim) fim(); } }, 26);
   },
   esconderFala() {
     clearTimeout(this.timer); clearInterval(this.tipo);

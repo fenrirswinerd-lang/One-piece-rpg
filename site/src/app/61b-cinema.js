@@ -10,7 +10,7 @@ function cineHTML(a) {
   if (a.tipo === 'titulo') return `<div class="cine cine-tit">${barra}<div class="cine-meio">${textos(d.sup, a.txt, d.sub)}</div>${barra}</div>`;
   const arte = d.arte && d.arq, ico = !arte && d.arte !== false && d.icone;
   return `<div class="cine cine-ilha ${arte ? 'com-arte' : ''}">${barra}<div class="cine-meio">
-      ${arte ? `<img class="cine-img" data-arq="${esc(d.arq)}" alt="${esc(a.txt || 'Ilha')}">` : ''}
+      ${arte ? chImg(d.arq, 'cine-img', esc(a.txt || 'Ilha')) : ''}
       ${ico ? `<div class="cine-ic">${iconeHTML(d.icone, 160)}</div>` : ''}
       ${textos('Chegando em', a.txt, d.mar)}</div>${barra}</div>`;
 }
@@ -23,6 +23,9 @@ function cineHTML(a) {
   clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), d.tempo || CINE_TEMPO);
 }; })();
 
+/* arte da chegada: imagem enviada (id do arquivo) ou arte do site ("img:nome", ex.: as artes de Casca Branca da Leva 4) */
+const chImg = (arq, cls, alt = '') => String(arq).startsWith('img:') ? `<img class="${cls}" src="${img(String(arq).slice(4))}" alt="${alt}">` : `<img class="${cls}" data-arq="${esc(arq)}" alt="${alt}">`;
+const CH_ARTES = [['casca_chegada', 'Casca Branca vista do mar'], ['casca_escadaria', 'Pé da grande escadaria'], ['t_login', 'Porto ao pôr do sol'], ['cat_mural', 'Praça do porto'], ['cat_loja', 'Mercado']];
 /* ───── título na tela (Painel do mestre) ───── */
 function titPainelHTML() {
   const arco = ((S().xp || {}).arco || '').trim(), si = sessaoInfo();
@@ -48,13 +51,14 @@ ACT['ch-arte'] = el => { if (!souMestre()) return; const id = el.dataset.id, i =
     <p class="nota">Aparece grande na tela de todos quando você clicar <b>Chegar</b>. Uma paisagem deitada (16:9) fica melhor. Sem arte, aparece o ícone da ilha.</p>
     ${L.length ? `<ul class="ch-galeria">${L.slice(0, 40).map(a => `<li><button class="${i.chegada === a.id ? 'on' : ''}" data-act="ch-arte-ok" data-id="${id}" data-arq="${a.id}" title="${esc(a.nome || '')}"><img data-arq="${a.id}" alt="${esc(a.nome || '')}"></button></li>`).join('')}</ul>`
       : '<p class="nota">Ainda não tem imagem enviada. Envie uma aqui, ou pelo Quadro da Mesa.</p>'}
+    <p class="pm-sub">Artes do site</p><ul class="ch-galeria">${CH_ARTES.filter(([k]) => (MANIFEST.images || {})[k]).map(([k, t]) => `<li><button class="${i.chegada === 'img:' + k ? 'on' : ''}" data-act="ch-arte-ok" data-id="${id}" data-arq="img:${k}" title="${esc(t)}"><img src="${img(k)}" alt="${esc(t)}"></button></li>`).join('')}</ul>
     <div class="modal-bts"><button class="bt bom" data-act="ch-arte-up" data-id="${id}">Enviar imagem nova</button>${i.chegada ? `<button class="bt fino" data-act="ch-arte-ok" data-id="${id}" data-arq="">Tirar a arte (fica o ícone)</button><button class="bt fino" data-act="ch-previa" data-id="${id}">Ver só para mim</button>` : ''}<button class="bt fino" data-act="modal-fechar">Fechar</button></div>`, { classe: 'larga', titulo: 'Arte da chegada' });
   carregarArquivos($('#modal')); };
 ACT['ch-arte-ok'] = el => { const id = el.dataset.id, arq = el.dataset.arq || ''; salvarMundo(s => { const i = ilhaPor(s, id); if (i) { if (arq) i.chegada = arq; else delete i.chegada; } }); Modal.fechar(); toast(arq ? 'Arte da chegada escolhida.' : 'Arte tirada. Na chegada aparece o ícone da ilha.', { tipo: 'bom' }); };
 ACT['ch-arte-up'] = el => { const id = el.dataset.id; Modal.fechar(); escolherArquivos('image/*', false, async fs => { const [a] = await enviarArquivos(fs, 'imagem'); if (a) salvarMundo(s => { const i = ilhaPor(s, id); if (i) i.chegada = a.id; }); }); };
 /* a linha da ilha em Mundo: miniatura da arte, chave de mostrar, botão de chegar */
 function chLinhaHTML(i) {
-  return `<div class="mu-chegada"><button class="ch-mini" data-act="ch-arte" data-id="${i.id}" title="Escolher a arte da chegada">${i.chegada ? `<img data-arq="${esc(i.chegada)}" alt="">` : `<span>${ic('ilhas:vila', 32)}</span>`}</button>
+  return `<div class="mu-chegada"><button class="ch-mini" data-act="ch-arte" data-id="${i.id}" title="Escolher a arte da chegada">${i.chegada ? chImg(i.chegada, '') : `<span>${ic('ilhas:vila', 32)}</span>`}</button>
     <label class="ck-mini"><input type="checkbox" data-chg="ch-mostra" data-id="${i.id}" ${chArteOn(i) ? 'checked' : ''}> mostrar a arte na chegada</label>
     <button class="bt fino ouro" data-act="ch-chegar" data-id="${i.id}" title="Mostra a chegada na tela de todos e marca 'estamos aqui'">Chegar ▸ todos</button></div>`;
 }

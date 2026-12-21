@@ -1144,6 +1144,18 @@
    "fw": 128,
    "fh": 128,
    "frames": 6
+  },
+  "denden_toca": {
+   "file": "anim_denden_toca.webp",
+   "fw": 74,
+   "fh": 82,
+   "frames": 4
+  },
+  "denden_fala": {
+   "file": "anim_denden_fala.webp",
+   "fw": 74,
+   "fh": 82,
+   "frames": 4
   }
  },
  "images": {
@@ -1784,6 +1796,26 @@
    "file": "img_tampo_feltro.webp",
    "w": 1024,
    "h": 640
+  },
+  "casca_chegada": {
+   "file": "cena_casca_chegada.webp",
+   "w": 512,
+   "h": 341
+  },
+  "casca_escadaria": {
+   "file": "cena_casca_escadaria.webp",
+   "w": 512,
+   "h": 341
+  },
+  "casca_vila": {
+   "file": "cena_casca_vila.webp",
+   "w": 512,
+   "h": 341
+  },
+  "casca_base": {
+   "file": "cena_casca_base.webp",
+   "w": 512,
+   "h": 341
   }
  },
  "tex": {

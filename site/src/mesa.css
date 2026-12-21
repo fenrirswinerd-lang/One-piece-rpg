@@ -2080,6 +2080,7 @@ body.nav-cima #nav > :last-child { margin-right: auto; }
 .fala-ret > .iniciais { font: 400 80px/1 var(--display); background: #3a2414; color: #ffd76a; display: grid; place-items: center; }
 .fala-npc.via-dd .fala-ret { box-shadow: 0 0 0 3px #7fd6e8 inset, 5px 5px 0 rgba(0, 0, 0, .5); }
 .fala-dd { position: absolute; right: -44px; bottom: -18px; filter: drop-shadow(3px 3px 0 #120a05); }
+.fala-dd .anim.parado { animation-play-state: paused !important; }
 .fala-corpo { min-width: 0; padding-bottom: 4px; }
 .fala-nome { margin: 0 0 8px; font: 400 34px/1 var(--display); color: #ffd76a; text-shadow: 3px 3px 0 #120a05; overflow-wrap: anywhere; }
 .fala-nome small { display: block; margin-top: 4px; font: 400 11px var(--rotulo); letter-spacing: .06em; color: #9ad0e0; text-shadow: none; }
