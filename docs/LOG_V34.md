@@ -32,4 +32,5 @@ Feito junto com o GPT pelo Obsidian: as artes do Den Den Mushi e de Casca Branca
 - **O Oco (cena secreta)** ficou **fora** do site e da prévia, para nenhum jogador achar. Quando for usar, suba pelo Quadro › Enviar imagens (o arquivo está na pasta do GPT no Obsidian).
 - **Efeito com a cara do personagem** (a Amy clica na rolagem dela e aparece tinta e arte na tela): anotado em PARA_DEPOIS, não feito.
 - **Obsidian:** o PC estava fora do ar, então a nota do projeto, o "Retomar aqui" e a Leva 5 do GPT ainda não foram atualizados no vault.
+- **Na prévia** (o link do Claude): o "Ler tudo" do guia de nível não mostra o texto do livro (o livro não cabe na prévia; no site ele aparece) e botões de baixar arquivo não funcionam.
 - Nunca testado com Firebase de verdade (só no modo de teste, com 2 a 3 pessoas).

@@ -92,6 +92,7 @@ function nvTexto(d) {
     return Promise.resolve(ps.length ? ps.map(p => `<p>${esc(p)}</p>`).join('') : '<p class="nota">Não achei o texto completo.</p>');
   }
   if (!d.pg) return Promise.resolve('');
+  if (!window.LIVRO && !window.LIVRO_URL) return Promise.resolve(`<p class="nota">Nesta prévia o texto do livro não vem junto (é grande demais). No site, ele aparece aqui. Página: LJ p. ${+d.pg}.</p>`);
   return livCarregar().then(() => {
     const L = window.LIVRO.LJ, pg = +d.pg, alvo = sem(pai || nome);
     let ps = L.p.filter(x => Math.abs(x[0] - pg) <= 1 && sem(L.tit[x[1]] || '') === alvo);
