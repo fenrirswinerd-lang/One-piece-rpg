@@ -12,7 +12,7 @@ const Fora = {
     const e = M.estado || {}, s = this.snap, agora = this.foto(), add = t => { if (!this.itens.includes(t)) this.itens.push(t); };
     if (agora.aviso && agora.aviso !== s.aviso && e.aviso) {
       const a = e.aviso, d = a.dados || {};
-      add(a.tipo === 'titulo' ? `Título na tela: <b>${esc(a.txt)}</b>` : a.tipo === 'chegada' ? `Chegaram em <b>${esc(a.txt)}</b>` : a.tipo === 'cartaz' ? `Cartaz de procurado: <b>${esc(d.nome || '')}</b>` : `Aviso: ${esc(String(a.txt || '').slice(0, 90))}`);
+      add(a.tipo === 'titulo' ? `Título na tela: <b>${esc(a.txt)}</b>` : a.tipo === 'chegada' ? `Chegaram em <b>${esc(a.txt)}</b>` : a.tipo === 'cartaz' ? `Cartaz de procurado: <b>${esc(d.nome || '')}</b>` : a.tipo === 'guerra' && d.a && d.b ? `Teste de Guerra: <b>${esc(d.a.nome || '')}</b> ${d.a.t} × ${d.b.t} <b>${esc(d.b.nome || '')}</b> (${esc(((d.a.g >= 3 ? d.a : d.b).nome) || '')} venceu)` : `Aviso: ${esc(String(a.txt || '').slice(0, 90))}`);
     }
     if (agora.fala && agora.fala !== s.fala && e.fala) add(`<b>${esc(e.fala.nome || '???')}</b> falou${e.fala.txt ? `: “${esc(String(e.fala.txt).slice(0, 90))}${String(e.fala.txt).length > 90 ? '…' : ''}”` : ''}`);
     if (agora.fx && agora.fx !== s.fx && e.fx) add(`Efeito na tela: <b>${esc({ tremor: 'Tremor', haki: 'Haki do Rei', don: e.fx.txt || 'DON!', clarao: 'Clarão' }[e.fx.k] || e.fx.k)}</b>`);
