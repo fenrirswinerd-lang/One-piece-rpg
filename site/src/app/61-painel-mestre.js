@@ -34,7 +34,7 @@ const PainelMestre = {
     if (el.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;   // não atrapalha quem está digitando
     if (TelaMesa.abaM === 'musica' || TelaMesa.abaM === 'efeitos') { TelaMesa.subSom = TelaMesa.abaM; TelaMesa.abaM = 'som'; }
     const aba = TelaMesa.abaM, e = M.estado || {};
-    const abas = [['quadro', 'Quadro', 'mesa:imagem'], ['som', 'Som', 'mesa:gramofone'], ['tempo', 'Tempo', 'modos:dia_noite'], ['mar', 'No mar', 'mar:navio_pirata'], ['mesa', 'Comando', 'modos:capitao']];
+    const abas = [['quadro', 'Quadro', 'mesa:imagem'], ['som', 'Som', 'mesa:gramofone'], ['tempo', 'Tempo', 'modos:dia_noite'], ['mar', 'No mar', 'mar:navio_pirata'], ['cena', 'Em cena', 'mesa:npc'], ['mesa', 'Comando', 'modos:capitao']];
     el.innerHTML = `<h3>${ic('modos:capitao', 32)} Painel do mestre</h3>
       <div class="abas" role="tablist">${abas.map(([k, t, i]) => `<button role="tab" aria-selected="${aba === k}" class="aba ${aba === k ? 'on' : ''}" data-act="mt-aba" data-a="${k}">${ic(i, 32)}<span>${t}</span></button>`).join('')}</div>
       <div class="pm-corpo">${this[aba] ? this[aba](e) : ''}</div>`;
