@@ -19,3 +19,7 @@ Só ideias dele. Nada vira regra até ele confirmar.
 
 ## Rota fixa
 - O resultado só aparece na volta (já é assim). Ver se ele quer mais suspense.
+
+## Efeitos na tela (21/12/2026)
+- Regra que ele passou: efeito de tela vale se serve para qualquer cena (tremor, clarão, palavra, escuridão) ou se aparece várias vezes na obra (Haki do Rei, que vários personagens usam). Efeito de um personagem só (a rachadura do Barba Branca) não entra.
+- **Efeito com a cara do personagem, para depois:** por exemplo, a Amy clica num dado/rolagem específico, já com o nome dela, e aparecem efeitos de tinta e arte na tela de todos. Ainda sem forma.
