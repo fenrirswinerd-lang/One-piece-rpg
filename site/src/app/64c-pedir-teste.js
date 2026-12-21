@@ -79,7 +79,7 @@ function pedidoPainelHTML(e) {
   const resp = aberto ? J.filter(j => (!quem.length || quem.includes(j.uid)) && j.pedido && j.pedido.n === p.n) : [], tot = aberto ? J.filter(j => !quem.length || quem.includes(j.uid)).length : 0;
   const passou = p && p.cd ? resp.filter(j => j.pedido.total >= p.cd).length : 0;
   const grupo = aberto && p.grupo && p.cd && resp.length === tot && tot ? `<p class="pt-grupo ${passou * 2 >= tot ? 'bom' : 'ruim'}">Teste em grupo: <b>${passou * 2 >= tot ? 'o grupo passa' : 'o grupo falha'}</b> (${passou} de ${tot} passaram; precisa de pelo menos metade · LJ p. 261)</p>` : '';
-  return `<p class="pm-sub">${ic('mesa:d20', 20)} Pedir teste</p>
+  return `<div class="pt-bloco"><p class="pm-sub">${ic('mesa:d20', 20)} Pedir teste</p>
     ${aberto ? `<p class="pt-aberto">Pedido aberto: <b>${esc(ptRotulo(p))}</b>${p.cd ? ` · CD ${p.cd}${p.cdVer ? '' : ' (escondida)'}` : ''}${p.secreto ? ' · secreto' : ''} <span class="nota">${resp.length} de ${tot} responderam</span></p>`
       : `<div class="pt-form"><select id="pt-sel" data-chg="pt-sel" aria-label="Qual teste">${ptOpcoes().map(([g, L]) => `<optgroup label="${esc(g)}">${L.map(([v, t]) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label class="pt-cd">CD <input id="pt-cd" inputmode="numeric" maxlength="2" placeholder="—" value="${esc(PT.cd || '')}" data-chg="pt-cd"></label></div>
@@ -89,7 +89,15 @@ function pedidoPainelHTML(e) {
     ${J.length ? `<table class="pt-tab"><thead><tr><th>Quem</th><th>Bônus</th><th>Passiva</th><th>${aberto ? 'Resultado' : ''}</th></tr></thead><tbody>${linhas}</tbody></table>` : '<p class="nota">Nenhum jogador entrou ainda.</p>'}
     ${grupo}
     <div class="pm-bts">${aberto ? `<button class="bt" data-act="pt-encerrar">Encerrar o pedido</button>` : `<button class="bt bom" data-act="pt-pedir" ${J.length ? '' : 'disabled'}>${ic('mesa:d20', 32)} Pedir agora</button>`}</div>
-    <p class="nota">A passiva (10 + bônus, LJ p. 260) serve para testes que você não quer que eles percebam.</p>`;
+    <p class="nota">A passiva (10 + bônus, LJ p. 260) serve para testes que você não quer que eles percebam.</p></div>`;
+}
+/* jogador entrou, respondeu ou só deu sinal de vida: troca só o bloco do pedido, e só se mudou alguma coisa.
+   (Redesenhar o painel todo a cada sinal de vida fazia um clique do mestre cair no botão velho e se perder.) */
+function ptAtualizarBloco() {
+  const b = document.querySelector('#mt-mestre .pt-bloco'), a = document.activeElement;
+  if (!b || (a && b.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) return;
+  const h = pedidoPainelHTML(M.estado || {}), t = document.createElement('div'); t.innerHTML = h;
+  const novo = t.firstElementChild; if (novo && novo.innerHTML !== b.innerHTML) b.replaceWith(novo);
 }
 const PT = { sel: null, cd: '', cdVer: false, grupo: false, secreto: false, quem: [] };
 const ptRedesenhar = () => { const a = document.activeElement; if (a && a.blur) a.blur(); PainelMestre.desenhar(); };
@@ -108,6 +116,6 @@ ACT['pt-encerrar'] = () => gravarEstado({ pedido: { on: false } }).then(ptRedese
 Mesa.on(ch => {
   if (!Mesa.aberta) return;
   if (ch === 'estado' || ch === 'jogadores') Pedido.ver();
-  if (ch === 'jogadores' && souMestre() && TelaMesa.abaM === 'cena') PainelMestre.desenhar();
+  if (ch === 'jogadores' && souMestre() && TelaMesa.abaM === 'cena') ptAtualizarBloco();
 });
 if (window.__expor) Object.assign(window, { Pedido, ptBonus, pedidoPainelHTML });

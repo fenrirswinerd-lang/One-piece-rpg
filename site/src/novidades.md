@@ -10,7 +10,7 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 
 **🎭 Na tela de todos**
 - [novo] **NPC falando**: quando o mestre põe um NPC para falar, aparece o retrato, o nome e a fala, letra por letra. Se for pelo **Den Den Mushi**, o caracol toca e depois fala, junto do retrato de quem está do outro lado da linha.
-- [novo] **Efeitos de cena**: a tela pode **tremer**, sentir a pressão do **Haki do Rei**, dar um **clarão**, mostrar uma **palavra gigante** (DON!, BOOM...) ou **escurecer**. Não curtiu? Desligue só no seu aparelho: Mesa › Ajustes deste aparelho › **Efeitos na tela**.
+- [novo] **Efeitos de cena**: a tela pode **tremer**, sentir a pressão do **Haki do Rei**, dar um **clarão**, mostrar uma **palavra gigante** (DON!, BOOM...) ou **escurecer**. Não curtiu? Desligue só no seu aparelho: Mesa › janela **Música** › ⚙ Ajustes deste aparelho › **Efeitos na tela**.
 - [novo] **Cenário no Quadro**: o Quadro da Mesa pode mostrar onde a cena está (no mar, no navio, em terra) com o tempo junto: chuva, tempestade, neve, neblina e a luz da hora do dia.
 - [novo] **Teste de Guerra**: em batalha grande, entre exércitos ou frotas, o resultado aparece numa faixa: os dados de cada lado, o total e o resultado, de Grande Vitória a Grande Derrota. Regra do livro (LJ p. 301–305).
 

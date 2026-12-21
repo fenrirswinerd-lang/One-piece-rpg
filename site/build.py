@@ -152,7 +152,7 @@ index = f'''<!doctype html>
 
 # ───── 2) prévia (Artifact): página inteira com tudo embutido; sem Firebase = modo de teste ─────
 # (com <!doctype html>: sem ele o navegador entra no modo antigo e as tabelas não herdam a cor da janela no tema noite)
-previa = ('<!doctype html>\n<html lang="pt-BR">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Mesa One Piece</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
+previa = ('<!doctype html>\n<html lang="pt-BR">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Mesa One Piece</title>\n<meta name="claude:search" content="Prévia do site Mesa One Piece, a mesa online de RPG de One Piece de uma tripulação de amigos. Modo de teste: abra uma aba como mestre e outra como jogador para ver dados, fichas, Quadro, falas de NPC e efeitos na tela. Visual em pixel art de jogo de piratas.">\n<meta name="claude:viewport-fit-sides" content="cover">\n'
           f'<style>\n{css(True)}\n</style>\n{tpl}\n<script>\n{dados(url_prev)}\n{catalogo().replace("</", "<\\/")}\n</script>\n<script>\n{DADOFIS.read_text().replace("</script", "<\\/script")}\n</script>\n<script>\n{app.replace("</script", "<\\/script")}\n</script>\n')
 (OUT / 'previa.html').write_text(previa)
 # prévia só para teste local (não vai para o Artifact: passa do limite de tamanho): igual, com o texto do livro embutido
