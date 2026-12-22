@@ -34,7 +34,7 @@ const Palco = {
   golpe(o) { if (!cnFxLigado()) return toast(`<b>${esc(o.nome || '')}</b>: ${esc(o.t)}!`); this.fila.push(o); this.fila = this.fila.slice(-4); this.prox(); },
   prox() {
     if (this.tocando || !this.fila.length) return; this.tocando = true;
-    const o = this.fila.shift(), M_ = MARCAS[o.m] || MARCAS.impacto, cor = o.c || M_.cor, C = mcCores(cor), menos = cnMenos(), dur = (menos ? 1.9 : 2.55) + (o.sub ? 1.4 : 0), L = this.camada('fx-tela'), el = document.createElement('div'), escura = mcLuz(cor) < .5, ls = plLinhas(o.t), n = Math.max(...ls.map(x => x.length), 6);
+    const o = this.fila.shift(), M_ = MARCAS[o.m] || MARCAS.impacto; this.ult = o; const cor = o.c || M_.cor, C = mcCores(cor), menos = cnMenos(), dur = (menos ? 1.9 : 2.55) + (o.sub ? 1.4 : 0), L = this.camada('fx-tela'), el = document.createElement('div'), escura = mcLuz(cor) < .5, ls = plLinhas(o.t), n = Math.max(...ls.map(x => x.length), 6);
     L.className = 'fx-tela'; el.className = `gp gp-${o.m} ${menos ? 'menos' : ''} ${escura ? 'escura' : ''}`; el.style.cssText = `--c:${mcCss(C.b)};--cl:${mcCss(C.cl)};--br:${mcCss(C.br)};--es:${mcCss(C.es)};--pr:${mcCss(C.pr)};--n:${n};--dur:${dur}s`;
     let i = 0; const letras = t => [...t].map(x => x === ' ' ? ' ' : `<i style="--i:${i++}">${esc(x)}</i>`).join('');
     el.innerHTML = `<div class="gp-veu"></div><div class="gp-faixa gp-f1"><div class="gp-riscos"></div></div><canvas class="gp-cv"></canvas><div class="gp-faixa gp-f2"><div class="gp-ret">${o.foto || ''}</div><div class="gp-tx"><small>${esc(o.nome || '')}</small><b class="${ls.length > 1 ? 'duas' : ''}">${ls.map(x => `<span>${letras(x)}</span>`).join('')}</b>${o.sub ? `<em>${esc(o.sub)}</em>` : ''}</div></div>`;

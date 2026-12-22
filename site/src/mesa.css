@@ -1522,7 +1522,7 @@ select option { background: #fff7e4; color: #2a180d; }
 .tt-tk.vez > .tt-img, .tt-tk.vez > .tt-ini { box-shadow: 0 0 0 max(2px, .3cqw) #ffd23f, 0 0 12px 4px rgba(255, 210, 63, .9); animation: tt-pulso 1.2s ease-in-out infinite; }
 .tt-tk.sel > .tt-img, .tt-tk.sel > .tt-ini { outline: max(2px, .3cqw) solid #fff; outline-offset: 1px; }
 .tt-tk.meu > .tt-img, .tt-tk.meu > .tt-ini { border-color: #ffd23f; }
-.tt-tk.fora { opacity: .5; filter: grayscale(1); } .tt-tk.pega > .tt-img, .tt-tk.pega > .tt-ini { box-shadow: 0 0 0 max(3px, .4cqw) #ff4d1c; }
+.tt-tk.fora > .tt-img, .tt-tk.fora > .tt-ini { filter: saturate(.45) brightness(.82); } .tt-tk.pega > .tt-img, .tt-tk.pega > .tt-ini { box-shadow: 0 0 0 max(3px, .4cqw) #ff4d1c; }
 @keyframes tt-pulso { 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .tt-tk.vez > * { animation: none; } .tt-tk { transition: none; } }
 .tt-nome { position: absolute; left: 50%; bottom: -6%; transform: translateX(-50%); font: 700 clamp(7px, .95cqw, 13px) var(--pixel), monospace; color: #fff; background: rgba(20, 12, 6, .82); padding: 0 3px; white-space: nowrap; pointer-events: none; max-width: 190%; overflow: hidden; text-overflow: ellipsis; }

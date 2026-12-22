@@ -84,3 +84,12 @@ ACT['mo-golpes'] = el => gravarEstado({ golpesOff: el.checked ? APAGAR : true })
 AVISOS_SOM.push(['don', 'Batida dos nomes e golpes'], ['lacre', 'Lacre quebrando'], ['denden', 'Den Den Mushi tocando'], ['brinde', 'Brinde'], ['continua', 'Continua…'], ['canhao', 'Canhão'], ['sino', 'Sino'], ['moeda', 'Dinheiro']);
 
 if (window.__expor) Object.assign(window, { moLer, moGente, MoUI });
+
+/* ───── sons na hora: um toque e todo mundo ouve (os do GPT e os do site; cada um pode ser trocado em Som › Som dos avisos) ───── */
+const BORDO_SONS = [['sino', 'Sino', 'mesa:sino'], ['canhao', 'Canhão', 'navios:canhao'], ['casco', 'Batida no casco', 'mar:navio_pirata'], ['madeira', 'Madeira rachando', 'navios:mastro'], ['vela', 'Vela abrindo', 'navios:vela'], ['agua', 'Onda', 'mar:maremoto'], ['vento', 'Vento', 'clima:vento'], ['news_coo', 'News Coo', 'modos:newscoo'], ['rufo', 'Tambor', 'mesa:gramofone'], ['don', 'DON!', 'modos:selo'], ['proa', 'Proa do navio', 'navios:carranca']];
+ACT['bordo-som'] = el => { if (souMestre() && BORDO_SONS.some(x => x[0] === el.dataset.k)) gravarEstado({ bordoSom: { n: novoId(), k: el.dataset.k, em: Date.now() } }); };
+const BordoSom = { n: null };
+Mesa.on(ch => { if (ch !== 'estado' || !Mesa.aberta) return; const x = (M.estado || {}).bordoSom, n = x ? x.n : ''; if (BordoSom.n === null) { BordoSom.n = n; return; } if (!n || n === BordoSom.n) return; BordoSom.n = n; if (Math.abs(Date.now() - (x.em || 0)) < 20000 && BORDO_SONS.some(y => y[0] === x.k)) Sons.tocar(x.k, { folga: 0 }); });
+(() => { const orig = PainelMestre.cena; PainelMestre.cena = function (e) {
+  return orig.call(this, e) + `<details class="pm-hora" data-tog="pm-sons" ${lembrar('pm-sons') === '1' ? 'open' : ''}><summary>Sons na hora <small>um toque e todo mundo ouve</small></summary><div class="chips">${BORDO_SONS.map(([k, n, i]) => `<button class="chip" data-act="bordo-som" data-k="${k}">${temIc(i) ? ic(i, 20) + ' ' : ''}${n}</button>`).join('')}</div></details>`; }; })();
+AVISOS_SOM.push(['casco', 'Batida no casco'], ['madeira', 'Madeira rachando'], ['vela', 'Vela abrindo'], ['news_coo', 'News Coo'], ['proa', 'Proa do navio']);

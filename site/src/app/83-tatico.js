@@ -5,8 +5,8 @@
    Fica no Controle do mestre (Store.s.tatico). Com a chave ligada, uma cópia só de ver vai para mesa/tatico. */
 const TT_M = 1.5;                                   // metros por quadrado
 const TT = { modo: 'mover', arrasto: null, regua: null, alc: null, selJ: null, pubTimer: null, fundo: {}, ult: '' };
-const ttNovo = () => ({ on: false, larg: 18, alt: 12, chao: 'papel', fundo: null, tk: {}, marc: [], molde: null, sel: null, ref: '', mov: {}, livre: true, soVez: true, passoEm: {} });
-const tt = s => { const x = s || Store.s; if (!x.tatico) x.tatico = ttNovo(); if (!x.tatico.passoEm) Object.assign(x.tatico, { livre: true, soVez: true, passoEm: {} }); return x.tatico; };
+const ttNovo = () => ({ on: false, larg: 18, alt: 12, chao: 'papel', fundo: null, tk: {}, marc: [], molde: null, sel: null, ref: '', mov: {}, livre: true, soVez: true, passoEm: {}, cic: [], luz: true });
+const tt = s => { const x = s || Store.s; if (!x.tatico) x.tatico = ttNovo(); if (!x.tatico.passoEm) Object.assign(x.tatico, { livre: true, soVez: true, passoEm: {} }); if (!x.tatico.cic) x.tatico.cic = []; return x.tatico; };
 const ttM = q => String(Math.round(q * TT_M * 10) / 10).replace('.', ',') + ' m';
 const ttNumAlc = txt => (String(txt || '').match(/\d+(?:[.,]\d+)?/g) || []).map(v => parseFloat(v.replace(',', '.')));
 /* tamanho da ficha tirado do Manual dos Inimigos (traço "Tamanho"): Grande 2×2, Enorme 3×3, Imenso/Colossal 4×4 */
@@ -33,7 +33,7 @@ function ttFichas(s) {
 function ttDist(a, b) {
   const ta = a.tam || 1, tb = b.tam || 1;
   const dx = Math.max(0, a.x - (b.x + tb - 1), b.x - (a.x + ta - 1)), dy = Math.max(0, a.y - (b.y + tb - 1), b.y - (a.y + ta - 1));
-  return Math.max(dx, dy);
+  return Math.max(dx, dy, Math.ceil(Math.abs((a.alt || 0) - (b.alt || 0)) / TT_M - 1e-6));   // altura entra como mais um lado da diagonal: vale a maior das três (o livro não trata de altura no mapa)
 }
 function ttLivre(t, x, y, tam, menos) {
   return !Object.entries(t.tk).some(([id, p]) => id !== menos && x < p.x + (p.tam || 1) && p.x < x + tam && y < p.y + (p.tam || 1) && p.y < y + tam);
@@ -54,8 +54,8 @@ const ttMuda = (fn, leve) => { Store.set(s => fn(tt(s), s), null, { semDesfazer:
 /* ───── os jogadores veem: cópia só de olhar em mesa/tatico ───── */
 function ttPacote(s) {
   const t = tt(s), fs = ttFichas(s), cb = s.combate, daVez = cb.ativo ? (ordem(s)[cb.vez] || {}).id : null;
-  return { larg: t.larg, alt: t.alt, chao: t.chao || 'papel', fundo: t.fundo, molde: t.molde, vez: daVez, marc: t.marc, livre: !!t.livre, soVez: !!t.soVez,
-    tks: fs.filter(f => t.tk[f.id]).map(f => ({ id: f.id, nome: f.nome, ret: f.ret, lado: f.lado, fora: f.fora, uid: f.uid, x: t.tk[f.id].x, y: t.tk[f.id].y, tam: t.tk[f.id].tam || 1, ...(f.uid ? { andou: t.mov[f.id] || 0 } : {}) })) };
+  return { larg: t.larg, alt: t.alt, chao: t.chao || 'papel', fundo: t.fundo, molde: t.molde, vez: daVez, marc: t.marc, livre: !!t.livre, soVez: !!t.soVez, cic: t.cic || [], luz: t.luz !== false,
+    tks: fs.filter(f => t.tk[f.id]).map(f => ({ id: f.id, nome: f.nome, ret: f.ret, lado: f.lado, fora: f.fora, uid: f.uid, x: t.tk[f.id].x, y: t.tk[f.id].y, tam: t.tk[f.id].tam || 1, ...(t.tk[f.id].alt ? { alt: t.tk[f.id].alt, onde: t.tk[f.id].onde || '' } : {}), ...(f.uid ? { andou: t.mov[f.id] || 0 } : {}) })) };
 }
 function ttPublicar(agora) {
   if (!souMestre()) return;
@@ -69,7 +69,7 @@ function ttDoBanco() { try { return JSON.parse((M.tatico || {}).s || 'null'); } 
 function ttTurno(s) {
   if (!souMestre() || !s.tatico) return;
   const cb = s.combate, c = cb.ativo ? ordem(s)[cb.vez] : null, ref = c ? cb.rodada + ':' + c.id : '';
-  if (s.tatico.ref !== ref) { s.tatico.ref = ref; if (c) s.tatico.mov[c.id] = 0; if (!cb.ativo) s.tatico.mov = {}; }
+  if (s.tatico.ref !== ref) { if (!ref) s.tatico.cic = [];   /* a luta acabou: o chão volta a ficar limpo */ s.tatico.ref = ref; if (c) s.tatico.mov[c.id] = 0; if (!cb.ativo) s.tatico.mov = {}; }
 }
 
 /* ───── desenho ───── */
@@ -114,21 +114,21 @@ function ttMapaHTML(V, mestre) {
   const geo = V.molde ? ttMoldeGeo(V.molde) : null;
   const tks = V.tks.map(k => {
     const d = sel && sel !== k ? ttDist(sel, k) : null, pega = geo && geo.dentro(ttCentro(k).x, ttCentro(k).y);
-    return `<div class="tt-tk tt-${k.lado} ${k.id === V.sel ? 'sel' : ''} ${k.id === V.vez ? 'vez' : ''} ${k.fora ? 'fora' : ''} ${pega ? 'pega' : ''} ${k.meu ? 'meu' : ''}" data-tt="${esc(k.id)}" title="${esc(k.nome)}"
-      style="left:${(k.x / W * 100).toFixed(3)}%;top:${(k.y / H * 100).toFixed(3)}%;width:${((k.tam || 1) / W * 100).toFixed(3)}%;height:${((k.tam || 1) / H * 100).toFixed(3)}%">${ttRetrato(k.ret, k.nome)}<span class="tt-nome">${esc(k.nome.split(' ')[0])}</span>${d != null ? `<span class="tt-d">${ttM(d)}</span>` : ''}</div>`;
+    return `<div class="tt-tk tt-${k.lado} ${k.id === V.sel ? 'sel' : ''} ${k.id === V.vez ? 'vez' : ''} ${k.fora ? 'fora' : ''} ${pega ? 'pega' : ''} ${k.meu ? 'meu' : ''} ${k.alt > 0 ? 'alto' : ''}" data-tt="${esc(k.id)}" title="${esc(k.nome)}"
+      style="left:${(k.x / W * 100).toFixed(3)}%;top:${(k.y / H * 100).toFixed(3)}%;width:${((k.tam || 1) / W * 100).toFixed(3)}%;height:${((k.tam || 1) / H * 100).toFixed(3)}%">${ttRetrato(k.ret, k.nome)}${k.fora ? '<span class="tt-caiu" role="img" aria-label="caído"><i></i></span>' : ''}<span class="tt-nome">${esc(k.nome.split(' ')[0])}</span>${d != null ? `<span class="tt-d">${ttM(d)}${(k.alt || 0) !== (sel.alt || 0) ? ' ↕' : ''}</span>` : ''}${k === sel && k.alt ? `<span class="tt-alt">${esc(ttAltT(k))}</span>` : ''}</div>`;
   }).join('');
   const marcs = (V.marc || []).map(m => `<div class="tt-marc" data-ttm="${esc(m.id)}" style="left:${(m.x / W * 100).toFixed(3)}%;top:${(m.y / H * 100).toFixed(3)}%;width:${(1 / W * 100).toFixed(3)}%;height:${(1 / H * 100).toFixed(3)}%;--cor:${esc(m.cor || '#f0b429')}" title="${esc(m.nome)}">${m.ic && temIc(m.ic) ? `<span class="tt-marc-i">${icFit(m.ic)}</span>` : `<span>${esc(m.nome.slice(0, 3))}</span>`}</div>`).join('');
   const src = ttFundoSrc(V.fundo);
   return `<div class="tt-mapa-w"><div id="tt-mapa" class="tt-mapa ${V.fundo ? 'com-fundo' : 'chao-' + esc(V.chao || 'papel')} modo-${mestre ? TT.modo : 'ver'}" data-w="${W}" data-h="${H}" style="aspect-ratio:${W}/${H};--tt-c:${W}">
     ${V.fundo ? `<img id="tt-fundo" class="tt-fundo" alt="" draggable="false" ${src ? `src="${esc(src)}"` : ''}>` : ''}
     <svg class="tt-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><g class="tt-grade">${linhas}</g>${ajuda}${geo ? geo.svg : ''}<g id="tt-med"></g></svg>
-    ${marcs}${tks}</div></div>`;
+    ${ttCicHTML(V)}${marcs}${tks}${V.luz === false ? '' : ttLuzHTML()}${ttMirasHTML(W, H)}</div></div>`;
 }
 /* visão do mestre: junta o Controle com as fichas */
 function ttVisaoMestre(s) {
   const t = tt(s), fs = ttFichas(s), cb = s.combate, daVez = cb.ativo ? (ordem(s)[cb.vez] || {}).id : null;
-  return { larg: t.larg, alt: t.alt, chao: t.chao || 'papel', fundo: t.fundo, molde: t.molde, marc: t.marc, sel: t.sel, vez: daVez, fs,
-    tks: fs.filter(f => t.tk[f.id]).map(f => ({ ...f, x: t.tk[f.id].x, y: t.tk[f.id].y, tam: t.tk[f.id].tam || 1, andou: t.mov[f.id] || 0 })) };
+  return { larg: t.larg, alt: t.alt, chao: t.chao || 'papel', fundo: t.fundo, molde: t.molde, marc: t.marc, sel: t.sel, vez: daVez, fs, cic: t.cic || [], luz: t.luz !== false,
+    tks: fs.filter(f => t.tk[f.id]).map(f => ({ ...f, x: t.tk[f.id].x, y: t.tk[f.id].y, tam: t.tk[f.id].tam || 1, alt: t.tk[f.id].alt || 0, onde: t.tk[f.id].onde || '', andou: t.mov[f.id] || 0 })) };
 }
 /* em quantos turnos chega, contando o que ainda resta de deslocamento neste turno */
 function ttChega(d, desl, resta) {
@@ -149,6 +149,7 @@ function ttPainelSel(V, k) {
       <button class="link" data-act="tt-zerar" data-id="${esc(k.id)}">zerar</button></p>
     <p class="tt-leg"><i class="q anda"></i> até onde anda <i class="q disp"></i> só com Disparada (gasta a ação)${TT.alc ? ' <i class="q arma"></i> alcance da arma' : ''}</p>
     ${k.alc.length ? `<div class="linha-bts">${k.alc.map((a, i) => `<button class="chip ${TT.alcDe === k.id + ':' + i ? 'on' : ''}" data-act="tt-alc" data-id="${esc(k.id)}" data-i="${i}">${esc(a.n)} ${a.m.map(v => String(v).replace('.', ',')).join('/')} m</button>`).join('')}</div>` : ''}
+    ${ttAltHTML(k)}
     <div class="linha-bts"><label>Tamanho <select data-chg="tt-tam" data-id="${esc(k.id)}">${[[1, 'Médio (1 quadrado)'], [2, 'Grande (2 × 2)'], [3, 'Enorme (3 × 3)'], [4, 'Imenso (4 × 4)']].map(([v, n]) => `<option value="${v}" ${k.tam === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <button class="bt fino" data-act="tt-tirar" data-id="${esc(k.id)}">Tirar do mapa</button></div>
     ${outros.length ? `<div class="tab-rola"><table class="tab tt-tab"><tr><th>Até</th><th>Distância</th><th>Para atacar corpo a corpo</th></tr>${outros.map(linha).join('')}</table></div>
@@ -173,18 +174,20 @@ VIEWS.tatico = {
       ${V.fs.length ? `<div class="tt-tira" aria-label="Ordem de iniciativa">${tira}</div>` : `<p class="pap tt-vazio">Ninguém na luta ainda. Vá em <b>Combate</b>, adicione os jogadores e os inimigos e role a iniciativa. Eles aparecem aqui como fichas.</p>`}
       <div class="tt-corpo">${ttMapaHTML(V, true)}
         <aside class="tt-lado">
-          <section class="pap tt-ferr"><div class="linha-bts tt-modos">${[['mover', 'Mover'], ['regua', 'Régua'], ['molde', 'Área de técnica']].map(([m, n]) => `<button class="chip ${TT.modo === m ? 'on' : ''}" data-act="tt-modo" data-m="${m}">${n}</button>`).join('')}</div>
-            ${TT.modo === 'mover' ? `<p class="nota">Arraste uma ficha. A linha fica <b class="tt-ok">verde</b> se cabe no deslocamento, <b class="tt-av">amarela</b> se só com Disparada e <b class="tt-no">vermelha</b> se não chega neste turno. Clique para ver as distâncias.</p>` : ''}
+          <section class="pap tt-ferr"><div class="linha-bts tt-modos">${[['mover', 'Mover'], ['regua', 'Régua'], ['molde', 'Área de técnica'], ['marca', 'Marca no chão']].map(([m, n]) => `<button class="chip ${TT.modo === m ? 'on' : ''}" data-act="tt-modo" data-m="${m}">${n}</button>`).join('')}</div>
+            ${TT.modo === 'mover' ? `<p class="nota">Arraste uma ficha. A linha fica <b class="tt-ok">verde</b> se cabe no deslocamento, <b class="tt-av">amarela</b> se só com Disparada e <b class="tt-no">vermelha</b> se não chega neste turno. Clique para ver as distâncias. Dois cliques num lugar apontam para todo mundo.</p>` : ''}
             ${TT.modo === 'regua' ? `<p class="nota">Clique e arraste no mapa para medir. Diagonal conta 1 quadrado (LJ p. 287).</p>` : ''}
             ${TT.modo === 'molde' ? `<div class="linha-bts"><select data-chg="tt-molde" data-k="tipo">${[['cone', 'Cone'], ['linha', 'Linha'], ['circ', 'Esfera (raio)']].map(([v, n]) => `<option value="${v}" ${(t.molde || {}).tipo === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
                 <label><input type="number" step="1.5" min="1.5" max="90" value="${(t.molde || {}).m || 9}" data-chg="tt-molde" data-k="m" aria-label="Tamanho em metros"> m</label>
                 ${t.molde ? '<button class="bt fino" data-act="tt-molde-fim">Tirar área</button>' : ''}</div>
-              <p class="nota">${sel ? `Sai de <b>${esc(sel.nome)}</b>.` : 'Escolha uma ficha para ser a origem, ou clique num ponto do mapa.'} Clique ou arraste no mapa para apontar. ${t.molde ? (pegos.length ? `Pega: <b>${pegos.map(k => esc(k.nome)).join(', ')}</b>.` : 'Ninguém na área.') : ''}</p>` : ''}</section>
+              <p class="nota">${sel ? `Sai de <b>${esc(sel.nome)}</b>.` : 'Escolha uma ficha para ser a origem, ou clique num ponto do mapa.'} Clique ou arraste no mapa para apontar. ${t.molde ? (pegos.length ? `Pega: <b>${pegos.map(k => esc(k.nome)).join(', ')}</b>.` : 'Ninguém na área.') : ''}</p>` : ''}
+            ${TT.modo === 'marca' ? ttMarcaPainel(t) : ''}</section>
           ${sel ? ttPainelSel(V, sel) : ''}
           ${fora.length ? `<section class="pap"><h3>Fora do mapa (${fora.length})</h3><p class="nota">${fora.map(f => esc(f.nome)).join(', ')}</p><button class="bt bom" data-act="tt-todos">Pôr todos no mapa</button></section>` : ''}
           <details class="pap" data-tt-det="mapa" ${TT.det && TT.det.mapa ? 'open' : ''}><summary>Chão e tamanho do mapa</summary>
             <p class="pm-sub">Chão simples (não precisa de imagem)</p>
             <div class="chips">${TT_CHAO.map(([k, n]) => `<button class="chip ${!t.fundo && (t.chao || 'papel') === k ? 'on' : ''}" data-act="tt-chao" data-k="${k}">${n}</button>`).join('')}</div>
+            <label class="check"><input type="checkbox" data-chg="tt-luz" ${t.luz !== false ? 'checked' : ''}> Luz da hora e do clima nas bordas</label>
             <p class="pm-sub">Tamanho</p>
             <div class="chips">${TT_TAMS.map(([w, h, n]) => `<button class="chip ${t.larg === w && t.alt === h ? 'on' : ''}" data-act="tt-tamanho" data-w="${w}" data-h="${h}">${n} <small>${ttM(w)} × ${ttM(h)}</small></button>`).join('')}</div>
             <div class="linha-bts"><label>Largura <input type="number" min="8" max="60" value="${t.larg}" data-chg="tt-grade" data-k="larg"></label><label>Altura <input type="number" min="6" max="60" value="${t.alt}" data-chg="tt-grade" data-k="alt"></label><small>quadrados de 1,5 m</small></div>
@@ -201,6 +204,7 @@ VIEWS.tatico = {
             <li>No turno, cada um anda até o <b>deslocamento</b>, e pode quebrar em pedaços <small>(LJ p. 286)</small>.</li>
             <li><b>Disparada</b> é ação: dobra o deslocamento do turno <small>(LJ p. 288)</small>.</li>
             <li><b>Terreno difícil</b> e espaço de outra criatura: cada 1,5 m custa +1,5 m. O mapa não desconta sozinho: use "zerar" e ajuste <small>(LJ p. 286)</small>.</li>
+            <li><b>Altura:</b> o livro não trata disso no mapa. Aqui ela conta como a diagonal: vale a maior das medidas. Quem voa e é derrubado cai <small>(LJ p. 286)</small>.</li>
             <li><b>Cone:</b> a largura em cada ponto é igual à distância até a origem. <b>Esfera:</b> raio a partir do ponto <small>(LJ p. 268)</small>.</li></ul>
             <button class="bt fino ruim" data-act="tt-limpar">Tirar todas as fichas do mapa</button></details>
         </aside></div></div>`;
@@ -221,7 +225,7 @@ function ttJogadorHTML() {
   return `<div class="tt"><header class="tt-topo"><h1>${ic('itensop:mapa_tesouro', 64)}Mapa de combate</h1>${daVez ? `<p class="tt-vezj">Vez de <b>${esc(daVez.nome)}</b></p>` : ''}</header>
     <div class="tt-corpo">${ttMapaHTML(V, false)}
       <aside class="tt-lado"><section class="pap">${meuTk ? `<p class="destaque">${posso ? '<b>Pode mover:</b> arraste a sua ficha (borda dourada). Verde cabe no deslocamento; amarelo, só com Disparada.' : P.livre ? 'Você move a sua ficha <b>na sua vez</b>.' : 'Quem move as fichas é o mestre.'}</p>` : ''}
-        <p class="nota">Toque numa ficha para ver as distâncias dela. Arraste no vazio para medir. 1 quadrado = 1,5 m.</p>
+        <p class="nota">Toque numa ficha para ver as distâncias dela. Arraste no vazio para medir. Dois cliques apontam um lugar para todo mundo. 1 quadrado = 1,5 m.</p>
         ${sel ? `<h2>${esc(sel.nome)}${sel.meu ? ' <small>você</small>' : ''}</h2>${sel.meu && meuDesl ? `<p>Seu deslocamento: <b>${meuDesl} m</b> (${Math.floor(meuDesl / TT_M)} quadrados)${sel.andou ? `; já andou <b>${String(sel.andou).replace('.', ',')} m</b> neste turno` : ''}. <span class="tt-leg"><i class="q anda"></i> andando <i class="q disp"></i> com Disparada</span></p>` : ''}
           ${outros.length ? `<div class="tab-rola"><table class="tab tt-tab"><tr><th>Até</th><th>Distância</th>${sel.meu && meuDesl ? '<th>Você chega</th>' : ''}</tr>${outros.map(({ o, d }) => { const r = sel.meu && meuDesl ? ttChega(d, meuDesl, Math.max(0, meuDesl - (sel.andou || 0))) : null;
             return `<tr><td><b class="tt-n-${o.lado}">${esc(o.nome)}</b></td><td>${ttM(d)}</td>${r ? `<td>${d <= 1 ? 'já está encostado' : `andando: no seu ${r.andando}º turno${r.comDisp < r.andando ? ` · Disparada: ${r.comDisp}º` : r.encosta < r.andando ? ` · Disparada encosta no ${r.encosta}º` : ''}`}</td>` : ''}</tr>`; }).join('')}</table></div>` : ''}` : ''}</section></aside></div></div>`;
@@ -245,6 +249,7 @@ document.addEventListener('pointerdown', ev => {
   const p = ttPonto(ev); if (!p) return;
   const mestre = souMestre(), tk = ev.target.closest('.tt-tk'), mc = ev.target.closest('.tt-marc');
   if (mestre && TT.modo === 'molde') { TT.arrasto = { tipo: 'molde' }; ttMuda(t => { t.molde = ttApontar(p); }, true); ev.preventDefault(); return; }
+  if (mestre && TT.modo === 'marca') { ttMarcar(p); ev.preventDefault(); return; }
   if (mestre && TT.modo === 'mover' && (tk || mc)) {
     const t = tt(), id = tk ? tk.dataset.tt : mc.dataset.ttm, pos = tk ? t.tk[id] : t.marc.find(m => m.id === id); if (!pos) return;
     TT.arrasto = { tipo: tk ? 'tk' : 'marc', id, el: tk || mc, x0: pos.x, y0: pos.y, x: pos.x, y: pos.y, tam: pos.tam || 1, dx: p.x - pos.x, dy: p.y - pos.y, cx: ev.clientX, cy: ev.clientY, mexeu: false };
@@ -299,7 +304,7 @@ document.addEventListener('toggle', e => { const d = e.target; if (d && d.datase
 ACT['tt-sel'] = el => { const id = el.dataset.id; TT.alc = null; TT.alcDe = null; ttMuda(t => { t.sel = id; if (!t.tk[id]) ttPorTodos(t, ttFichas(Store.s).filter(f => f.id === id)); }, true); };
 ACT['tt-modo'] = el => { TT.modo = el.dataset.m; ttMedida(null); App.render(); };
 ACT['tt-todos'] = () => ttMuda((t, s) => ttPorTodos(t, ttFichas(s)));
-ACT['tt-limpar'] = () => confirmar('Tirar todas as fichas do mapa? (A luta em Combate continua igual.)', () => ttMuda(t => { t.tk = {}; t.mov = {}; t.sel = null; t.molde = null; }));
+ACT['tt-limpar'] = () => confirmar('Tirar todas as fichas do mapa? (A luta em Combate continua igual.)', () => ttMuda(t => { t.tk = {}; t.mov = {}; t.sel = null; t.molde = null; t.cic = []; }));
 ACT['tt-tirar'] = el => ttMuda(t => { delete t.tk[el.dataset.id]; if (t.sel === el.dataset.id) t.sel = null; });
 ACT['tt-zerar'] = el => ttMuda(t => { t.mov[el.dataset.id] = 0; }, true);
 ACT['tt-tam'] = el => ttMuda(t => { const p = t.tk[el.dataset.id]; if (!p) return; p.tam = clamp(num(el.value) || 1, 1, 4); p.x = clamp(p.x, 0, t.larg - p.tam); p.y = clamp(p.y, 0, t.alt - p.tam); });

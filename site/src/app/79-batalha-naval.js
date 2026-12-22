@@ -62,7 +62,9 @@ const bnLog = (b, html, tipo) => { b.log.unshift({ r: b.rodada, html, tipo: tipo
 const bnNome = n => `<b class="bn-n-${n.lado}">${esc(n.nome)}</b>`;
 const bnD20 = modo => { if (BN.nats && BN.nats.length) return BN.nats.shift(); const a = rnd(20), c = rnd(20); return modo === 'vant' ? { nat: Math.max(a, c), txt: `${a} e ${c}, vale o maior` } : modo === 'desv' ? { nat: Math.min(a, c), txt: `${a} e ${c}, vale o menor` } : { nat: a, txt: String(a) }; };
 const bnDanoR = (expr, crit) => rolar(expr, { critico: crit }).total;
-const bnMuda = (fn, leve) => { BN.fxNovo = false; Store.set(s => fn(bn(s), s), null, { semDesfazer: !!leve }); bnPublicar(BN.fxNovo); };
+/* casco que piora de estado (arranhado → avariado → muito danificado): a madeira racha, uma vez por mudança. As velas abrem quando o navio sai do lugar */
+const bnRacha = (b, fn) => { const nv = n => ['Inteiro', 'Arranhado', 'Avariado', 'Muito danificado', 'Irreparável', 'Afundando'].indexOf(estadoNavio(n.pv, n.pvMax).t), antes = new Map((b.navios || []).map(n => [n.id, [nv(n), n.vel || 0]])), r = fn(); let racha = 0, vela = 0; (b.navios || []).forEach(n => { const a = antes.get(n.id); if (!a) return; const d = nv(n); if (d > a[0] && d >= 2 && d < 5) racha = 1; if (!a[1] && n.vel > 0 && b.vez >= 0) vela = 1; }); if (racha) bnFx(b, { k: 'racha', d: .75 }); if (vela) bnFx(b, { k: 'vela' }); return r; };
+const bnMuda = (fn, leve) => { BN.fxNovo = false; Store.set(s => bnRacha(bn(s), () => fn(bn(s), s)), null, { semDesfazer: !!leve }); bnPublicar(BN.fxNovo); };
 /* evento de efeito: fica no estado (os 16 últimos) e viaja junto na cópia dos jogadores */
 function bnFx(b, ev) { b.fx = (b.fx || []).concat(Object.assign({ id: uid(), t: Date.now() }, ev)).slice(-16); BN.fxNovo = true; }
 function bnAlvoDe(b, n) { const outros = b.navios.filter(x => x !== n && x.pv > 0), m = bnNav(b, BN.alvo); return m && m !== n && m.pv > 0 ? m : outros.find(x => x.lado !== n.lado) || outros[0] || null; }
@@ -195,7 +197,8 @@ function bnPainelNavio(b, n) {
 
     ${atHTML(n)}${n.vant ? '<p class="nota">O próximo tiro tem <b>vantagem</b> (lance).</p>' : ''}
     <div class="bn-passo ${livre || daVez ? '' : 'fora'}">
-      <h3><i>1</i> Manobra ${feito('man')}</h3>
+      <h3><i>1</i> Manobra ${feito('man')}${bnTimon(n) && !f.man ? ` <small>${daVez ? `${n.manQ || 0} de 6 neste turno` : 'até 6 por turno'}</small>` : ''}</h3>
+      ${bnTimon(n) ? `<p class="nota"><b>${esc(bnTimon(n).nome)}</b> é Timoneiro e está no leme. <b>Impulso</b> gasta 3 manobras (anda como numa corrente nível 3 a favor). <b>Surf Naval</b> gasta 4 (tiros contra o navio com desvantagem por 1 minuto). LJ p. 158</p>` : ''}
       <div class="linha-bts bn-vel">${presets.map(([t, v]) => { const novo = clamp(v, n.vel - 6, n.vel + 6); return `<button class="bt fino ${n.vel === v ? 'on' : ''}" data-act="bn-vel" data-v="${v}" title="${v === novo ? '' : 'O livro deixa mudar no máximo 6 nós por manobra'}">${t}<small>${v === novo ? `${v} nós` : `→ ${novo} nós`}</small></button>`; }).join('')}</div>
       <div class="linha-bts"><button class="bt fino" data-act="bn-virar" data-g="-45" title="Virar para a esquerda">↶ 45° bombordo</button><button class="bt fino" data-act="bn-virar" data-g="45" title="Virar para a direita">45° estibordo ↷</button>
         <button class="bt fino" data-act="bn-ancora">${n.ancora ? 'Subir âncora' : 'Descer âncora (parar de vez)'}</button></div>
@@ -372,10 +375,14 @@ ACT['bn-gravar-navio'] = () => { const n = bnSel(bn()); if (!n) return; gravarNa
 
 function bnPode(b, n, k, nomeAcao) {
   if (n.pv <= 0) { toast('Este navio não navega mais (PV 0).', { tipo: 'ruim' }); return false; }
+  if (k === 'man' && b.vez >= 0 && (n.manQ || 0) >= bnManMax(n) && bnManMax(n) > 1) { toast(`${esc(n.nome)} já fez as ${bnManMax(n)} manobras deste turno (Timoneiro, LJ p. 158).`, { tempo: 6000 }); return false; }
   if (b.vez >= 0 && (n.feito || {})[k]) { toast(`${esc(n.nome)} já fez isso neste turno. ${nomeAcao}`, { tempo: 6000 }); return false; }
   return true;
 }
-const bnMarca = (b, n, k) => { if (b.vez >= 0) (n.feito = n.feito || {})[k] = true; };
+/* Timoneiro no leme do navio do bando: até 6 Ações de Manobra no turno em vez de 1 (LJ p. 158) */
+const bnTimon = n => n && n.bando ? nvProts().find(p => /timoneir/i.test(p.prof) && p.fun.includes('nav')) || null : null;
+const bnManMax = n => bnTimon(n) ? 6 : 1;
+const bnMarca = (b, n, k) => { if (b.vez < 0) return; if (k === 'man') { n.manQ = (n.manQ || 0) + 1; if (n.manQ < bnManMax(n)) return; } (n.feito = n.feito || {})[k] = true; };
 ACT['bn-virar'] = el => { const g = +el.dataset.g; bnMuda(b => { const n = bnSel(b); if (!n || !bnPode(b, n, 'man', 'O livro dá uma manobra por turno (LJ p. 314). Para arrumar a posição sem gastar ação, use a ficha do navio.')) return;
   n.dir = bnAng(n.dir + g); bnMarca(b, n, 'man'); bnLog(b, `${bnNome(n)} vira 45° para ${g < 0 ? 'bombordo' : 'estibordo'}: agora vai para o <b>${bnBussola(n.dir).toLowerCase()}</b>.`); }); };
 ACT['bn-vel'] = el => { const alvo = +el.dataset.v; bnMuda(b => {
@@ -414,7 +421,7 @@ ACT['bn-navegar'] = el => { const q = +el.dataset.n; bnMuda(b => { if (!b.navios
 
 ACT['bn-ini'] = () => bnMuda(b => {
   if (!b.navios.length) return toast('Ponha os navios primeiro.');
-  const selId = b.sel; b.navios.forEach(n => { n._d = rnd(20); n.ini = n._d + (n.pre || 0); n.feito = {}; delete n.escora; delete n.vant; n.protege = 0; });
+  const selId = b.sel; b.navios.forEach(n => { n._d = rnd(20); n.ini = n._d + (n.pre || 0); n.feito = {}; n.manQ = 0; delete n.escora; delete n.vant; n.protege = 0; });
   b.navios.sort((x, y) => y.ini - x.ini || (y.pre || 0) - (x.pre || 0));
   b.lances = {}; b.rodada = 1; b.vez = b.navios.findIndex(n => n.pv > 0); b.sel = b.vez >= 0 ? b.navios[b.vez].id : selId;
   bnLog(b, `Iniciativa (Teste de Presença do capitão): ${b.navios.map(n => `${bnNome(n)} ${n._d}${sg(n.pre || 0)} = <b>${n.ini}</b>`).join(' · ')}. Empate: você decide.`, 'passa');
@@ -430,7 +437,7 @@ ACT['bn-prox'] = () => bnMuda(b => {
   const rodAntes = b.rodada;
   do { i++; if (i >= b.navios.length) { i = 0; b.rodada++; } voltas++; } while (b.navios[i].pv <= 0 && voltas <= b.navios.length);
   bnFx(b, b.rodada !== rodAntes ? { k: 'rodada', n: b.rodada } : { k: 'vez' });
-  b.vez = i; const p = b.navios[i]; p.feito = {}; p.protege = 0; delete p.escora; b.sel = p.id; BN.alvo = null;
+  b.vez = i; const p = b.navios[i]; p.feito = {}; p.manQ = 0; p.protege = 0; delete p.escora; b.sel = p.id; BN.alvo = null;
   bnLog(b, `▸ Agora é a vez de ${bnNome(p)}.`, 'passa');
 });
 ACT['bn-evento'] = () => bnMuda(b => { const d = rnd(6), e = BN_EVENTOS[d - 1], dur = rnd(6); Som.tocar('dado'); bnFx(b, { k: 'evento', nome: e[0] });

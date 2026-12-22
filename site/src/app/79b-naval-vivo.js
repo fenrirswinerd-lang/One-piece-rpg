@@ -14,6 +14,9 @@ function bnSom(nome, d = 0) {
   if (!bnSomLigado() || !Som.ok()) return;
   const S2 = typeof Som2 !== 'undefined' ? Som2 : null; if (S2 && S2.mudo) return;   // "Silenciar efeitos" da Mesa também vale aqui
   const k = S2 && S2.vol && isFinite(S2.vol.e) ? clamp(S2.vol.e * 1.15, 0, 1) : 0.8;   // segue o volume de efeitos da Mesa
+  /* sons do GPT (arquivos): um canhão por salva, o resto da salva fica baixinho; batida de casco; madeira no mastro que cai; sino de bordo */
+  const ARQ = { canhao: ['canhao', 900], colisao: ['casco', 400], mastro: ['madeira', 400], racha: ['madeira', 400], sino: ['sino', 500], vela: ['vela', 900] }[nome];
+  if (ARQ && Sons.tem(ARQ[0]) && Sons.tocar(ARQ[0], { atraso: d, folga: ARQ[1], v: .95 })) return; if (nome === 'racha' || nome === 'vela') return;
   const T = (f0, f1, dur, tipo, vol, at = 0) => Som.tom(f0, f1, dur, tipo, vol * k, d + at), R = (dur, f, vol, at = 0, q = 1) => Som.ruido(dur, f, vol * k, d + at, q);
   const S = {
     canhao() { R(0.07, 2600, 0.5, 0, 1.4); R(0.55, 110, 1, 0, 0.5); T(120, 30, 0.6, 'sine', 0.55); R(0.9, 320, 0.22, 0.12, 0.4); },
@@ -68,6 +71,8 @@ function bnTocarFx(ev) {
   else if (ev.k === 'inicio') { bnFaixa('Às armas!'); bnSom('sino'); }
   else if (ev.k === 'evento') { bnFaixa(ev.nome, 'evento'); bnSom('evento'); }
   else if (ev.k === 'vez') bnSom('vez');
+  else if (ev.k === 'racha') { bnSom('racha', ev.d || 0); }
+  else if (ev.k === 'vela') bnSom('vela');
 }
 /* confere se chegou evento novo. Quem está em outra aba só marca como visto (não toca tudo de uma vez depois). */
 function bnFxChegou() {
