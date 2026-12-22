@@ -386,7 +386,7 @@ body.fora { min-height: 100vh; overflow-x: hidden; }
   body.nav-lado .toasts { left: 230px; }
 }
 /* menu do jogador: abas largas e centradas */
-body.nav-cima #nav { justify-content: center; gap: 6px; }
+body.nav-cima #nav { justify-content: center; gap: 5px; }
 body.nav-cima #nav a { padding: 4px 12px 4px 6px; font-size: 15.5px; }
 
 /* loja */
@@ -1848,9 +1848,10 @@ body.mt-em-palco { overflow: hidden; } body.mt-em-palco .jan { z-index: auto; }
 .fr-volta { font-size: 12px; opacity: .8; }
 
 /* ───── nada sai da tela: grades que cresciam com o conteúdo (Jornal, Diário de bordo, vitais do jogador) ───── */
-.mundo, .npcs-v, .arq-v, .rec-v, .bordo-v, .jornal-v, .trip-v, .guia-v, .esc, .cbj { grid-template-columns: minmax(0, 1fr); }
+.mundo, .npcs-v, .arq-v, .rec-v, .bordo-v, .jornal-v, .trip-v, .guia-v, .cbj { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1099px) { .esc { grid-template-columns: minmax(0, 1fr); } }   /* em tela larga o Escudo tem o índice do lado (antes esta regra apagava a coluna e o índice sumia embaixo dos cartões) */
 .rec-v .pap, .trip-v .pap, .bordo-v .pap, .jornal-v .pap { grid-template-columns: minmax(0, 1fr); }
-.bordo-v > .di-cab { flex-wrap: wrap; min-width: 0; }
+.bordo-v > .di-cab { min-width: 0; padding: 17px 20px 19px; } .bordo-v > .di-cab > div { flex: 1 1 0; min-width: 0; } @media (max-width: 760px) { .bordo-v > .di-cab { flex-wrap: wrap; } }
 .jg-vitais { grid-template-columns: minmax(0, 1fr); }
 .vt { flex-wrap: wrap; min-width: 0; }
 .vt .barra.blocos { flex: 1 1 150px; min-width: 110px; }
@@ -2395,7 +2396,7 @@ body.nav-cima #nav > :last-child { margin-right: auto; }
 .xp-pas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: xp; } .xp-pas li { position: relative; counter-increment: xp; display: grid; gap: 5px; align-content: start; padding: 12px 12px 10px 50px; background: #fff7e2; color: #2a180d; color-scheme: light; border: 3px solid #2a180d; } .xp-pas li::before { content: counter(xp); position: absolute; left: 9px; top: 8px; width: 31px; height: 31px; display: grid; place-items: center; font: 400 25px/1 var(--display); background: #a01820; color: #fff2cd; border: 2px solid #2a180d; }
 .xp-pas li:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: calc(50% - 8px); border: 8px solid transparent; border-left-color: #2a180d; border-right: 0; z-index: 1; } .xp-pas b { font: 400 21px/1.05 var(--display); } .xp-pas p { margin: 0; font-size: 15px; line-height: 1.4; } .xp-pas strong { color: #a01820; } .xp-pas small { font: 400 11.5px var(--rotulo); color: #7a5a38; }
 
-.xp-conta .barra { width: 100%; height: 16px; } .xp-conta { padding: 10px 14px; background: #f0dcae; color: #2a180d; color-scheme: light; border: 2px dashed #7a5a38; display: grid; gap: 6px; } .xp-conta p { margin: 0; } .xp-linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; } .xp-linha span { font: 400 24px/1 var(--display); } .xp-linha i { font-style: normal; color: #7a5a38; }
+.xp-conta .barra { width: 100%; height: 16px; } .xp-conta { padding: 10px 14px; background: #f0dcae; color: #2a180d; color-scheme: light; border: 2px dashed #7a5a38; display: grid; gap: 6px; } .xp-conta p { margin: 0; } .xp-conta .nota, .xp-ex .xp-pas small { color: #5c4129; } .xp-linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; } .xp-linha span { font: 400 24px/1 var(--display); } .xp-linha i { font-style: normal; color: #7a5a38; }
 @media (max-width: 860px) { .xp-pas { grid-template-columns: minmax(0, 1fr); } .xp-pas li::after { display: none; } }
 .bxm-q input { margin-right: 4px; }
 .aviso-marco { width: min(620px, calc(100vw - 40px)); display: grid; justify-items: center; gap: 8px; padding: 24px 26px; text-align: center; color: #2a180d; color-scheme: light; background: #f6e5bf; border: 4px solid #2a180d; outline: 4px solid #d6a23c; box-shadow: 8px 8px 0 rgba(0, 0, 0, .5); } .aviso-marco h2 { font-size: 46px; } .mc-arco { font: 400 27px/1.05 var(--display); color: #a01820; margin: 0; } .aviso-marco ul { list-style: none; margin: 8px 0 0; padding: 0; width: 100%; display: grid; gap: 7px; } .aviso-marco li { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #fff7e2; border: 2px solid #2a180d; } .aviso-marco li b { flex: 1; text-align: left; font: 400 24px var(--display); } .aviso-marco li strong { font: 400 28px var(--display); color: #24653a; } .aviso-marco li small { font: 400 12px var(--rotulo); color: #a01820; }
@@ -2427,3 +2428,13 @@ body.nav-cima #nav > :last-child { margin-right: auto; }
 @media (max-width: 760px) { .tb-cena { padding: 22px 20px 26px; } .tb-cena::after { border-width: 56px; } .tb-topo { grid-template-columns: auto minmax(0, 1fr); } .tb-topo { grid-template-columns: 60px minmax(0, 1fr); margin: 0; } .tb-rec { grid-column: 2; } .tb-rec small { display: none; } .tb-rec b { font-size: 20px; } .tb-nome h1 { font-size: 24px; } .tb-p { width: 138px; } .tb-gente { gap: 10px; } .tb-lem { grid-template-columns: auto minmax(0, 1fr); } .tb-lem nav { grid-column: 1 / -1; justify-content: center; } }
 
 .trip-efe > summary { cursor: pointer; } .trip-efe > summary h2 { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; } .efe-resp { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin-left: 8px; } .efe-resp input { width: 11em; font-size: 13px; padding: 3px 6px; }
+
+/* ═════ acertos da varredura de telas (v34) ═════ */
+/* campo sem estilo próprio (busca do Catálogo, do Guia, do Escudo de lore…): a mesma borda de pixel dos outros. :where não pesa, então quem já tem estilo continua igual */
+:where(#vista, #modal) input:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"])), :where(#vista, #modal) select, :where(#vista, #modal) textarea { background: #fff7e4; color: #2a180d; border: 3px solid #2a180d; border-radius: 0; padding: 6px 8px; font: 16px var(--body); color-scheme: light; } :where(#vista, #modal) :where(input[type="search"]) { min-width: min(100%, 340px); }
+#vista[data-vista="ajustes"] > .ajustes > .pap { padding: 14px 16px 16px; margin: 0 0 14px; display: grid; gap: 9px; } #vista[data-vista="ajustes"] > .ajustes > .pap > .bt { justify-self: start; }
+/* menu do jogador: as 8 abas cabem inteiras num notebook */
+@media (min-width: 1000px) and (max-width: 1460px) { body.nav-cima #nav { gap: 3px; } body.nav-cima #nav a { padding: 4px 3px 4px 0; } } @media (min-width: 1000px) and (max-width: 1310px) { body.nav-cima #nav a { font-size: 14.3px; } }
+.bordo-novo input[type="checkbox"] { width: auto; flex: none; } .bordo-novo .ck-mini { font: 400 14px var(--pixel); text-transform: none; letter-spacing: 0; padding: 0 6px; }
+.nv-grade > .painel-cat { margin-top: 0; }
+.espiar .nota { color: var(--ink2); } .vazio-li { background-color: rgba(243, 225, 181, .93); }

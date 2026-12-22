@@ -62,7 +62,7 @@ ACT['mb-apagar'] = el => confirmar('Apagar a ficha, o inventário e o diário de
   Store.set(s => { s.party = s.party.filter(p => p.uid !== el.dataset.uid); }, null); toast('Apagado (ficha, diário, cartaz e recompensa).');
 }, { perigo: true, ok: 'Apagar' });
 const _ajustes = VIEWS.ajustes.render;
-VIEWS.ajustes.render = function () { return (souMestre() ? membrosHTML() + discordHTML() : '') + _ajustes.call(this); };
+VIEWS.ajustes.render = function () { const h = _ajustes.call(this); return souMestre() ? h.replace('</h1>', '</h1>' + membrosHTML() + discordHTML()) : h; };   // o título vem primeiro
 VIEWS.ajustes.chaves = ['membrosDoc', 'jogadores', 'segConfig'];
 
 /* Discord: convite e quem está na call (widget), e rolagens no canal por webhook (enviadas pelo navegador do mestre) */
