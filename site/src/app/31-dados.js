@@ -89,7 +89,9 @@ const Fire = {
 const Local = {
   pre: 'mesa-teste:', docs: new Map(), listas: new Set(),
   iniciar() {
-    (window.ARQ_TESTE || []).forEach(({ url, ...a }) => { if (!this.get('arquivos/' + a.id)) this.put('arquivos/' + a.id, a); });   // só na prévia: os sons que o mestre já usa
+    if (window.ARQ_TESTE) { const ids = new Set(window.ARQ_TESTE.map(a => a.id)); this.listaJa('arquivos').forEach(a => { if (/^meu/.test(a.id) && !ids.has(a.id)) this.put('arquivos/' + a.id, null); }); }   // troca os da prévia anterior
+    (window.ARQ_TESTE || []).forEach(({ url, ...a }) => this.put('arquivos/' + a.id, a));
+    (window.JORNAL_TESTE || []).forEach(({ id, ...n }) => { if (!localStorage.getItem('mesa-teste-jornal-' + id)) { this.put('mesa/jornal/noticias/' + id, n); localStorage.setItem('mesa-teste-jornal-' + id, '1'); } });   // só na prévia: os sons que o mestre já usa
     window.addEventListener('storage', e => { if (e.key && e.key.startsWith(this.pre)) this.avisar(e.key.slice(this.pre.length)); });
   },
   usuario() { try { return JSON.parse(sessionStorage.getItem('mesa-teste-usuario') || 'null'); } catch (e) { return null; } },

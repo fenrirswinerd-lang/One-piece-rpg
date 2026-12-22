@@ -82,7 +82,7 @@ ACT['mo-ir'] = async () => { const k = MoUI.k, x = moLer(k); if (!x) return; Mod
 ACT['mo-golpes'] = el => gravarEstado({ golpesOff: el.checked ? APAGAR : true });
 /* o Título na tela saiu de Comando e veio para cá: lá fica só o caminho */
 (() => { const orig = PainelMestre.mesa; PainelMestre.mesa = function (e) { return orig.call(this, e).replace(titPainelHTML(), `<p class="pm-sub">Título na tela</p><p class="nota">Agora fica em <b>Em cena</b>, junto dos outros momentos. <button class="link" data-act="mt-aba" data-a="cena">Abrir Em cena</button></p>`); }; })();
-AVISOS_SOM.push(['don', 'Batida dos nomes e golpes'], ['lacre', 'Lacre quebrando'], ['denden', 'Den Den Mushi tocando'], ['brinde', 'Brinde'], ['continua', 'Continua…'], ['canhao', 'Canhão'], ['sino', 'Sino'], ['moeda', 'Dinheiro']);
+AVISOS_SOM.push(['don', 'Batida dos nomes e golpes'], ['lacre', 'Lacre quebrando'], ['denden', 'Den Den Mushi tocando'], ['brinde', 'Brinde (Kanpai)'], ['caneca', 'Caneca do brinde'], ['continua', 'Continua…'], ['canhao', 'Canhão'], ['sino', 'Sino'], ['moeda', 'Dinheiro']);
 
 if (window.__expor) Object.assign(window, { moLer, moGente, MoUI });
 

@@ -14,7 +14,7 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 ## Novo depois do seu primeiro teste (22/12)
 - **O navio gira.** Navio › O navio › Girar. Arraste, ou use De frente, Três quartos, De lado e Por trás. Tem Lápis e Com cor. *Certo:* é o mesmo navio em todos os lados, com a cauda quadrada e o contorno branco entalhado.
 - **Puxar um brinde.** Na Ana: Mesa, perto dos dados. Ela diz a quê e marca quem entra. *Certo:* aparece um cartão para o mestre, e só depois do "Soltar na tela" o brinde começa. Quem não foi marcado só assiste. O mestre também pode soltar sozinho em Em cena.
-- **Sons seus.** Som › Som dos avisos. Na prévia já estão os que você tem na mesa: Village Harbour no título, Den Den Mushi, recado e canhão. *Certo:* o arquivo com o nome certo vai sozinho para o lugar. Sem som, silêncio. Os feitos por computador ficam desligados.
+- **Sons seus.** Som › Som dos avisos. Na prévia já estão os que você tem na mesa: Village Harbour no título, Den Den Mushi, recado e canhão, mais os do seu pack de edição (Kanpai, Continua…, sino, Haki, golpes). O jornal de Lastro também está lá, já no papel novo. *Certo:* o arquivo com o nome certo vai sozinho para o lugar. Sem som, silêncio. Os feitos por computador ficam desligados.
 - **Tamanho na hora de batizar.** *Certo:* ao escolher, mostra PV, canhões, cômodos e quanta gente pede; ao batizar, a ficha do navio muda junto. Depois: O navio › Tamanho, ou Estaleiro.
 - **O navio de vocês no intervalo**, em pixel art, navegando. *Certo:* só depois do batismo. Antes, aparece o barquinho de sempre.
 - **Ainda não está pronto:** as quatro folhas do GPT (De fora, A proa, O convés e Por dentro) continuam com a cauda em xadrez. O pedido novo está na Leva 11.

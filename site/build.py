@@ -207,8 +207,10 @@ if 'pacote' in sys.argv:   # a prévia em poucos arquivos (o Artifact aceita 256
     # os sons que o mestre já usa na mesa dele: só na prévia (que é dele); nunca no site nem no repositório
     (PAC / 'sons').mkdir(); teste = []
     for i, p in enumerate(sorted((R / 'sons_do_mestre').glob('*.mp3')), 1):
-        cat, nome = p.stem.split('__', 1); shutil.copy(p, PAC / 'sons' / f's{i:02d}.mp3'); teste.append({'id': f'meu{i:02d}', 'nome': nome, 'cat': cat, 'tipo': 'audio/mpeg', 'tam': p.stat().st_size, 'partes': 1, 'dono': 'mestre', 'em': i, 'url': f'sons/s{i:02d}.mp3'})
+        cat, nome = p.stem.split('__', 1); h = hashlib.md5(p.read_bytes()).hexdigest()[:8]; shutil.copy(p, PAC / 'sons' / f'{h}.mp3'); teste.append({'id': f'meu{h}', 'nome': nome, 'cat': cat, 'tipo': 'audio/mpeg', 'tam': p.stat().st_size, 'partes': 1, 'dono': 'mestre', 'em': i, 'url': f'sons/{h}.mp3'})
     with open(PAC / 'dados.js', 'a') as f: f.write('\nwindow.ARQ_TESTE=' + js(teste) + ';')
+    if (R / 'sons_do_mestre/jornal.json').exists():   # a edição que está no ar, para testar o jornal novo com ela
+        with open(PAC / 'dados.js', 'a') as f: f.write('\nwindow.JORNAL_TESTE=' + (R / 'sons_do_mestre/jornal.json').read_text().replace('</', '<\\/') + ';')
     (PAC / 'estilo.css').write_text(css(True))
     for n, c in (('app.js', app), ('catalogo.js', catalogo()), ('livro.js', livro()), ('giro.js', giro), ('girocor.js', girocor), ('dadofis.js', DADOFIS.read_text())):
         (PAC / n).write_text(c)
