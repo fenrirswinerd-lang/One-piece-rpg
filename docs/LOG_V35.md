@@ -60,6 +60,7 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 - Procurar "carta" trazia "cartaz" primeiro.
 - Três telas usavam nomes antigos. Duas anotações ainda falavam da Ope Ope, que ninguém mais usa.
 - O índice do PDF passava para uma segunda página quase vazia.
+- A régua da Batalha naval aparecia gigante no mapa de perto.
 
 ## O que ainda não está pronto
 - **Subir no site de verdade.** Espera o seu ok.

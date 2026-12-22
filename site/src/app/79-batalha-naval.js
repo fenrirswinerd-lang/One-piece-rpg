@@ -163,7 +163,7 @@ function bnMapaSVG(b, mestre) {
     <g class="bn-bussola" transform="translate(${W - 58 * k},${30 * k}) scale(${k})"><circle r="20"/><text y="-23" text-anchor="middle">N</text>
       ${b.corrente.nivel ? `<path d="M0,12 L0,-10 M-5,-4 L0,-12 L5,-4" transform="rotate(${b.corrente.dir})"/>` : '<text y="4" text-anchor="middle">calmo</text>'}
       <text y="33" text-anchor="middle">${b.corrente.nivel ? `corrente ${bnBussola(b.corrente.dir).toLowerCase()}` : 'sem corrente'}</text></g>
-    <g class="bn-regua" transform="translate(${10 * k},${H - 10 * k})"><line x1="0" y1="0" x2="${g}" y2="0"/><text x="${g / 2}" y="${-3 * k}" text-anchor="middle">${g} m</text></g>
+    <g class="bn-regua" transform="translate(${10 * k},${H - 10 * k}) scale(${k})"><line x1="0" y1="0" x2="${(g / k).toFixed(1)}" y2="0"/><text x="${(g / k / 2).toFixed(1)}" y="-5" text-anchor="middle">${g} m</text></g>
     ${mrSVG(b)}${ajuda}${presos}${b.navios.map(n => bnNavioSVG(b, n, n === sel, n === daVez, fs)).join('')}${bnClimaSVG(W, H, g, cena)}${bnEfeitosSVG()}
   </svg>`;
 }
