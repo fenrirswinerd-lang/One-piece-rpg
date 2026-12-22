@@ -19,10 +19,10 @@ const BN_ARMAS = {
   'Lançador de Arpão': { alc: [45, 90], bonus: 5, arpao: true }
 };
 const BN_MUN = { chumbo: 'Bola de Chumbo (3d10)', explosiva: 'Bola Explosiva (3d10 + explosão)', acorrentada: 'Bola Acorrentada (derruba o mastro)', estilhacos: 'Estilhaços (cone, só o convés)' };
-const BN_COLISAO = { Pequeno: '5d10', Médio: '10d10', Grande: '15d10', Enorme: '20d10', Colossal: '30d10' };
+const BN_COLISAO = { Pequeno: '5d10', Médio: '10d10', Grande: '15d10', Enorme: '20d10', Colossal: '30d10', Bote: '3d10', Caravela: '8d10', Brigue: '13d10', Galeão: '18d10', Capitânia: '25d10', Titã: '40d10' };   // os seis últimos são da mesa
 const BN_CORRENTE = [0, 6, 20, 40];   // nós por nível (LJ p. 318)
 const BN_DIRS = [['Norte', 0], ['Nordeste', 45], ['Leste', 90], ['Sudeste', 135], ['Sul', 180], ['Sudoeste', 225], ['Oeste', 270], ['Noroeste', 315]];
-const BN_COMP = { Pequeno: 26, Médio: 44, Grande: 64, Enorme: 90, Colossal: 130 };   // metros no mapa: só visual
+const BN_COMP = { Pequeno: 26, Médio: 44, Grande: 64, Enorme: 90, Colossal: 130, Bote: 16, Caravela: 35, Brigue: 54, Galeão: 76, Capitânia: 110, Titã: 160 };   // metros no mapa: só visual
 const BN_ZOOM = [[300, 'Abordagem', 'navios colados'], [600, 'Canhão', 'alcance normal'], [1200, 'Longo alcance', 'canhão de 750 m']];
 const BN_EVENTOS = [['Evento Inesperado', 'Um dos Encontros Marítimos (maremoto, ciclone, tufão) surge no meio da batalha e atrapalha todos, ajuda o bando ou os inimigos.'],
   ['Tormenta', 'Uma maré turbulenta afasta ou aproxima os navios, ou leva todos para um lugar que complica ainda mais.'],
@@ -82,7 +82,7 @@ function bnPublicar(agora) {
 ACT['bn-publico'] = el => {
   const on = !!el.checked;
   bnMuda(b => { b.publico = on; }, true);
-  if (on) { bnPublicar(true); toast('Os jogadores agora veem a batalha (só de olhar, sem mexer).', { tipo: 'bom', tempo: 6000 }); }
+  if (on) { bnPublicar(true); toast('Os jogadores agora veem a batalha. Eles escolhem o posto e cada um tem um lance.', { tipo: 'bom', tempo: 6000 }); }
   else DB.gravar('mesa/naval', { on: false, s: '', em: Date.now() }).then(() => toast('A aba voltou a ser só sua.')).catch(() => {});
 };
 
@@ -97,7 +97,7 @@ function bnCriar(d) {
 function bnNavioSVG(b, n, sel, vez, fs) {
   const L = (BN_COMP[n.tamanho] || 26) * Math.max(1, Math.pow((b.mapa || 600) / 600, 0.6)), W = L * 0.36, h = L / 2, w = W / 2, morto = n.pv <= 0;
   const casco = `M0,${-h} C${w},${-h * 0.45} ${w},${h * 0.5} ${w * 0.7},${h} L${-w * 0.7},${h} C${-w},${h * 0.5} ${-w},${-h * 0.45} 0,${-h} Z`;
-  const mastros = n.tamanho === 'Pequeno' ? [0] : n.tamanho === 'Médio' ? [-0.18, 0.2] : [-0.25, 0.05, 0.32];
+  const mastros = nvPorte(n.tamanho) === 0 ? [0] : nvPorte(n.tamanho) === 1 ? [-0.18, 0.2] : [-0.25, 0.05, 0.32];
   const f = bnFim(b, n), anda = bnPasso(b, n);
   const spr = bnImg(`navio_${bnSprDe(n)}_${bnSprEstado(n)}`), S = L / 0.94, esteira = bnImg('efx_naval_7');
   const corpo = spr
@@ -114,7 +114,7 @@ function bnNavioSVG(b, n, sel, vez, fs) {
       ${n.ancora ? `<circle class="bn-ancora" cx="0" cy="${h * 0.7}" r="${Math.max(1.6, W * 0.16)}"/>` : ''}
     </g>
     ${bnNavioVivo(n, L)}
-    <text class="bn-rot" y="${(h + fs * 1.1).toFixed(1)}" text-anchor="middle">${esc(n.nome)}${n.ini != null ? ` · ${n.ini}` : ''}</text>
+    <text class="bn-rot" y="${(h + fs * 1.1).toFixed(1)}" text-anchor="middle">${esc(n.nome)}${n.ini != null ? ` · ${n.ini}` : ''}</text>${AT_T[n.atitude] && !morto ? `<text class="bn-rot at-r" y="${(-h - fs * 0.6).toFixed(1)}" text-anchor="middle">${AT_T[n.atitude][1]}</text>` : ''}
   </g>`;
 }
 /* efeitos rápidos (tiro, respingo, explosão, números de dano, faixas): ficam na tela por pouco tempo e não entram no registro */
@@ -162,7 +162,7 @@ function bnMapaSVG(b, mestre) {
       ${b.corrente.nivel ? `<path d="M0,12 L0,-10 M-5,-4 L0,-12 L5,-4" transform="rotate(${b.corrente.dir})"/>` : '<text y="4" text-anchor="middle">calmo</text>'}
       <text y="33" text-anchor="middle">${b.corrente.nivel ? `corrente ${bnBussola(b.corrente.dir).toLowerCase()}` : 'sem corrente'}</text></g>
     <g class="bn-regua" transform="translate(${10 * k},${H - 10 * k})"><line x1="0" y1="0" x2="${g}" y2="0"/><text x="${g / 2}" y="${-3 * k}" text-anchor="middle">${g} m</text></g>
-    ${ajuda}${presos}${b.navios.map(n => bnNavioSVG(b, n, n === sel, n === daVez, fs)).join('')}${bnClimaSVG(W, H, g, cena)}${bnEfeitosSVG()}
+    ${mrSVG(b)}${ajuda}${presos}${b.navios.map(n => bnNavioSVG(b, n, n === sel, n === daVez, fs)).join('')}${bnClimaSVG(W, H, g, cena)}${bnEfeitosSVG()}
   </svg>`;
 }
 
@@ -171,6 +171,7 @@ function bnMira(b, A, T, arma) {
   const W = BN_ARMAS[arma] || null, d = bnDist(A, T), lado = bnLado(A, T);
   if (W && d > W.alc[1]) return { ok: false, lado, d, por: `fora do alcance (${Math.round(d)} m, a arma chega a ${W.alc[1]} m)` };
   if (b.lateral && (!W || !W.arpao) && (lado === 'proa' || lado === 'popa')) return { ok: false, lado, d, por: `o alvo está pela ${lado}, e os canhões ficam nas laterais` };
+  if (mrNoCaminho(b, A, T, 'rocha')) return { ok: false, lado, d, por: 'tem um rochedo no meio do caminho' };
   return { ok: true, lado, d, por: '' };
 }
 
@@ -192,6 +193,7 @@ function bnPainelNavio(b, n) {
       <small>${nos} nós${corr ? ` (${n.vel} do navio ${corr > 0 ? '+' : '−'} ${Math.abs(corr)} da corrente)` : ''}${vmax < n.velMax ? ` · máximo agora ${vmax}, o casco${!n.mastro ? ' e o mastro' : ''} tira${!n.mastro ? 'm' : ''} o resto` : ''}</small>`}</p>
     <p class="bn-nums">CR <b>${n.cr}${bnProt(n) ? '+' + bnProt(n) : ''}</b> · BR <b>${n.br}</b> (cada tiro perde ${n.br} de dano) · ${esc(n.tamanho)} · ${esc(n.madeira)}</p>
 
+    ${atHTML(n)}${n.vant ? '<p class="nota">O próximo tiro tem <b>vantagem</b> (lance).</p>' : ''}
     <div class="bn-passo ${livre || daVez ? '' : 'fora'}">
       <h3><i>1</i> Manobra ${feito('man')}</h3>
       <div class="linha-bts bn-vel">${presets.map(([t, v]) => { const novo = clamp(v, n.vel - 6, n.vel + 6); return `<button class="bt fino ${n.vel === v ? 'on' : ''}" data-act="bn-vel" data-v="${v}" title="${v === novo ? '' : 'O livro deixa mudar no máximo 6 nós por manobra'}">${t}<small>${v === novo ? `${v} nós` : `→ ${novo} nós`}</small></button>`; }).join('')}</div>
@@ -207,7 +209,7 @@ function bnPainelNavio(b, n) {
         <label>Acima de 3 <select id="bn-estr" data-chg="bn-form" data-k="estr"><option value="bomb">Bombardeio (+dano)</option><option value="teste" ${F.estr === 'teste' ? 'selected' : ''}>Tiro de Teste (+3)</option></select></label>
         <label>Jogada <select id="bn-modo"><option value="">Normal</option><option value="vant">Vantagem</option><option value="desv">Desvantagem</option></select></label>
         <button class="bt ruim" data-act="bn-atirar">${ic('navios:canhao', 32)} Atirar</button></div>
-        ${mira ? `<p class="bn-mira-info ${mira.ok ? '' : 'ruim'}">${esc(alvo.nome)} está a <b>${Math.round(mira.d)} m</b>, pela <b>${mira.lado}</b> · CR ${alvo.cr + bnProt(alvo)} · BR ${alvo.br}${mira.ok ? '' : ` · <b>não dá para atirar:</b> ${mira.por}. Vire o navio.`}</p>` : ''}`
+        ${mira ? `<p class="bn-mira-info ${mira.ok ? '' : 'ruim'}">${esc(alvo.nome)} está a <b>${Math.round(mira.d)} m</b>, pela <b>${mira.lado}</b> · CR ${alvo.cr + bnProt(alvo)} · BR ${alvo.br}${mira.ok ? '' : ` · <b>não dá para atirar:</b> ${mira.por}.${/laterais/.test(mira.por) ? ' Vire o navio.' : ''}`}</p>` : ''}`
         : `<p class="nota">${armas.length ? 'Não tem outro navio para mirar.' : 'Este navio não tem arma. Ponha uma em “Ficha do navio”.'}</p>`}
       ${outros.length && n.armas.some(a => a.n === 'Canhão de Energia' && a.q > 0) ? `<div class="linha-bts"><button class="bt ruim fino" data-act="bn-energia">Disparar o Canhão de Energia</button></div>` : ''}
       ${outros.length ? `<div class="linha-bts"><button class="bt fino" data-act="bn-colisao">Jogar o navio em cima do alvo</button>${abBotaoHTML(b, n, alvo)}
@@ -284,6 +286,7 @@ VIEWS.naval = {
             <label>indo para <select data-chg="bn-corr-d">${BN_DIRS.map(([t, g]) => `<option value="${g}" ${b.corrente.dir === g ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
             <span class="bn-so">Ainda longe: <button class="bt fino" data-act="bn-navegar" data-n="1">avançar 1 rodada</button><button class="bt fino" data-act="bn-navegar" data-n="10">avançar 1 minuto</button></span></div>` : ''}
           ${bnMapaSVG(b, mestre)}
+          ${mestre ? mrHTML(b) : ''}
           <p class="nota bn-leg">${mestre ? '<b>Arraste</b> os navios para posicionar. <b>Clique</b> para escolher. O contorno claro à frente mostra onde cada navio estará no fim da rodada. Os círculos são o alcance da arma do navio escolhido; a área clara é onde os canhões dele apontam.' : 'O contorno claro à frente mostra onde cada navio estará no fim da rodada. A seta no alto é a corrente do mar.'}</p>
         </div>
         <aside class="bn-dir">
@@ -292,7 +295,7 @@ VIEWS.naval = {
               <div class="bn-ficha"><label>Nome <input id="bn-n-nome" maxlength="30" placeholder="ex.: Navio da Marinha"></label>
                 <label>Lado <select id="bn-n-lado"><option value="inimigo">Inimigo</option><option value="bando">Bando</option><option value="neutro">Neutro</option></select></label>
                 <label>Aparência <select id="bn-n-spr"><option value="">Automática (inimigo: pirata)</option>${Object.entries(BN_SPR).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
-                <label>Tamanho <select id="bn-n-tam">${Object.keys(TAM_NAVIO).map(t => `<option>${t}</option>`).join('')}</select></label>
+                <label>Tamanho <select id="bn-n-tam">${nvTamOpts('Pequeno')}</select></label>
                 <label>Madeira <select id="bn-n-mad">${Object.keys(MADEIRA).map(t => `<option>${t}</option>`).join('')}</select></label></div>
               <div class="linha-bts"><button class="bt bom fino" data-act="bn-add">Pôr no mapa</button>${b.navios.some(n => n.bando) ? '' : `<button class="bt fino" data-act="bn-add-bando">${ic('mar:navio_pirata', 32)} Pôr o navio do bando</button>`}</div>
               <p class="nota">O tamanho preenche PV, velocidade e canhões; a madeira preenche CR e BR (LJ p. 316 e 320).</p></details>` : ''}</section>
@@ -395,7 +398,7 @@ function bnAndar(b, n) {
   let passo = v * 0.75, nx = n.x + Math.sin(a) * passo, ny = n.y - Math.cos(a) * passo, obs = '';
   if (q && Math.hypot(nx - q.x, ny - q.y) > 90 && Math.hypot(nx - q.x, ny - q.y) > bnDist(n, q)) {
     if (q.ancora || !q.vel) { nx = n.x; ny = n.y; passo = 0; obs = ' (preso pela corrente do arpão: não sai dos 90 m)'; }
-    else { const perde = 2 * (Object.keys(TAM_NAVIO).indexOf(q.tamanho) + 1); passo = Math.max(0, v - perde) * 0.75; nx = n.x + Math.sin(a) * passo; ny = n.y - Math.cos(a) * passo; obs = ` (corrente do arpão: −${perde} nós)`; }
+    else { const perde = 2 * (nvPorte(q.tamanho) + 1); passo = Math.max(0, v - perde) * 0.75; nx = n.x + Math.sin(a) * passo; ny = n.y - Math.cos(a) * passo; obs = ` (corrente do arpão: −${perde} nós)`; }
   }
   n.x = clamp(nx, 0, W); n.y = clamp(ny, 0, H);
   const perto = b.navios.find(o => o !== n && o.pv > 0 && bnDist(n, o) < ((BN_COMP[n.tamanho] || 16) + (BN_COMP[o.tamanho] || 16)) * 0.3);
@@ -411,9 +414,9 @@ ACT['bn-navegar'] = el => { const q = +el.dataset.n; bnMuda(b => { if (!b.navios
 
 ACT['bn-ini'] = () => bnMuda(b => {
   if (!b.navios.length) return toast('Ponha os navios primeiro.');
-  const selId = b.sel; b.navios.forEach(n => { n._d = rnd(20); n.ini = n._d + (n.pre || 0); n.feito = {}; n.protege = 0; });
+  const selId = b.sel; b.navios.forEach(n => { n._d = rnd(20); n.ini = n._d + (n.pre || 0); n.feito = {}; delete n.escora; delete n.vant; n.protege = 0; });
   b.navios.sort((x, y) => y.ini - x.ini || (y.pre || 0) - (x.pre || 0));
-  b.rodada = 1; b.vez = b.navios.findIndex(n => n.pv > 0); b.sel = b.vez >= 0 ? b.navios[b.vez].id : selId;
+  b.lances = {}; b.rodada = 1; b.vez = b.navios.findIndex(n => n.pv > 0); b.sel = b.vez >= 0 ? b.navios[b.vez].id : selId;
   bnLog(b, `Iniciativa (Teste de Presença do capitão): ${b.navios.map(n => `${bnNome(n)} ${n._d}${sg(n.pre || 0)} = <b>${n.ini}</b>`).join(' · ')}. Empate: você decide.`, 'passa');
   if (b.vez >= 0) bnLog(b, `▸ Começa o turno de ${bnNome(b.navios[b.vez])}.`, 'passa');
   b.navios.forEach(n => delete n._d); Som.tocar('dado'); bnFx(b, { k: 'inicio' });
@@ -421,12 +424,13 @@ ACT['bn-ini'] = () => bnMuda(b => {
 ACT['bn-prox'] = () => bnMuda(b => {
   if (b.vez < 0) return; const n = b.navios[b.vez];
   if (n && n.pv > 0 && !(n.feito || {}).mov) { const p = bnAndar(b, n); if (p > 0 || n._obs) bnLog(b, `${bnNome(n)} segue em frente: <b>${bnM(p)} m</b> para o ${bnBussola(n.dir).toLowerCase()}${n._obs || ''}.`); delete n._obs; }
+  mrFimTurno(b, n);
   if (n && n.ancora && n.vel) { n.vel = 0; bnLog(b, `${bnNome(n)} para de vez: âncora no fundo.`); }
   let i = b.vez, voltas = 0;
   const rodAntes = b.rodada;
   do { i++; if (i >= b.navios.length) { i = 0; b.rodada++; } voltas++; } while (b.navios[i].pv <= 0 && voltas <= b.navios.length);
   bnFx(b, b.rodada !== rodAntes ? { k: 'rodada', n: b.rodada } : { k: 'vez' });
-  b.vez = i; const p = b.navios[i]; p.feito = {}; p.protege = 0; b.sel = p.id; BN.alvo = null;
+  b.vez = i; const p = b.navios[i]; p.feito = {}; p.protege = 0; delete p.escora; b.sel = p.id; BN.alvo = null;
   bnLog(b, `▸ Agora é a vez de ${bnNome(p)}.`, 'passa');
 });
 ACT['bn-evento'] = () => bnMuda(b => { const d = rnd(6), e = BN_EVENTOS[d - 1], dur = rnd(6); Som.tocar('dado'); bnFx(b, { k: 'evento', nome: e[0] });
@@ -456,7 +460,8 @@ function bnAtirar(o) {
       bnMarca(b, A, 'cmb');
       return bnLog(b, `${bnNome(A)} dispara <b>estilhaços</b> em ${bnNome(T)} (cone de ${d <= 15 ? 15 : 30} m). Cada criatura no convés faz Salvaguarda de Destreza CD 19: falhou, leva <b>${bnDanoR('6d6')}</b> Perfurante; passou, nada. O navio não leva dano.`);
     }
-    const longe = d > W.alc[0], modo = longe ? (modoPedido === 'vant' ? '' : 'desv') : modoPedido;
+    const longe = d > W.alc[0], nevoa = !!mrNoCaminho(b, A, T, 'neblina'), usaVant = !!A.vant, modo = bnModo(b, A, T, longe, modoPedido);
+    delete A.vant;
     const base = Math.max(A.pre || 0, A.des || 0) + W.bonus + hda, n3 = Math.min(q, 3), extras = Math.max(0, q - 3);
     const bonusTeste = Array(n3).fill(0); if (estr === 'teste') for (let i = 0; i < extras; i++) bonusTeste[i % n3] += 3;
     const dadoBase = W.arpao ? '4d10' : '3d10', danoDe = crit => { const t = bnDanoR(dadoBase, crit); return W.arpao ? t : Math.floor(t * W.mult); };
@@ -484,7 +489,7 @@ function bnAtirar(o) {
     if (prendeu) T.preso = A.id;
     bnMarca(b, A, 'cmb'); Som.tocar('dado');
     const expl = mun === 'explosiva' && acertos.length && !W.arpao ? ` Explosão: quem está a 1,5 m faz Destreza CD 16; falhou, <b>${bnDanoR('3d6')}</b> de Fogo; passou, metade.` : '';
-    bnLog(b, `${bnNome(A)} atira em ${bnNome(T)} com ${q}× ${esc(arma)}${W.arpao ? '' : ' · ' + esc(BN_MUN[mun].split(' (')[0])}, pela ${m.lado} a ${Math.round(d)} m${longe ? ' (além do alcance normal: desvantagem)' : ''}, contra CR ${crT}${hda ? ' · Homem das Armas +3' : ''}.<br>${linhas.join('<br>')}
+    bnLog(b, `${bnNome(A)} atira em ${bnNome(T)} com ${q}× ${esc(arma)}${W.arpao ? '' : ' · ' + esc(BN_MUN[mun].split(' (')[0])}, pela ${m.lado} a ${Math.round(d)} m${longe ? ' (além do alcance normal: desvantagem)' : ''}${nevoa ? ' (neblina no caminho: desvantagem)' : ''}${usaVant ? ' (lance: vantagem)' : ''}, contra CR ${crT}${hda ? ' · Homem das Armas +3' : ''}.<br>${linhas.join('<br>')}
       ${acertos.length ? `<br>Dano no casco: ${acertos.map(v => `${v}−${T.br}`).join(' + ')} = <b>${total}</b>${noPar ? ` (${noPar} nos PV paralelos do reparo)` : ''}. PV de ${esc(T.nome)}: <b>${T.pv}/${T.pvMax}</b> (${estadoNavio(T.pv, T.pvMax).t.toLowerCase()}).` : ''}${mastro ? ` <b>${esc(T.nome)} perdeu o mastro</b>: velocidade máxima pela metade (regra da casa).` : ''}${prendeu ? ` <b>${esc(T.nome)} ficou preso</b> pela corrente, a até 90 m. Para soltar: Força CD 20 ou Salvaguarda de Estrutura CD 17.` : ''}${expl}`, 'tiro');
   });
 }

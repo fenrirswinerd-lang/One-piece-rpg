@@ -127,12 +127,24 @@ const Som2 = {
   faixaSom() { if (App.rota === 'mesa') TelaMesa.som(); },
   /* cada aviso pode ter um som próprio escolhido pelo mestre; sem escolha, o som de sempre */
   evento(nome, padrao) {
-    const id = ((M.estado || {}).sons || {})[nome];
-    if (id && (M.arquivos || []).some(a => a.id === id)) { this.efeito(id); return; }
+    const sons = (M.estado || {}).sons || {}, arq = (M.arquivos || []).find(a => a.id === sons[nome]) || (nome === 'titulo' && !sons.titulo ? this.somDoTitulo() : null);
+    if (arq) { if (nome === 'titulo' || arq.cat === 'trilha') this.trecho(arq.id, nome === 'titulo' ? 9.5 : 6, +sons[nome + '_ini'] || 0); else this.efeito(arq.id); return; }
     if (padrao) Som.tocar(padrao);
   },
+  /* a música do título de episódio: sem escolha do mestre, vale a que já está na mesa com esse nome (Village Harbor = Minato Mura) */
+  somDoTitulo() { const L = (M.arquivos || []).filter(a => (a.cat === 'sfx' || a.cat === 'trilha') && /village|harbou?r|minato[\s_-]*mura/i.test(a.nome || '')); return L.find(a => a.cat === 'sfx') || L[0] || null; },
+  /* toca só um pedaço (o começo, por padrão) e some aos poucos; a trilha da mesa abaixa enquanto isso */
+  async trecho(id, seg, ini) {
+    const u = await Arquivos.url(id); if (!u) return; this.fimTrecho();
+    const a = this.registrar(new Audio(u)), alvo = this.vol.e, r = this.pedaco = { a, sair: false }; a.volume = alvo; if (ini) a.currentTime = ini;
+    if (this.trilha) this.trilha.volume = this.vol.m * 0.2;
+    const fim = () => { clearInterval(r.t); try { a.pause(); } catch (e) { /* já parou */ } if (this.pedaco === r) { this.pedaco = null; if (this.trilha) this.trilha.volume = this.vol.m; } };
+    a.addEventListener('ended', fim); a.play().catch(() => { this.travado = true; this.faixaSom(); fim(); });
+    const t0 = Date.now(); r.t = setInterval(() => { if (!r.sair && (Date.now() - t0) / 1000 >= seg) r.sair = true; if (r.sair) { const v = a.volume - alvo / 14; if (v <= 0.01 || a.paused) fim(); else a.volume = v; } }, 100);
+  },
+  fimTrecho() { if (this.pedaco) this.pedaco.sair = true; },
   /* efeitos são pequenos: baixa todos antes para tocarem na hora */
-  preparar() { (M.arquivos || []).filter(a => a.cat === 'sfx').forEach(a => Arquivos.url(a.id)); }
+  preparar() { const s = ((M.estado || {}).sons || {}).titulo || (this.somDoTitulo() || {}).id; (M.arquivos || []).filter(a => a.cat === 'sfx' || a.id === s).forEach(a => Arquivos.url(a.id)); }
 };
 window.Som2 = Som2;
 Mesa.on(ch => { if (!Mesa.aberta) return; if (ch === 'estado') { Som2.ver(); tempoPassou(); } if (ch === 'arquivos') Som2.preparar(); if (ch === 'rolagens') DadoCentral.ver(); });
@@ -212,7 +224,7 @@ const Avisos = {
     clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), tempo);
   }
 };
-ACT['palco-fechar'] = () => $('#palco').classList.remove('on');
+ACT['palco-fechar'] = () => { $('#palco').classList.remove('on'); Som2.fimTrecho(); };
 
 /* ───── a tela ───── */
 const TelaMesa = {

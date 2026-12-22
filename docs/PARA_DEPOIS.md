@@ -1,5 +1,8 @@
 # Para depois (ideias soltas do Fenrir, nada disso está feito)
 
+- **Aprovar números (21/12):** preços dos 6 tamanhos novos de navio, efeitos do lance e do mar do combate.
+- **Navio do bando:** quando a arte fechar, pôr imagem, tamanho e peças de verdade no Estaleiro.
+
 Só ideias dele. Nada vira regra até ele confirmar.
 
 ## Marujos e funções

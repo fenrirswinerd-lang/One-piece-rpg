@@ -20,7 +20,7 @@ function cineHTML(a) {
   if (Array.isArray(d.verem) && d.verem.length && !d.verem.includes(Eu.uid) && !souMestre()) return;
   p.innerHTML = `<div class="palco-in sem-caixa palco-cine"><button class="palco-x" data-act="palco-fechar" aria-label="Fechar">×</button>${cineHTML(a)}</div>`; p.classList.add('on');
   carregarArquivos(p); Som2.evento(a.tipo, a.tipo === 'chegada' ? 'sino' : 'nivel');
-  clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), d.tempo || CINE_TEMPO);
+  clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), d.tempo || (a.tipo === 'titulo' ? CINE_TEMPO + 1500 : CINE_TEMPO));
 }; })();
 
 /* arte da chegada: imagem enviada (id do arquivo) ou arte do site ("img:nome", ex.: as artes de Casca Branca da Leva 4) */

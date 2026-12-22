@@ -42,7 +42,7 @@ function grBando() {
   const E = typeof nvEfetivo === 'function' ? nvEfetivo() : null, js = M.jogadores || [];
   const fr = typeof frota === 'function' && souMestre() ? frota().filter(x => x.lado === 'bando' && !(typeof frFora === 'function' && frFora(x))).map(x => frNums(x)).filter(Boolean) : [];
   const naus = (n ? [{ tam: n.tamanho, can: nvCanhoes(n) }] : []).concat(fr.map(x => ({ tam: x.m.tamanho, can: x.can || 0 })));
-  const cont = {}; naus.forEach(x => { const i = GR_TAM.indexOf(x.tam); if (i >= 0) cont[i] = (cont[i] || 0) + 1; });
+  const cont = {}; naus.forEach(x => { const i = nvPorte(x.tam); if (i >= 0) cont[i] = (cont[i] || 0) + 1; });
   const tam = Object.keys(cont).map(Number).sort((a, b) => cont[b] - cont[a] || b - a)[0];
   const cap = typeof capitaoOficial === 'function' ? capitaoOficial() : null, jc = cap && cap.tipo === 'jogador' ? cap.j : null;
   const nds = js.map(j => grNdDoNivel(grNivelJ(j)));

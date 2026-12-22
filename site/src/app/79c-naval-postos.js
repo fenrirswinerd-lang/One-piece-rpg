@@ -23,7 +23,7 @@ const bnNoPosto = k => (M.jogadores || []).filter(j => j.posto === k && j.estilo
 const bnNivel = j => num((fichaDe(j) || {}).nivel) || 0;
 const bnPrimeiro = j => String(nomeJ(j)).split(' ')[0];
 /* +CR de quem protege: no navio do bando conta quem está no posto (8º nível ou mais), até +3 */
-function bnProt(n) { const m = n.protege || 0; return n && n.bando ? Math.min(3, Math.max(m, bnNoPosto('proteger').filter(j => bnNivel(j) >= 8).length)) : m; }
+function bnProt(n) { const m = n.protege || 0; return n && n.bando ? Math.min(3, Math.max(m, bnNoPosto('proteger').filter(j => bnNivel(j) >= 8).length)) + (n.escora || 0) : m; }
 function bnHda(A) { return A && A.bando && bnNoPosto('armas').length ? 3 : 0; }
 const bnPedido = () => { const p = (M.naval || {}).pedido; return p && p.id && Date.now() - (p.em || 0) < 180000 ? p : null; };
 const bnJogRola = () => lembrar('bn-jog-rola') !== '0';
@@ -51,7 +51,7 @@ function bnPostoHTML(b) {
   return `<section class="pap bn-posto"><h2>${ic('mesa:tripulacao', 32)} Seu posto no ${esc(nav.nome)}</h2>
     <div class="bn-postos">${BN_POSTOS.map(([k, t, i]) => `<button class="${j.posto === k ? 'on' : ''}" data-act="bn-posto" data-k="${k}">${ic(i, 32)}<span>${t}</span></button>`).join('')}</div>
     ${P ? `<p class="bn-posto-d">${esc(P[3])}</p>${acao}` : '<p class="nota">Escolha onde você está no navio. Dá para trocar a qualquer hora.</p>'}
-    ${bnPostosLista()}</section>`;
+    ${lnJogHTML(b)}${bnPostosLista()}</section>`;
 }
 function bnPostosLista() {
   const L = BN_POSTOS.map(([k, t]) => [t, bnNoPosto(k)]).filter(([, js]) => js.length);
@@ -64,6 +64,7 @@ function bnTripHTML(b) {
   const man = (M.jogadores || []).filter(j => j.manobra && j.posto === 'leme' && Date.now() - j.manobra.em < 600000), lista = bnPostosLista(), prot = bnProt(nav), hda = bnHda(nav);
   return `<section class="pap bn-trip"><h2>${ic('mesa:tripulacao', 32)} Tripulação a postos</h2>
     ${lista || `<p class="nota">Ninguém escolheu posto ainda. ${b.publico ? 'Os jogadores escolhem na aba Batalha naval deles.' : 'Ligue “Mostrar esta aba para os jogadores”: aí eles escolhem o posto e agem.'}</p>`}
+    ${lnMestreHTML(b)}
     ${prot || hda ? `<p class="bn-trip-b">${prot ? `Protegendo: <b>+${prot} na CR</b>. ` : ''}${hda ? 'Homem das Armas: <b>+3 nos tiros</b>.' : ''}</p>` : ''}
     ${BN.pend ? `<p class="bn-trip-p">${ic('navios:canhao', 32)} <b>Fogo!</b> Esperando os artilheiros rolarem. <button class="bt fino" data-act="bn-pend-site">Rolar pelo site</button></p>` : ''}
     ${man.map(j => `<p class="bn-trip-p">${fotoJ(j, 24)} <b>${esc(bnPrimeiro(j))}</b> (leme) pede: <b>${BN_MANOBRAS[j.manobra.k] || ''}</b> <button class="bt bom fino" data-act="bn-ped-fazer" data-uid="${esc(j.uid)}">Fazer</button><button class="bt-ic mini" data-act="bn-ped-nao" data-uid="${esc(j.uid)}" title="Recusar">✕</button></p>`).join('')}
@@ -78,7 +79,7 @@ function bnPedirTiro(o) {
   const T = bnNav(b, o.alvo), W = BN_ARMAS[o.arma]; if (!T || !W || o.mun === 'estilhacos') return false;
   const m = bnMira(b, A, T, o.arma), tem = (A.armas.find(a => a.n === o.arma) || {}).q || 0;
   if (!m.ok || !tem || A.pv <= 0 || (b.vez >= 0 && (A.feito || {}).cmb)) return false;   // o caminho normal dá o aviso certo
-  const n = Math.min(o.qtd, tem, 3), longe = m.d > W.alc[0], modo = longe ? (o.modo === 'vant' ? '' : 'desv') : o.modo, id = novoId();
+  const n = Math.min(o.qtd, tem, 3), longe = m.d > W.alc[0], modo = bnModo(b, A, T, longe, o.modo), id = novoId();
   BN.pend = { id, o }; DB.gravar('mesa/naval', { pedido: { id, n, modo, em: Date.now(), txt: `${n} tiro${n > 1 ? 's' : ''} em ${T.nome}` } }).catch(() => {});
   toast(`${ic('navios:canhao', 32)} <b>Fogo!</b> ${art.map(j => esc(bnPrimeiro(j))).join(', ')} rola${art.length > 1 ? 'm' : ''} o tiro.`, { tempo: 5000 }); App.render(); return true;
 }
@@ -95,7 +96,7 @@ ACT['bn-puxar'] = () => { const nav = bnBando(bn()); if (!nav) return; const cap
   if (des == null && pre == null && von == null) return toast('Não achei capitão com ficha nem artilheiro a postos. Defina o capitão em Tripulação ou peça aos jogadores que escolham o posto.', { tempo: 7000 });
   bnMuda(b => { const n = bnBando(b); if (des != null) n.des = des; if (pre != null) n.pre = pre; if (von != null) n.von = von;
     bnLog(b, `${bnNome(n)}: números da tripulação. ${pre != null ? `Presença do capitão ${sg(pre)}. ` : ''}${des != null ? `Melhor Destreza dos artilheiros ${sg(des)}. ` : ''}${von != null ? `Vontade ${sg(von)}.` : ''}`, 'passa'); }); };
-ACT['bn-reparo'] = () => { const nav = bnBando(bn()); if (!nav) return; const aj = Math.max(0, bnNoPosto('reparo').length - 1), precisa = 1 + Math.max(0, NV_ORD.indexOf(nav.tamanho)), max = aj >= precisa, v = max ? 350 : rolar('30d10').total + 50;
+ACT['bn-reparo'] = () => { const nav = bnBando(bn()); if (!nav) return; const aj = Math.max(0, bnNoPosto('reparo').length - 1), precisa = 1 + Math.max(0, nvPorte(nav.tamanho)), max = aj >= precisa, v = max ? 350 : rolar('30d10').total + 50;
   confirmar(`Reparo Emergencial no <b>${esc(nav.nome)}</b>: <b>${v} PV paralelos</b>${max ? ` (o máximo: ${aj} ajudante${aj > 1 ? 's' : ''} de emergência)` : ` (30d10 + 50; para o máximo faltam ajudantes: ${aj} de ${precisa})`}.<br>Eles apanham antes do PV normal. Um reparo novo troca o antigo.`,
     () => bnMuda(b => { const n = bnBando(b); n.par = v; bnLog(b, `${bnNome(n)} recebe um <b>Reparo Emergencial</b>: +${v} PV paralelos${max ? ' (máximo, com ajudantes)' : ''}.`, 'passa'); }), { ok: 'Aplicar' }); };
 /* chegou rolagem de artilheiro ou pedido de manobra */
@@ -125,6 +126,7 @@ ACT['bn-auto'] = () => {
   let b = bn(), A = bnSel(b); if (!A || A.pv <= 0) return; if (A.lado === 'neutro') return toast('Navio neutro não escolhe inimigo. Mude o lado na ficha do navio.');
   const ini = b.navios.filter(x => x !== A && x.pv > 0 && x.lado !== A.lado && x.lado !== 'neutro').sort((x, y) => bnDist(A, x) - bnDist(A, y)), T = ini[0];
   if (!T) return toast('Não tem inimigo no mapa para este navio.');
+  if (atAuto(b, A, T)) return;
   const armas = A.armas.filter(a => a.q > 0 && BN_ARMAS[a.n]).sort((x, y) => BN_ARMAS[y.n].alc[1] - BN_ARMAS[x.n].alc[1]), mira = () => armas.find(a => bnMira(bn(), bnSel(bn()), bnNav(bn(), T.id), a.n).ok);
   const livre = b.vez < 0, feito = A.feito || {};
   if (!mira() && (livre || !feito.man)) {

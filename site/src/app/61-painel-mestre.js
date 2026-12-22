@@ -67,10 +67,12 @@ const PainelMestre = {
 `;
   },
   sonsAvisos(e) {
-    const L = arqs('sfx');
-    return `<p class="nota">Escolha um efeito seu para cada coisa que acontece na mesa. Sem escolha, toca o som padrão do site.</p>
+    const L = arqs('sfx'), T = arqs('trilha'), S = e.sons || {}, auto = Som2.somDoTitulo(), op = (l, k) => l.map(a => `<option value="${a.id}" ${S[k] === a.id ? 'selected' : ''}>${esc(a.nome)}</option>`).join('');
+    return `<p class="nota">Escolha um som seu para cada coisa que acontece na mesa: efeito ou trilha. Da trilha, toca só o começo. Sem escolha, toca o som padrão do site.</p>
       <ul class="pm-sons">${AVISOS_SOM.map(([k, t]) => `<li><span>${esc(t)}</span><select data-chg="pm-som" data-k="${k}">
-        <option value="">Som padrão</option>${L.map(a => `<option value="${a.id}" ${((e.sons || {})[k] === a.id) ? 'selected' : ''}>${esc(a.nome)}</option>`).join('')}</select></li>`).join('')}</ul>`;
+        <option value="">${k === 'titulo' && auto ? `Automático: ${esc(auto.nome)}` : 'Som padrão'}</option>${L.length ? `<optgroup label="Efeitos">${op(L, k)}</optgroup>` : ''}${T.length ? `<optgroup label="Trilhas (só o começo)">${op(T, k)}</optgroup>` : ''}</select>${k === 'titulo' && (S.titulo || auto) ? `
+        <span class="pm-som-x"><label>começar em <input type="number" min="0" max="600" step="0.5" value="${+S.titulo_ini || 0}" data-chg="pm-som" data-k="titulo_ini" aria-label="Segundo em que a música do título começa"> s</label><button class="bt fino" data-act="pm-som-ouvir" data-k="titulo">Ouvir só aqui</button></span>` : ''}</li>`).join('')}</ul>
+      ${S.titulo || auto ? '' : '<p class="nota"><b>Título de episódio:</b> envie o começo de “Village Harbor” (Minato Mura) em Efeitos ou em Trilha. Com esse nome no arquivo, o site já usa sozinho no Título na tela.</p>'}`;
   },
   tempo(e) {
     const r = Relogio.agora();
@@ -169,4 +171,5 @@ function escolherIcone(folhas, cb) {
 ACT['ic-folha'] = el => { $$('#modal .chip').forEach(c => c.classList.toggle('on', c === el)); $('#ic-area').innerHTML = escolherIcone.grade(el.dataset.f); };
 ACT['ic-esc'] = el => { Modal.fechar(); if (escolherIcone.cb) escolherIcone.cb(el.dataset.r); };
 
-ACT['pm-som'] = el => gravarEstado({ sons: { [el.dataset.k]: el.value || APAGAR } });
+ACT['pm-som'] = el => gravarEstado({ sons: { [el.dataset.k]: el.dataset.k === 'titulo_ini' ? Math.max(0, +el.value || 0) || APAGAR : el.value || APAGAR } });
+ACT['pm-som-ouvir'] = el => { Som.gesto = true; Som2.evento(el.dataset.k, 'nivel'); };

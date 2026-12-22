@@ -52,7 +52,7 @@ VIEWS.navio = {
         <div class="nv-img">${n.img ? iconeHTML(n.img, 160) : ic('mar:navio_pirata', 128)}${pode ? `<div class="linha-bts"><button class="bt fino" data-act="nv-img">Ícone</button><button class="bt fino" data-act="nv-img-up">Enviar arte</button></div>` : ''}</div>
         <div class="nv-id">${pode ? `<input class="nv-nome" value="${esc(n.nome)}" data-chg="nv-campo" data-k="nome" data-t="texto" aria-label="Nome do navio">` : `<h2>${esc(n.nome)}</h2>`}
           <p class="nv-tags"><span class="tag">${esc(n.tamanho)}</span><span class="tag">${esc(n.madeira)}</span><span class="tag ${st.cls}">${st.t}</span>${jolly ? `<span class="nv-jolly">${iconeHTML(jolly, 32)}</span>` : ''}</p>
-          ${pode ? `<div class="linha-bts"><label class="campo-inline">Tamanho <select data-chg="nv-tam">${Object.keys(TAM_NAVIO).map(t => `<option ${t === n.tamanho ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+          ${pode ? `<div class="linha-bts"><label class="campo-inline">Tamanho <select data-chg="nv-tam">${nvTamOpts(n.tamanho)}</select></label>
             <label class="campo-inline">Madeira <select data-chg="nv-mad">${Object.keys(MADEIRA).map(t => `<option ${t === n.madeira ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
             <p class="nota">Trocar o tamanho preenche PV, velocidade e canhões pela tabela do livro (LJ p. 320). Trocar a madeira preenche CR e BR (LJ p. 316). Depois dá para ajustar à mão.</p>` : ''}
         </div></section>

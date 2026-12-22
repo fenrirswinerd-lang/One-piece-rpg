@@ -6,7 +6,7 @@
    MISSÃO (regra da casa, não é do livro): um navio do bando sai por alguns dias e volta com Berries para o Banco do bando.
    O mestre escolhe a rota (calma, arriscada, perigosa) e os dias. Na volta, um d20 diz se deu certo. O mestre pode trocar o valor antes de guardar. */
 const FR_RISCO = { calma: { n: 'Rota calma', mult: 1, ruim: 1, dano: 0.1 }, arriscada: { n: 'Rota arriscada', mult: 2, ruim: 5, dano: 0.25 }, perigosa: { n: 'Rota perigosa', mult: 4, ruim: 9, dano: 0.5 } };
-const FR_TAXA = { Pequeno: 30000, 'Médio': 60000, Grande: 120000, Enorme: 200000, Colossal: 300000 };   // Berries por dia de missão, na rota calma
+const FR_TAXA = { Pequeno: 30000, 'Médio': 60000, Grande: 120000, Enorme: 200000, Colossal: 300000, Bote: 15000, Caravela: 45000, Brigue: 90000, 'Galeão': 160000, 'Capitânia': 250000, 'Titã': 450000 };   // Berries por dia de missão, na rota calma
 const FR_VOLTA = {
   bom: ['Viagem sem novidade.', 'Voltou com o porão cheio.', 'Fez o serviço e voltou no prazo.', 'Mar tranquilo na ida e na volta.'],
   otimo: ['Achou um comprador generoso.', 'Voltou com mais do que foi buscar.', 'Deu tudo certo, e ainda sobrou.', 'O nome do bando abriu portas.'],

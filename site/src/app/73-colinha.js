@@ -28,6 +28,8 @@ VIEWS.colinha = {
         <div class="linha-bts"><button class="bt" data-rota="barra">${ic('poderes:subir_nivel', 32)} Barra de Bônus</button><button class="bt" data-rota="encontro">${ic('mesa:d20', 32)} Montar encontro</button><button class="bt" data-rota="recompensas">${ic('trip:manchetes', 32)} Recompensa e renome</button></div>
       </article>
 
+      ${homebrewHTML()}
+
       ${ndTabelaHTML()}
 
       <article class="pap col-bloco">

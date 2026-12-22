@@ -13,6 +13,13 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 - [novo] **Para lembrar**: os feitos dos marujos aparecem um de cada vez.
 - [ajuste] A aba ficou mais limpa: quadro vazio some e as funções do navio ficam recolhidas.
 
+**🚢 Navio e batalha no mar**
+- [novo] **Mais tamanhos de navio**: Bote, Caravela, Brigue, Galeão, Capitânia e Titã entram entre os do livro. Em **Navio › Comparar tamanhos** dá para ver quanta gente cada um pede.
+- [novo] **O navio pode crescer**: o bando amplia o que já tem, sem trocar de navio. Nome, cômodos e história continuam.
+- [novo] **Seu lance**: uma vez por batalha naval, escreva uma frase do que o seu personagem faz. O mestre lê e narra.
+- [novo] **O mar entra na briga**: rochedo tapa o tiro, neblina atrapalha a mira e redemoinho puxa o navio.
+- [novo] O inimigo com o casco pela metade pode **fugir** ou **se render**.
+
 **🎭 Na tela de todos**
 - [novo] **Efeitos de cena**: a tela pode **tremer**, sentir o **Haki do Rei**, levar uma **rajada** de vento, dar um **clarão**, mostrar uma **palavra gigante** ou **escurecer**. Não curtiu? Desligue só no seu aparelho: Mesa › janela **Música** › ⚙ Ajustes deste aparelho › **Efeitos na tela**.
 - [novo] **O tempo passa**: quando as horas correm, o céu e o mar mudam na frente de vocês.
