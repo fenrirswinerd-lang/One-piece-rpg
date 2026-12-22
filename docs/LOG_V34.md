@@ -1,35 +1,69 @@
-# Log: Versão 34 (a mesa ganhou voz)
+# Log geral: versão 34 (a mesa ganhou voz)
 
-**Não precisa mexer nas regras do Firebase.** Tudo novo grava onde já gravava: o mestre em `mesa/estado` e o jogador no próprio documento. Suba o zip e aperte Ctrl+F5.
+Tudo o que mudou desde a v33, que é a que está no ar. **Nada foi publicado.** A versão com fotos e botões de marcar está na página "Log geral da v34" (link no chat do site).
 
-Feito junto com o GPT pelo Obsidian: as cenas de Casca Branca (Leva 4) e os fundos do Teste de Guerra (Leva 5) são dele. O Codex revisou o código; as correções que ele apontou já estão feitas.
+**Não precisa mexer nas regras do Firebase.** Tudo novo grava onde já gravava. Para publicar: suba o zip no Netlify e aperte Ctrl+F5.
 
-## O que mudou
-1. **Em cena** (Painel do mestre › aba nova **Em cena**): efeitos, escuridão, palavra na tela e pedir teste. **A fala de NPC na tela saiu (21/12):** quem dá voz aos NPCs é você, narrando.
-2. **Efeitos de tela** (mesma aba): **Tremor** (a tela treme, sem rachadura), **Haki do Rei**, **Clarão**, **Palavra** (DON!, BOOM, o que você digitar) e **Escuridão** (liga e desliga). Cada pessoa pode desligar no próprio aparelho.
-3. **Cenário e clima no Quadro** (Quadro › Cenário): 50 cenários do site (Casca Branca, no mar, no navio, em terra, oficinas) ou uma imagem sua, com o clima de agora (chuva, tempestade, neve, neblina, hora do dia).
-4. **Pedir teste** (Em cena, embaixo): escolha perícia, salvaguarda ou atributo, CD (mostrar ou não), em grupo, secreto e quem rola. O jogador recebe um cartão com o bônus da ficha e rola ou digita o dado físico. A tabela mostra bônus, passiva (10 + bônus, LJ p. 260) e o resultado. Em grupo: passa se pelo menos metade passar (LJ p. 261).
-5. **Enquanto você estava fora**: quem sai da aba por mais de 1 minuto vê, ao voltar, um resumo (efeitos, cenário, rolagens, quanto o relógio andou).
-6. **Teste de Guerra** (Painel do mestre › Comando › Teste de Guerra; tabelas no Escudo › Batalha naval): a conta do livro (LJ p. 301–305) para batalha grande sem os jogadores lutarem direto. Forças prontas do livro (Vila até Yonkou) e **O bando** puxado do navio, do efetivo e do capitão. Rola 3d20 de cada lado, mostra para você e só vai para a tela de todos quando você toca em **Mostrar para a mesa**. Não mexe no efetivo nem na abordagem.
-7. **Subiu de nível**: quando o jogador atualiza a ficha e o nível subiu, aparece um cartão para ele com o que ganha e o que pode escolher: o que o estilo dá naquele nível, Técnicas (com a do livro para ler ali), Akuma no Mi, Dado de Vida, PP, Proficiência, Pontos de Treinamento. **Ler tudo** abre o texto do livro ali mesmo. Na aba **Ficha** tem o botão para ver qualquer nível. No Grupo, o seu aviso "subiu de nível" abre o mesmo guia. **Não muda nada na ficha.**
-8. **Chegada na ilha** aceita as artes do site (Mundo › arte da chegada › Artes do site), além da imagem enviada.
-9. **Registrar vitória** (Encontro): a confirmação agora lista **quem entra** no XP. Quem não lutou, desmarque em "Quem está neste encontro" (regra da mesa: XP só de quem participou).
-10. **Update log**: Versão 34 · "A mesa ganhou voz", para o jogador, sem spoiler (Casca Branca não aparece no texto).
+Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na outra como Ana.
 
-## Como testar
-- **Efeitos:** toque em cada um. **Certo:** Tremor treme sem rachar; Haki do Rei faz a onda escura com raios; Clarão pisca branco; Palavra mostra o que está no campo. Na Mesa › janela Música › ⚙ Ajustes deste aparelho, desmarque **Efeitos na tela**: aquele aparelho para de ver.
-- **Cenário:** Quadro › Cenário › Casca Branca › Pé da grande escadaria, e ponha chuva no tempo. **Certo:** o jogador vê a cena com a chuva por cima e o nome embaixo.
-- **Pedir teste:** Em cena › Pedir teste › Percepção, CD 12, em grupo › Pedir. **Certo:** cada jogador vê o cartão com o bônus dele; a tabela enche; a linha de grupo diz se passou (metade ou mais).
-- **Teste de Guerra:** Comando › Teste de Guerra › lado B: Quartel da Marinha (Blues) › Rolar › Mostrar para a mesa. **Certo:** a conta dá +12 para o Quartel (muro +5, combatentes +3, comandante +2, ND médio +1, canhões +1); a faixa aparece para todos com os dados, o resultado e o fundo do GPT (mar se alguém tem navio, muralha se não). Se você mudar algo depois de rolar, ele pede para rolar de novo.
-- **Subiu de nível:** peça para um jogador subir 1 nível na ficha do Docs e tocar em Atualizar ficha. **Certo:** aparece o cartão "Você subiu para o nível X!" uma vez só; o guia mostra o que o estilo dele dá naquele nível. Na Ficha, "O que vem no X+1" mostra o próximo.
+## Se só der para testar cinco
+1. Tripulação (o bando no convés). 2. Tecla H (Como eu faço…). 3. Jornal, com a foto que deu problema. 4. Fechar o arco. 5. A planilha dentro do site (só com a sua conta).
+
+## Tripulação e navio
+- **O bando no convés.** Todo mundo de pé, com a vida embaixo do nome. *Teste:* libere Tripulação, abra nas duas abas e tire vida da Ana até zero. *Certo:* a barra muda na hora, sem piscar; número só para a dona e para você; quem cai fica cinza e enfaixado; o capitão ganha o chapéu.
+- **Uma lembrança por vez.** Os feitos dos marujos e o último motivo da moral, com setas.
+- **Menos quadro vazio.** O jogador só vê o texto que você escreveu. Funções e efetivo ficam recolhidas para ele.
+- **Quem responde pela função.** Onde só tem número, escreva um nome. *Certo:* o jogador vê "responde: Fulano".
+- **Cozinha (LJ p. 300 e 312).** Dois cozinheiros de profissão alimentam 100. Se o navio por peças não tem o cômodo, aparecem juntos "Equipe suficiente" e "Falta o cômodo Cozinha".
+
+## Enquanto você narra (Mesa › Painel do mestre)
+- **Efeitos** (Em cena): Tremor, Haki do Rei, Clarão, Rajada, Escuridão. *Certo:* todos veem e some sozinho; quem desmarcou "Efeitos na tela" não vê.
+- **Cenas curtas** (Em cena): Palavra, Passou o tempo, Log Pose, Vivre Card andando ou queimando. *Certo:* em Tempo › +1 dia, o céu corre com "No dia seguinte".
+- **Foco:** clique no alvo do canto do Quadro e depois no lugar. Clique de novo para tirar.
+- **Cenário e clima** (Quadro › Cenário): 50 cenários ou uma imagem sua, com chuva, neve, neblina e hora do dia.
+- **Pedir teste** (Em cena): cartão para o jogador com o bônus da ficha; em grupo passa com metade ou mais (LJ p. 261).
+- **Começar uma sessão:** clique no título do topo. Diário e topo mudam juntos. Tem caixinha para mostrar o nome na tela de todos.
+- **Teste de Guerra** (Comando; LJ p. 301–305): *Teste:* lado B Quartel da Marinha (Blues). *Certo:* +12 para o Quartel; só aparece para todos quando você manda.
+- **A tela não come mais o seu texto.** Antes, cada mudança de vida de um jogador refazia a sua aba e apagava o que você digitava. *Teste:* escreva no Diário enquanto a Ana perde vida. *Certo:* texto e cursor ficam.
+- **Chegada na ilha** aceita as artes do site.
+
+## Seu guia
+- **Como eu faço… (tecla H):** 26 receitas de até três passos, com busca. "Me mostra onde" abre a aba e aponta o botão. O mapa das abas ficou embaixo, na mesma página.
+
+## Jornal
+- A página se ajeita à foto e ao texto: foto em cima, embaixo, do lado, sem foto ou jornal dobrado. Prévia ao vivo, dá para corrigir depois, edições antigas guardadas. A News Coo passa e o jornal cai na tela. *Teste:* uma foto deitada e uma em pé. *Certo:* nunca espreme.
+
+## XP e nível
+- **XP em três perguntas** (Barra de Bônus e Colinha), com a conta do seu grupo.
+- **Registrar XP à mão** pergunta quem lutou. Trocar o nome do arco não perde mais XP.
+- **Fechar o arco:** mostra na tela de todos quem subiu; cada jogador fica com um cartão até olhar.
+- **O que falta anotar:** o guia do nível diz aba e célula da planilha, com ✓ no que já foi feito. A Ficha mostra o que mudou desde a última leitura.
+- **Planilha dentro do site:** botão "Abrir a planilha aqui". Se vier em branco, "Abrir numa janela ao lado".
+- **PDF da Akuma no Mi:** o jogador envia uma vez; a Técnica do nível aparece no guia. Só ele e você leem.
+
+## Para os jogadores
+- **Três modos de verdade.** Timão: a conta é da pessoa. Log Pose: pergunta quando uma condição mexe na rolagem. Engrenagem: aplica sozinho e lembra condição, exaustão, peso e descanso. PV baixo avisa em um quarto da vida.
+- **Ataque e dano pela ficha** em "Rolar pela ficha".
+- **Enquanto você esteve fora:** resumo para quem volta depois de um minuto.
+- **Loja:** Timão e Log Pose confirmam na própria linha; Engrenagem compra na hora.
+
+## Bugs que saíram
+O 7 parecia 1 e o 5 parecia S nos botões; "ficha" parecia "Acha". Índice do Escudo sumia. "Nova sessão" não mudava o topo. Renomear o arco apagava XP. XP à mão dividia por todos. Vantagem com desvantagem não se anulavam (LJ p. 258). Log Pose não confirmava compra. Extrato sem o valor das compras. Avisos de PV baixo, peso e descanso não existiam. Janela comprida abria no fim. Menu do jogador cortado no notebook. CD escondida ia para o banco. Resumo de quem volta mostrava teste alheio. Campos sem borda e letra apagada no tema noite.
 
 ## Não está pronto
-- **"Muito próximo" no Teste de Guerra:** o livro não dá número. O site usa **até 10%** e o GPT concordou. Se quiser outro, me fala.
-- **Pedido secreto e CD escondida** (revisão do Codex): a CD escondida agora fica só no seu aparelho, não vai para o banco. O resultado de um teste secreto não aparece no registro de dados, mas fica no documento do jogador; o site não promete sigilo total.
-- **Guia de nível:** os resumos saem do texto do PDF. Pode ter um ou outro texto cortado estranho ou um nível sem item quando o livro escreve diferente. Os 5 estilos exclusivos 2.1 não têm página do livro (o texto vem do catálogo). Multiestilo: o guia supõe que os próximos níveis vão no estilo que está selecionado.
-- **Akuma no Mi no guia:** usa a Categoria e o Tipo de Usuário da ficha. Se estiverem vazios, mostra a regra de Logia/Paramecia simples.
-- **O Oco (cena secreta)** ficou **fora** do site e da prévia, para nenhum jogador achar. Quando for usar, suba pelo Quadro › Enviar imagens (o arquivo está na pasta do GPT no Obsidian).
-- **Efeito com a cara do personagem** (a Amy clica na rolagem dela e aparece tinta e arte na tela): anotado em PARA_DEPOIS, não feito.
-- **Leva 5 do GPT:** entregue. Os fundos de guerra já estão no site. Log Pose, Vivre Card, News Coo e o jornal aberto ficam para o próximo bloco.
-- **Na prévia** (o link do Claude): o "Ler tudo" do guia de nível não mostra o texto do livro (o livro não cabe na prévia; no site ele aparece) e botões de baixar arquivo não funcionam.
-- Nunca testado com Firebase de verdade (só no modo de teste, com 2 a 3 pessoas).
+- **Navio no Estaleiro:** espera o desenho fechar.
+- **Convés da Tripulação:** sempre de noite e com a bandeira do Chapéu de Palha. Quando o navio fechar, o GPT desenha o convés de vocês.
+- **Banco real:** tudo foi testado no modo de teste, com até 5 pessoas.
+- **Planilha dentro do site:** nunca testada com uma conta do Google.
+- **Prévia:** "Ler tudo" não abre o texto do livro (não cabe) e baixar arquivo não funciona. No site funciona.
+- **Guia de nível:** textos saem do PDF; pode ter corte estranho. Multiestilo supõe o estilo que está selecionado.
+- **PDF de Zoan:** gasta Pontos, então nem tudo cai num nível.
+- **Efeito com a cara da Amy:** anotado para depois.
+- **O Oco** ficou fora do site e da prévia. Quando for usar, suba a imagem na hora.
+- **Escrever na planilha pelo site:** daria, mas pede configurar o Google e uma tela de permissão.
+
+## Preciso do Fenrir
+1. Navio com ou sem o pau na frente (o Claude vota sem; molde e prompt na Leva 7).
+2. "Muito próximo" no Teste de Guerra: 10% serve?
+3. "PV baixo" em um quarto da vida serve?
+4. Depois do teste, dizer se pode juntar na `main` e publicar.

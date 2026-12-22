@@ -23,3 +23,7 @@ Só ideias dele. Nada vira regra até ele confirmar.
 ## Efeitos na tela (21/12/2026)
 - Regra que ele passou: efeito de tela vale se serve para qualquer cena (tremor, clarão, palavra, escuridão) ou se aparece várias vezes na obra (Haki do Rei, que vários personagens usam). Efeito de um personagem só (a rachadura do Barba Branca) não entra.
 - **Efeito com a cara do personagem, para depois:** por exemplo, a Amy clica num dado/rolagem específico, já com o nome dela, e aparecem efeitos de tinta e arte na tela de todos. Ainda sem forma.
+
+## Depois que o navio fechar (21/12/2026)
+- Convés do bando na aba Tripulação: trocar a cena de hoje (de noite, com a bandeira do Chapéu de Palha) pelo convés do navio deles, de dia e de noite.
+- Montar o navio no Estaleiro com casco, mastros e cômodos. Usar "trocar o tamanho" quando ele crescer: guarda nome, banco, tripulação e peças.
