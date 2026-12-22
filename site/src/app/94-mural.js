@@ -5,12 +5,12 @@
 const alcunhaJ = j => { if (!j) return ''; const a = ((M.estado || {}).alcunhas || {})[j.uid]; if (a != null) return a; const f = fichaDe(j); return (f && f.alcunha) || ''; };
 const comAspas = a => a ? `“${String(a).replace(/^["“”']+|["“”']+$/g, '')}”` : '';
 /* um cartaz completo com a arte (foto, alcunha, nome, valor). foto = HTML já pronto */
-function cartazHTML({ foto, nome, alcunha, valor, novo }, cls = '') {
-  return `<figure class="cz-mural ${cls}">
+function cartazHTML({ foto, nome, alcunha, valor, novo, antigo }, cls = '') {
+  return `<figure class="cz-mural ${antigo ? 'antigo' : ''} ${cls}">
     <div class="cz-foto">${foto}</div><img class="cz-arte" src="${img('cartaz_base')}" alt="">
     ${alcunha ? `<span class="cz-alc" style="--n:${czLen(comAspas(alcunha))}">${esc(comAspas(alcunha))}</span>` : ''}
     <figcaption class="cz-nome" style="--n:${czLen(nome)}">${esc(nome || '?')}</figcaption><p class="cz-valor">${valor ? fmt(valor) : '—'}</p>
-    ${novo ? '<span class="cz-novo">novo</span>' : ''}</figure>`;
+    ${antigo ? '<i class="cz-gasto" aria-hidden="true"></i>' : novo ? '<span class="cz-novo">novo</span>' : ''}</figure>`;
 }
 const muralDe = () => (Array.isArray((M.estado || {}).mural) ? M.estado.mural : []);
 const gravarMural = l => gravarEstado({ mural: l.map(x => { const o = {}; Object.entries(x).forEach(([k, v]) => { if (v !== undefined && v !== null && v !== '') o[k] = v; }); return o; }) });
@@ -31,7 +31,7 @@ VIEWS.mural = {
     const m = souMestre(), l = muralDe().filter(x => m || !x.oculto).sort((a, b) => (num(b.valor) || 0) - (num(a.valor) || 0));
     const bando = l.filter(x => x.uid), outros = l.filter(x => !x.uid);
     const quadro = (lista) => `<div class="mural-quadro">${lista.map((x, i) => `<div class="mural-item ${x.oculto ? 'oculto' : ''}" style="--rot:${[-2.5, 1.8, -1, 2.6, -1.8, 1][i % 6]}deg;--atraso:${Math.min(i, 10) * 0.08}s">
-        <span class="prego ${x.uid ? 'tachinha' : ''}" aria-hidden="true"></span>${cartazHTML({ foto: fotoMural(x), nome: x.nome, alcunha: x.alcunha, valor: num(x.valor), novo: ehNovo(x) })}
+        <span class="prego ${x.uid ? 'tachinha' : ''}" aria-hidden="true"></span>${cartazHTML({ foto: fotoMural(x), nome: x.nome, alcunha: x.alcunha, valor: num(x.valor), novo: ehNovo(x), antigo: x.antigo })}
         ${m ? `<div class="mural-ctl"><button class="bt fino" data-act="mu-editar" data-id="${esc(x.id)}">Editar</button><button class="bt fino" data-act="mu-ver" data-id="${esc(x.id)}">${x.oculto ? 'Mostrar' : 'Esconder'}</button><button class="bt-ic mini" data-act="mu-tirar" data-id="${esc(x.id)}" aria-label="Tirar ${esc(x.nome)} do mural">×</button></div>` : ''}</div>`).join('')}</div>`;
     return `<div class="mural-v">
       <header class="quadro-cab"><span class="tabua"><span>${ic('modos:cartaz', 32)} Mural de procurados</span></span>
@@ -44,7 +44,7 @@ VIEWS.mural = {
         <div class="mu-form"><label>Nome <input id="mu-nome" maxlength="40" placeholder="ex.: nome do rival"></label><label>Alcunha <input id="mu-alc" maxlength="40" placeholder="ex.: Mão de Ferro"></label>
           <label>฿ <input id="mu-valor" type="number" min="0" step="1000000" style="width:11em"></label>
           <label>Retrato <select id="mu-ret">${NPC_RET.map(r => `<option value="${r}">${esc(r.split(':')[1].replace(/_/g, ' '))}</option>`).join('')}</select></label>
-          <button class="bt bom" data-act="mu-npc">Pregar no mural</button></div>
+          <label class="check"><input type="checkbox" id="mu-antigo"> Cartaz antigo</label><button class="bt bom" data-act="mu-npc">Pregar no mural</button></div>
         ${S().party.some(p => p.pdm && p.sheet) ? `<p class="nota">Das suas fichas do mestre: ${S().party.filter(p => p.pdm && p.sheet).map(p => `<button class="bt fino" data-act="mu-pdm" data-id="${p.id}">${esc(nomePC(p))}${num(p.sheet.recompensa) ? ' · ฿ ' + fmt(num(p.sheet.recompensa)) : ''}</button>`).join(' ')}</p>` : ''}
         <p class="nota">Cartaz escondido só você vê. “Novo” some sozinho depois de 3 dias.</p></details>` : ''}
     </div>`;
@@ -53,7 +53,7 @@ VIEWS.mural = {
 const acharMu = id => muralDe().find(x => String(x.id) === String(id));
 ACT['mu-npc'] = () => {
   const nome = $('#mu-nome').value.trim(); if (!nome) return toast('Escreva o nome.');
-  gravarMural([...muralDe(), { id: novoId(), nome, alcunha: $('#mu-alc').value.trim(), valor: Math.max(0, num($('#mu-valor').value) || 0), ret: $('#mu-ret').value, em: Date.now() }]);
+  gravarMural([...muralDe(), { id: novoId(), nome, alcunha: $('#mu-alc').value.trim(), valor: Math.max(0, num($('#mu-valor').value) || 0), ret: $('#mu-ret').value, antigo: ($('#mu-antigo') || {}).checked || undefined, em: Date.now() }]);
   MuralUI.form = true; Som.tocar('moeda'); toast(`Cartaz de <b>${esc(nome)}</b> pregado no mural.`);
 };
 ACT['mu-pdm'] = el => {
@@ -70,11 +70,11 @@ ACT['mu-editar'] = el => {
     <label class="campo">Nome<input id="mue-nome" value="${esc(x.nome || '')}" maxlength="40"></label>
     <label class="campo">Alcunha<input id="mue-alc" value="${esc(x.alcunha || '')}" maxlength="40"></label>
     <label class="campo">Recompensa ฿<input id="mue-valor" type="number" min="0" step="1000000" value="${num(x.valor) || 0}"></label>
-    ${x.uid ? '<p class="nota">Cartaz de jogador: para subir a recompensa de verdade (e o cartaz cair na tela de todos), use a aba Recompensas.</p>' : ''}
+    ${x.uid ? '<p class="nota">Cartaz de jogador: para subir a recompensa de verdade (e o cartaz cair na tela de todos), use a aba Recompensas.</p>' : `<label class="check"><input type="checkbox" id="mue-antigo" ${x.antigo ? 'checked' : ''}> Cartaz antigo <small class="nota">(papel gasto: o valor nele é de outra época)</small></label>`}
     <div class="linha-bts"><button class="bt bom" data-act="mue-ok" data-id="${esc(x.id)}">Salvar</button><button class="bt" data-act="modal-fechar">Cancelar</button></div>`);
 };
 ACT['mue-ok'] = el => { const id = el.dataset.id;
-  gravarMural(muralDe().map(x => String(x.id) === id ? { ...x, nome: $('#mue-nome').value.trim() || x.nome, alcunha: $('#mue-alc').value.trim(), valor: Math.max(0, num($('#mue-valor').value) || 0) } : x)); Modal.fechar(); };
+  gravarMural(muralDe().map(x => String(x.id) === id ? { ...x, nome: $('#mue-nome').value.trim() || x.nome, alcunha: $('#mue-alc').value.trim(), valor: Math.max(0, num($('#mue-valor').value) || 0), antigo: $('#mue-antigo') ? $('#mue-antigo').checked || undefined : x.antigo } : x)); Modal.fechar(); };
 ACT['rec-alc'] = el => { const uid = el.dataset.uid, v = el.value.trim(); gravarEstado({ alcunhas: { [uid]: v } });
   const l = muralDe(), i = l.findIndex(x => x.uid === uid); if (i >= 0) gravarMural(l.map((x, k) => k === i ? { ...x, alcunha: v } : x)); };
 ACT['rec-mural-todos'] = () => {

@@ -4,6 +4,47 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 
 ---
 
+## Versão 35 · Grite o seu golpe
+
+> Chegam duas versões juntas: esta e a 34, logo abaixo. O destaque é o nome do seu golpe cortando a tela de todo mundo, com o seu rosto e a sua marca.
+
+**💥 Seus golpes**
+- [novo] **Grite o golpe**: monte os seus em **Personagem › Golpes**. Escolha a marca (fogo, tinta, gelo, corte, raio e outras), a cor e até 8 nomes. Na Mesa eles viram botões perto dos dados.
+- [novo] Usar uma **Técnica** da ficha também solta o nome dela na tela.
+
+**🎭 Na tela de todos**
+- [novo] **Carta lacrada**: se chegar uma para você, toque para quebrar o lacre. Dá para guardar no diário.
+- [novo] **Den Den Mushi** tocando até alguém atender.
+- [novo] **Decisão do bando**: cada um escolhe em segredo e as escolhas aparecem juntas.
+- [novo] **Brinde**: erga o copo. No último, Kanpai!
+- [novo] Gente importante chega com nome, alcunha e recompensa.
+
+**👥 Bando e navio**
+- [novo] **Quem faz o quê a bordo**: em Tripulação, escolha o que o seu personagem cuida no navio. Com 2 trabalhos ele não treina na viagem. Com 3, não usa a profissão (LJ p. 299).
+- [novo] **Só nós ou bando cheio**: vocês votam se o navio anda só com os protagonistas ou se tem mais gente morando nele.
+- [novo] **Capitão**: o Peso do Mundo e a Ordem do Capitão ficam à mão, com os usos contados (LJ p. 298).
+- [novo] **Vaquinha**: uma meta, uma barra e quanto cada um já pôs. Qualquer um propõe no Estaleiro.
+- [ajuste] O Banco do bando agora se chama **Cofre do bando**. É a mesma coisa.
+- [ajuste] A aba Navio ficou em três partes: O navio, Estaleiro e Diário do navio.
+- [ajuste] Preços dos navios conferidos com o livro.
+
+**⚔️ Mapa de combate**
+- [novo] **Dois cliques no mapa** apontam um lugar para todo mundo.
+- [novo] Quem caiu ganha uma faixa. Quem está no alto (mastro, telhado) mostra a altura, e a distância já conta com ela.
+- [novo] A luz da hora e do clima chega nas bordas do mapa, e golpe forte pode deixar marca no chão até a luta acabar.
+
+**🔊 Sons**
+- [novo] Canhão, casco, vela, sino, a gaivota do jornal e outros sons feitos para a mesa. O volume é no seu aparelho.
+
+**👀 Mais fácil de ler**
+- [ajuste] As letras dos botões e dos menus mudaram: C, G e Z confundiam.
+- [novo] Botão **?** ao lado das nossas regras: explica ali mesmo, em poucas linhas.
+- [novo] **Fim do arco** com o bando inteiro no convés, no pôr do sol.
+- [ajuste] No guia do nível, o que já está na sua ficha fica recolhido, e ponto livre não aparece mais como dúvida.
+- [corrigido] Mudança em Tripulação só aparecia depois de sair da aba.
+
+---
+
 ## Versão 34 · A mesa ganhou voz
 
 > Agora a cena acontece na tela de todo mundo, o jornal chega voando e dá para ver o bando inteiro no convés. E subir de nível ficou mais fácil: o site mostra o que você ganha, sem caçar no Docs.
@@ -11,10 +52,10 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 **👥 Tripulação**
 - [novo] **O bando no convés**: todos de pé no navio, cada um com a vida embaixo do nome. O capitão usa o chapéu. Quem caiu aparece cinza e enfaixado. O número da vida só você e o mestre veem.
 - [novo] **Para lembrar**: os feitos dos marujos aparecem um de cada vez.
-- [ajuste] A aba ficou mais limpa: quadro vazio some e as funções do navio ficam recolhidas.
+- [ajuste] A aba ficou mais limpa: quadro vazio some.
 
 **🚢 Navio e batalha no mar**
-- [novo] **Mais tamanhos de navio**: Bote, Caravela, Brigue, Galeão, Capitânia e Titã entram entre os do livro. Em **Navio › Comparar tamanhos** dá para ver quanta gente cada um pede.
+- [novo] **Mais tamanhos de navio**: Bote, Caravela, Brigue, Galeão, Capitânia e Titã entram entre os do livro. Em **Navio › Estaleiro › Comparar tamanhos** dá para ver quanta gente cada um pede.
 - [novo] **O navio pode crescer**: o bando amplia o que já tem, sem trocar de navio. Nome, cômodos e história continuam.
 - [novo] **Seu lance**: uma vez por batalha naval, escreva uma frase do que o seu personagem faz. O mestre lê e narra.
 - [novo] **O mar entra na briga**: rochedo tapa o tiro, neblina atrapalha a mira e redemoinho puxa o navio.

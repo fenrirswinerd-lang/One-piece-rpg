@@ -28,10 +28,11 @@ function novVersoes() {
 const novUltima = () => novVersoes().reduce((a, x) => Math.max(a, x.v), 0);
 ACT['novidades'] = () => {
   const V = novVersoes(); if (!V.length) return toast('Ainda não tem novidade escrita.');
-  const [u, ...velhas] = V; novMarca(Math.max(novVisto(), u.v)); novFaixaTira();
+  const visto = novVisto(), [u, ...resto] = V, juntas = visto && visto < u.v ? resto.filter(x => x.v > visto) : [], velhas = resto.filter(x => !juntas.includes(x)); novMarca(Math.max(novVisto(), u.v)); novFaixaTira();
   Modal.abrir(`<h2>${ic('mar:luneta', 32)} Novidades da Mesa</h2>
     <div class="nov-cab"><span class="nov-v">v${u.v}</span><b>${esc(u.sub || u.nome)}</b></div>
     <div class="nov-txt">${u.h}</div>
+    ${juntas.map(x => `<div class="nov-cab"><span class="nov-v">v${x.v}</span><b>${esc(x.sub || x.nome)}</b></div><div class="nov-txt">${x.h}</div>`).join('')}
     ${velhas.length ? `<details class="nov-velhas"><summary>Versões anteriores</summary>${velhas.map(x => `<div class="nov-cab vel"><span class="nov-v">v${x.v}</span><b>${esc(x.sub || x.nome)}</b></div><div class="nov-txt">${x.h}</div>`).join('')}</details>` : ''}
     <div class="modal-bts"><button class="bt bom" data-act="modal-fechar">Entendi</button></div>`, { classe: 'nov-modal', titulo: 'Novidades' });
 };

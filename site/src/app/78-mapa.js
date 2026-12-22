@@ -20,9 +20,9 @@ const MAPA_ABAS = [
   ['Para a mesa', [
     ['personagem', 'Abrir a aba de um jogador.', 'Inventário, diário e ficha, do ponto de vista dele. Também o que mudou na planilha e a fruta em PDF.'],
     ['jornal', 'Abrir a sessão com uma notícia.', 'Manchete, foto e texto. A página se ajeita sozinha e a News Coo entrega na tela de todos. Dá para corrigir depois.'],
-    ['tripulacao', 'Mostrar o bando ao grupo. Recrutar marujos sem ficha e dar rosto a um deles na hora.', 'Capitão, como o mundo vê o bando, aliados e inimigos. No fim: funções e efetivo, marujos (gente do convés) e a frota do bando.'],
+    ['tripulacao', 'Mostrar o bando ao grupo. Recrutar marujos sem ficha e dar rosto a um deles na hora.', 'Capitão, como o mundo vê o bando, aliados e inimigos. Embaixo: quem faz o quê a bordo, só nós ou bando cheio, marujos e a frota do bando.'],
     ['navio', 'Mexer no navio do bando e dar upgrade. (Fica junto de Tripulação: botões no topo.)', 'Estaleiro: comprar ou construir peças do livro (casco, mastros, motor, canhões, cômodos). O site calcula CR, PV e velocidade. Obras, despesas da semana e conserto.'],
-    ['banco', 'Guardar o dinheiro do bando e pagar os upgrades. (Fica junto de Tripulação: botões no topo.)', 'Cofre do bando: depósitos dos jogadores, pedidos de compra para aprovar, entrada e saída, meta.'],
+    ['banco', 'Guardar o dinheiro do bando e pagar os upgrades. (Fica junto de Tripulação: botões no topo.)', 'Cofre do bando: depósitos, pedidos para aprovar, vaquinha com quem já pôs quanto, entrada e saída.'],
     ['frota', 'Ter navios de figurantes (do bando, aliados, inimigos) sem montar ficha. (Fica junto de Batalha naval: botões no topo.)', 'Uma linha por navio, com os números do modelo do livro. Um clique põe o navio na Batalha naval. Navio do bando pode sair em missão e trazer Berries para o Banco.'],
     ['recompensas', 'Mudar o valor de um cartaz e ver o renome.', 'Recompensa de cada um e a calculadora de renome.'],
     ['mural', 'Mostrar os cartazes de procurado. (Fica junto de Recompensas: botões no topo.)', 'O mural bonito (o valor muda em Recompensas).'],
