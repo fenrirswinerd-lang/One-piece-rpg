@@ -80,7 +80,7 @@ Mesa.on(ch => {
   if (ch === 'naval' || ch === 'tatico') montarNav();   // a aba aparece ou some para o jogador quando o mestre liga a chave
   const v = VIEWS[App.rota]; if (!v) return;
   if (v.ao && v.ao(ch) === false) return;
-  if ((v.chaves || []).includes(ch)) App.render();
+  if ((v.chaves || []).includes(ch)) { App._fora = true; try { App.render(); } finally { App._fora = false; } }
 });
 
 /* ───── casca: cabeçalho, navegação, palco das animações ───── */

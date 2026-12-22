@@ -16,7 +16,7 @@ const App = {
     const ativo = document.activeElement, id = ativo && ativo.id, sel = ativo && 'selectionStart' in ativo ? [ativo.selectionStart, ativo.selectionEnd] : null;
     const v = VIEWS[this.rota];
     const tranc = typeof liberado === 'function' && Mesa.aberta && !liberado(this.rota);
-    main.innerHTML = tranc ? telaTrancada(this.rota) : v.render();
+    const h = tranc ? telaTrancada(this.rota) : v.render(); main.innerHTML = h; this._h = h; this._hr = this.rota;
     main.dataset.vista = this.rota;
     if (!tranc && v.depois) v.depois(main);
     if (typeof carregarArquivos === 'function') carregarArquivos(main);

@@ -15,7 +15,7 @@ function iniciar() {
     setInterval(() => { Store.load(); Tela.render(); }, 4000);
     return;
   }
-  Store.on(() => { if (!Mesa.aberta) return; App.render(); if (Bandeja.aberta) Bandeja.desenhar(); if ($('#tela-sobre')) Tela.render(); });
+  Store.on(() => { if (!Mesa.aberta) return; App.render({ leve: true }); if (Bandeja.aberta) Bandeja.desenhar(); if ($('#tela-sobre')) Tela.render(); });
   Sessao.iniciar();
   /* o mestre lê as fichas pelo link de tempos em tempos (os jogadores também atualizam pela aba deles) */
   setInterval(() => { if (souMestre() && document.visibilityState === 'visible' && S().config.autoSync && !TESTE) Sync.todos(true); }, 300000);

@@ -1737,12 +1737,12 @@
   "moldura_l_ouro": {
    "file": "img_moldura_ouro.webp",
    "w": 219,
-   "h": 256,
+   "h": 222,
    "janela": {
     "x": 19.75,
-    "y": 17.29,
+    "y": 19.94,
     "w": 60.91,
-    "h": 52.05
+    "h": 60.02
    }
   },
   "moldura_l_capitao": {

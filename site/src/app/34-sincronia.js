@@ -36,7 +36,7 @@ const Sincronia = {
       const ids = new Set(s.party.filter(p => p.uid && fora.has(p.uid)).map(p => p.id));
       s.party = s.party.filter(p => !ids.has(p.id)); s.combate.lista = s.combate.lista.filter(c => !ids.has(c.pcId)); mudou = true;
     }
-    if (mudou) { Store.save(true); Store.emit(); this.agendar(); }
+    if (mudou) { Store.save(true); App._fora = true; try { Store.emit(); } finally { App._fora = false; } this.agendar(); }   // veio de um jogador, não de um clique do mestre
   },
   /* jogador rolou iniciativa pelo site: entra sozinho na ordem do combate */
   iniciativas() {

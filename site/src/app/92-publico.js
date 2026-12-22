@@ -69,35 +69,7 @@ ACT['rs-pedido'] = () => {
 };
 ACT['rs-pub'] = async () => { await DB.novo('mesa/bordo/entradas', { titulo: $('#rs-tit').value.trim(), txt: $('#rs-txt').value, em: Date.now(), dia: `Dia ${Relogio.agora().dia}`, sessao: sessaoInfo().n, tipo: 'resumo' }); Modal.fechar(); toast('Resumo publicado.', { tipo: 'bom' }); };
 
-/* ───── tripulação (o mestre libera quando o bando se formar) ───── */
-VIEWS.tripulacao = {
-  titulo: 'Tripulação', icone: 'mesa:tripulacao', chaves: ['trip', 'jogadores', 'recompensas'],
-  ao(ch) { const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName) && $('#vista').contains(a)) { this.pendente = true; return false; } },
-  render() {
-    const t = M.trip || {}, js = (M.jogadores || []).filter(j => j.estilo), tot = recompensaTotal(), m = souMestre();
-    const campo = (k, ph, linhas = 2) => m ? `<textarea rows="${linhas}" data-chg="tp-campo" data-k="${k}" placeholder="${ph}">${esc(t[k] || '')}</textarea>` : `<p class="pre">${esc(t[k] || '—')}</p>`;
-    return `<div class="trip-v"><header class="trip-cab">
-        <div class="jolly">${t.jolly ? iconeHTML(t.jolly, 128) : ic('mesa:tripulacao', 128, 'silhueta')}${m ? `<div class="linha-bts"><button class="bt fino" data-act="tp-jolly">${t.jolly ? 'Trocar' : 'Enviar'} Jolly Roger</button>${t.jolly ? '<button class="bt fino" data-act="tp-jolly-tirar">Tirar</button>' : ''}</div>` : ''}</div>
-        <div class="cresce">${m ? `<input class="tp-nome" value="${esc(t.nome || '')}" placeholder="Nome do bando" data-chg="tp-campo" data-k="nome">` : `<h1>${esc(t.nome || 'Tripulação sem nome')}</h1>`}
-          <p class="rec-tot">${ic('trip:recompensa_total', 32)} Recompensa total: <b>฿ ${fmt(tot)}</b></p>${m ? `<label class="campo-inline">Extra (navio, aliados) ฿ <input type="number" value="${num(t.extra) || 0}" data-chg="tp-campo" data-k="extra" style="width:10em"></label>` : ''}
-          ${campo('resumo', 'Resumo: quem são, de onde vieram, o que querem.', 3)}</div></header>
-      <section class="pap trip-cap">${ic('modos:capitao', 48)}<div class="cresce"><h2>Capitão do bando</h2>
-        ${m ? `<div class="pm-linha"><select id="tp-cap"><option value="">Ainda não tem capitão</option>${js.map(j => `<option value="j:${j.uid}" ${(t.capitao || {}).tipo === 'jogador' && t.capitao.uid === j.uid ? 'selected' : ''}>${esc(nomeJ(j))}</option>`).join('')}<option value="npc" ${(t.capitao || {}).tipo === 'npc' ? 'selected' : ''}>Um NPC…</option></select>
-          <input id="tp-cap-nome" placeholder="Nome do NPC" value="${(t.capitao || {}).tipo === 'npc' ? esc(t.capitao.nome || '') : ''}" maxlength="30">
-          <button class="bt fino" data-act="tp-cap">Salvar</button></div>
-          <p class="nota">Este é o capitão de verdade: é dele o diário do capitão. Quem só pega o leme de passagem para um teste do mar você escolhe no Painel do mestre, em Comando.</p>`
-        : `<p class="cap-nome">${(() => { const o = capitaoOficial(); return o ? esc(o.nome) : 'O bando ainda não tem capitão.'; })()}</p>`}</div></section>
-      <section class="trip-membros">${js.map(j => { const f = fichaDe(j), v = (M.recompensas || {})[j.uid] ?? (f ? num(f.recompensa) : 0) ?? 0; const cap = (t.capitao || {}).tipo === 'jogador' && t.capitao.uid === j.uid; return `<article class="pap ${cap ? 'e-cap' : ''}">${fotoJ(j, 64)}<div><b>${esc(nomeJ(j))}</b>${cap ? `<span class="tag ouro">${ic('modos:capitao', 32)} capitão</span>` : ''}<small>${esc((f && [f.profissao, f.estilo].filter(Boolean).join(' · ')) || '')}</small><p>฿ ${fmt(v)}</p></div></article>`; }).join('')}</section>
-      <div class="trip-grade">
-        <section class="pap">${ic('trip:notoriedade', 32)}<h2>Como o mundo vê o bando</h2>${campo('mundo', 'O que os jornais e a Marinha dizem.')}</section>
-        <section class="pap">${ic('trip:rumores', 32)}<h2>O que vocês sabem</h2>${campo('sabem', 'Pistas, rumores, informações.', 4)}</section>
-        <section class="pap">${ic('trip:aliados', 32)}<h2>Aliados</h2>${campo('aliados', 'Quem ajuda.')}</section>
-        <section class="pap">${ic('trip:inimigos', 32)}<h2>Inimigos</h2>${campo('inimigos', 'Quem caça vocês.')}</section>
-        <section class="pap">${ic('trip:marinha', 32)}<h2>Marinha e Governo</h2>${campo('marinha', 'O que a Marinha e o Governo Mundial fazem sobre vocês.')}</section>
-        <section class="pap">${ic('trip:territorio', 32)}<h2>Território e navio</h2>${campo('territorio', 'Navio, base, ilhas protegidas.')}</section>
-      </div></div>`;
-  }
-};
+/* ───── tripulação: a aba mora em 92a-tripulacao.js; aqui ficam as ações do mestre ───── */
 ACT['tp-campo'] = el => DB.gravar('mesa/tripulacao', { [el.dataset.k]: el.dataset.k === 'extra' ? (num(el.value) || 0) : el.value }).then(() => toast('Salvo.'));
 ACT['tp-jolly'] = () => Modal.abrir(`<h2>Jolly Roger</h2><p class="nota">Use o prompt "Jolly Roger da tripulação" (sob demanda) e envie a imagem aqui.</p><div class="linha-bts"><button class="bt bom" data-act="tp-jolly-up">Enviar imagem</button><button class="bt" data-act="tp-jolly-ic">Usar um ícone por enquanto</button></div>`);
 ACT['tp-jolly-up'] = () => { Modal.fechar(); escolherArquivos('image/*', false, async fs => { const [a] = await enviarArquivos(fs, 'icone'); if (a) DB.gravar('mesa/tripulacao', { jolly: { arq: a.id } }); }); };
