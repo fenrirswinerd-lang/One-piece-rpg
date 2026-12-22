@@ -67,12 +67,15 @@ const PainelMestre = {
 `;
   },
   sonsAvisos(e) {
-    const L = arqs('sfx'), T = arqs('trilha'), S = e.sons || {}, auto = Som2.somDoTitulo(), op = (l, k) => l.map(a => `<option value="${a.id}" ${S[k] === a.id ? 'selected' : ''}>${esc(a.nome)}</option>`).join('');
-    return `<p class="nota">Escolha um som seu para cada coisa que acontece na mesa: efeito ou trilha. Da trilha, toca só o começo. Sem escolha, toca o som padrão do site.</p>
-      <ul class="pm-sons">${AVISOS_SOM.map(([k, t]) => `<li><span>${esc(t)}</span><select data-chg="pm-som" data-k="${k}">
-        <option value="">${k === 'titulo' && auto ? `Automático: ${esc(auto.nome)}` : 'Som padrão'}</option>${L.length ? `<optgroup label="Efeitos">${op(L, k)}</optgroup>` : ''}${T.length ? `<optgroup label="Trilhas (só o começo)">${op(T, k)}</optgroup>` : ''}</select>${k === 'titulo' && (S.titulo || auto) ? `
-        <span class="pm-som-x"><label>começar em <input type="number" min="0" max="600" step="0.5" value="${+S.titulo_ini || 0}" data-chg="pm-som" data-k="titulo_ini" aria-label="Segundo em que a música do título começa"> s</label><button class="bt fino" data-act="pm-som-ouvir" data-k="titulo">Ouvir só aqui</button></span>` : ''}</li>`).join('')}</ul>
-      ${S.titulo || auto ? '' : '<p class="nota"><b>Título de episódio:</b> envie o começo de “Village Harbor” (Minato Mura) em Efeitos ou em Trilha. Com esse nome no arquivo, o site já usa sozinho no Título na tela.</p>'}`;
+    const L = arqs('sfx'), T = arqs('trilha'), S = e.sons || {}, tudo = new Map(AVISOS_SOM), op = (l, k) => l.map(a => `<option value="${a.id}" ${S[k] === a.id ? 'selected' : ''}>${esc(a.nome)}</option>`).join('');
+    const G = [['Avisos', ['titulo', 'chegada', 'texto', 'jornal', 'recompensa', 'tesouro', 'liberado', 'ilha', 'mar', 'npc', 'loja']], ['Na tela de todos', ['denden', 'gatcha', 'don', 'brinde', 'lacre', 'rufo', 'revela', 'continua', 'guerra']], ['Mar e dinheiro', ['canhao', 'sino', 'casco', 'madeira', 'vela', 'agua', 'vento', 'proa', 'moeda', 'critico']], ['Golpes', ['impacto', 'corte', 'fogo', 'gelo', 'raio', 'tinta', 'sombra', 'luz', 'areia', 'flor']]], usados = new Set(G.flatMap(g => g[1]).concat('news_coo'));
+    G.push(['Efeitos de tela', [...tudo.keys()].filter(k => !usados.has(k))]); const nomes = { impacto: 'Impacto', corte: 'Corte', fogo: 'Fogo', gelo: 'Gelo', raio: 'Raio', tinta: 'Tinta', sombra: 'Sombra', luz: 'Luz', areia: 'Areia', flor: 'Flores', agua: 'Onda', vento: 'Vento', rufo: 'Tambor', revela: 'Revelação', gatcha: 'Den Den Mushi desligando', critico: 'Dado crítico', denden: 'Den Den Mushi tocando' };
+    const linha = k => { const a = Sons.meu(k), auto = !S[k] && a && a !== 'nada', dica = (SOM_NOME[k] || [])[0]; return `<li class="${a && a !== 'nada' ? 'tem' : ''}"><span>${esc(nomes[k] || tudo.get(k) || k)}${!a && dica ? `<small>salve como <b>${esc(dica)}</b></small>` : auto ? '<small>achei pelo nome</small>' : ''}</span><select data-chg="pm-som" data-k="${k}" aria-label="${esc(nomes[k] || tudo.get(k) || k)}">
+        <option value="">${auto ? `Automático: ${esc(a.nome)}` : 'Sem som seu'}</option><option value="nada" ${S[k] === 'nada' ? 'selected' : ''}>Nenhum (silêncio)</option>${L.length ? `<optgroup label="Efeitos">${op(L, k)}</optgroup>` : ''}${T.length ? `<optgroup label="Trilhas (só o começo)">${op(T, k)}</optgroup>` : ''}</select><button class="bt fino" data-act="pm-som-ouvir" data-k="${k}" ${Sons.tem(k) ? '' : 'disabled'}>Ouvir</button>${k === 'titulo' && a && a !== 'nada' ? `
+        <span class="pm-som-x"><label>começar em <input type="number" min="0" max="600" step="0.5" value="${+S.titulo_ini || 0}" data-chg="pm-som" data-k="titulo_ini" aria-label="Segundo em que a música do título começa"> s</label></span>` : ''}</li>`; };
+    return `<p class="nota">Mande os seus sons de uma vez. Com o <b>nome certo no arquivo</b>, cada um vai sozinho para o lugar dele. Onde faltar, fica em silêncio, ou toca só o bipe antigo.</p>
+      <div class="pm-bts"><button class="bt ouro" data-act="pm-enviar" data-c="sfx">${ic('mesa:volume', 32)} Enviar sons</button><label class="check"><input type="checkbox" data-chg="pm-sons-site" ${e.sonsSite ? 'checked' : ''}> Usar os sons feitos por computador onde faltar</label></div>
+      ${G.map(([n, ks]) => { const q = ks.filter(k => { const a = Sons.meu(k); return a && a !== 'nada'; }).length; return `<details class="pm-som-g" data-tog="som-${n}" ${lembrar('som-' + n) === '1' || (n === 'Avisos' && lembrar('som-' + n) !== '0') ? 'open' : ''}><summary>${n} <small>${q} de ${ks.length} com som</small></summary><ul class="pm-sons">${ks.map(linha).join('')}</ul></details>`; }).join('')}`;
   },
   tempo(e) {
     const r = Relogio.agora();
@@ -172,4 +175,5 @@ ACT['ic-folha'] = el => { $$('#modal .chip').forEach(c => c.classList.toggle('on
 ACT['ic-esc'] = el => { Modal.fechar(); if (escolherIcone.cb) escolherIcone.cb(el.dataset.r); };
 
 ACT['pm-som'] = el => gravarEstado({ sons: { [el.dataset.k]: el.dataset.k === 'titulo_ini' ? Math.max(0, +el.value || 0) || APAGAR : el.value || APAGAR } });
-ACT['pm-som-ouvir'] = el => { Som.gesto = true; Som2.evento(el.dataset.k, 'nivel'); };
+ACT['pm-som-ouvir'] = el => { const k = el.dataset.k; Som.gesto = true; if (k === 'titulo') return Som2.evento(k, 'nivel'); if (Sons.tem(k)) Sons.tocar(k, { folga: 0 }); else toast('Este ainda não tem som.'); };
+ACT['pm-sons-site'] = el => gravarEstado({ sonsSite: el.checked ? true : APAGAR }).then(() => setTimeout(() => PainelMestre.desenhar(), 80));

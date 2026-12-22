@@ -89,6 +89,7 @@ const Fire = {
 const Local = {
   pre: 'mesa-teste:', docs: new Map(), listas: new Set(),
   iniciar() {
+    (window.ARQ_TESTE || []).forEach(({ url, ...a }) => { if (!this.get('arquivos/' + a.id)) this.put('arquivos/' + a.id, a); });   // só na prévia: os sons que o mestre já usa
     window.addEventListener('storage', e => { if (e.key && e.key.startsWith(this.pre)) this.avisar(e.key.slice(this.pre.length)); });
   },
   usuario() { try { return JSON.parse(sessionStorage.getItem('mesa-teste-usuario') || 'null'); } catch (e) { return null; } },
@@ -165,6 +166,7 @@ const Arquivos = {
   },
   async url(id) {
     if (!id) return '';
+    const t = TESTE && (window.ARQ_TESTE || []).find(x => x.id === id); if (t) return t.url;
     if (this.urls.has(id)) return this.urls.get(id);
     const p = this.blob(id).then(b => b ? URL.createObjectURL(b) : '');
     this.urls.set(id, p);

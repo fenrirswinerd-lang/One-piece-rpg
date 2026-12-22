@@ -127,12 +127,12 @@ const Som2 = {
   faixaSom() { if (App.rota === 'mesa') TelaMesa.som(); },
   /* cada aviso pode ter um som próprio escolhido pelo mestre; sem escolha, o som de sempre */
   evento(nome, padrao) {
-    const sons = (M.estado || {}).sons || {}, arq = (M.arquivos || []).find(a => a.id === sons[nome]) || (nome === 'titulo' && !sons.titulo ? this.somDoTitulo() : null);
+    const sons = (M.estado || {}).sons || {}; if (sons[nome] === 'nada') return; const arq = (M.arquivos || []).find(a => a.id === sons[nome]) || (nome === 'titulo' && !sons.titulo ? this.somDoTitulo() : null);
     if (arq) { if (nome === 'titulo' || arq.cat === 'trilha') this.trecho(arq.id, nome === 'titulo' ? 9.5 : 6, +sons[nome + '_ini'] || 0); else this.efeito(arq.id); return; }
     if (padrao) Som.tocar(padrao);
   },
   /* a música do título de episódio: sem escolha do mestre, vale a que já está na mesa com esse nome (Village Harbor = Minato Mura) */
-  somDoTitulo() { const L = (M.arquivos || []).filter(a => (a.cat === 'sfx' || a.cat === 'trilha') && /village|harbou?r|minato[\s_-]*mura/i.test(a.nome || '')); return L.find(a => a.cat === 'sfx') || L[0] || null; },
+  somDoTitulo() { const L = (M.arquivos || []).filter(a => (a.cat === 'sfx' || a.cat === 'trilha') && /village|harbou?r|minato[\s_-]*mura/i.test(a.nome || '')); const V = L.filter(a => /village|harbou?r/i.test(a.nome)), X = V.length ? V : L; return X.find(a => a.cat === 'sfx') || X[0] || null; },
   /* toca só um pedaço (o começo, por padrão) e some aos poucos; a trilha da mesa abaixa enquanto isso */
   async trecho(id, seg, ini) {
     const u = await Arquivos.url(id); if (!u) return; this.fimTrecho();

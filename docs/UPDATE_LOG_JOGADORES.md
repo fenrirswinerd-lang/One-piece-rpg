@@ -16,7 +16,7 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 - [novo] **Carta lacrada**: se chegar uma para você, toque para quebrar o lacre. Dá para guardar no diário.
 - [novo] **Den Den Mushi** tocando até alguém atender.
 - [novo] **Decisão do bando**: cada um escolhe em segredo e as escolhas aparecem juntas.
-- [novo] **Brinde**: erga o copo. No último, Kanpai!
+- [novo] **Brinde**: quer comemorar? Toque em **Puxar um brinde** na Mesa, diga a quê e escolha com quem. O mestre solta na tela, cada um ergue o copo e, no último, Kanpai!
 - [novo] Gente importante chega com nome, alcunha e recompensa.
 - [novo] **Título de episódio e de arco** ganharam abertura: a onda passa e o nome fica, ou o mapa se abre e a rota vai até o X.
 
@@ -35,7 +35,7 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 - [novo] A luz da hora e do clima chega nas bordas do mapa, e golpe forte pode deixar marca no chão até a luta acabar.
 
 **🔊 Sons**
-- [novo] Canhão, casco, vela, sino, a gaivota do jornal e outros sons feitos para a mesa. O volume é no seu aparelho.
+- [novo] O título, o recado, o Den Den Mushi e o canhão tocam os sons escolhidos pelo mestre. O volume é no seu aparelho.
 
 **👀 Mais fácil de ler**
 - [ajuste] As letras dos botões e dos menus mudaram: C, G e Z confundiam.

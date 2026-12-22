@@ -131,7 +131,10 @@ app = '(() => {\n' + '\n'.join(partes) + '\n})();'
 css_site = css(False)
 # no site, as texturas ficam em assets/ e o CSS fica na raiz: corrige o caminho
 css_site = re.sub(r'url\("(tex_[a-z]+\.webp\?v=[0-9a-f]+)"\)', r'url("assets/\1")', css_site)
+giro, girocor = (f'window.{n}=' + js(['data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((A / d).glob('*.webp'))]) + ';' for n, d in (('GIRO', 'giro'), ('GIROCOR', 'girocor')))   # o navio em 48 ângulos, baixado só ao abrir
 arquivos = {
+    'giro.js': giro.encode(),
+    'girocor.js': girocor.encode(),
     'estilo.css': css_site.encode(),
     'dados.js': dados(url_site).encode(),
     'app.js': app.encode(),
@@ -160,7 +163,7 @@ index = f'''<!doctype html>
 {tpl}
 <script src="config.js?v={v['config.js']}"></script>
 <script src="fb.js?v={v['fb.js']}"></script>
-<script>window.CATALOGO_URL="catalogo.js?v={v['catalogo.js']}";window.LIVRO_URL="livro.js?v={v['livro.js']}";window.DADOFIS_URL="dadofis.js?v={v['dadofis.js']}";</script>
+<script>window.CATALOGO_URL="catalogo.js?v={v['catalogo.js']}";window.LIVRO_URL="livro.js?v={v['livro.js']}";window.DADOFIS_URL="dadofis.js?v={v['dadofis.js']}";window.GIRO_URL={{giro:"giro.js?v={v['giro.js']}",girocor:"girocor.js?v={v['girocor.js']}"}};</script>
 <script src="dados.js?v={v['dados.js']}"></script>
 <script src="app.js?v={v['app.js']}"></script>
 </body>
@@ -201,8 +204,13 @@ if 'pacote' in sys.argv:   # a prévia em poucos arquivos (o Artifact aceita 256
     som64 = {p.stem: 'data:audio/mpeg;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((A / 'sons').glob('*.mp3'))}
     linhas = dados(url_prev, True).split('\n'); assert linhas[0].startswith('window.ASSETS=') and linhas[1].startswith('window.SONS=')
     (PAC / 'dados.js').write_text('\n'.join(['window.SONS=' + js(som64) + ';'] + linhas[2:]) + '\nwindow.__carga&&window.__carga();')
+    # os sons que o mestre já usa na mesa dele: só na prévia (que é dele); nunca no site nem no repositório
+    (PAC / 'sons').mkdir(); teste = []
+    for i, p in enumerate(sorted((R / 'sons_do_mestre').glob('*.mp3')), 1):
+        cat, nome = p.stem.split('__', 1); shutil.copy(p, PAC / 'sons' / f's{i:02d}.mp3'); teste.append({'id': f'meu{i:02d}', 'nome': nome, 'cat': cat, 'tipo': 'audio/mpeg', 'tam': p.stat().st_size, 'partes': 1, 'dono': 'mestre', 'em': i, 'url': f'sons/s{i:02d}.mp3'})
+    with open(PAC / 'dados.js', 'a') as f: f.write('\nwindow.ARQ_TESTE=' + js(teste) + ';')
     (PAC / 'estilo.css').write_text(css(True))
-    for n, c in (('app.js', app), ('catalogo.js', catalogo()), ('livro.js', livro()), ('dadofis.js', DADOFIS.read_text())):
+    for n, c in (('app.js', app), ('catalogo.js', catalogo()), ('livro.js', livro()), ('giro.js', giro), ('girocor.js', girocor), ('dadofis.js', DADOFIS.read_text())):
         (PAC / n).write_text(c)
     carga = ('<div id="carga" style="position:fixed;inset:0;z-index:99999;display:grid;place-content:center;gap:10px;text-align:center;background:#2a180d;color:#f6ead0;font:18px/1.4 Verdana,sans-serif">Abrindo a mesa… <span id="carga-n">0 de 5</span></div>'
              "<script>window.__carga=(()=>{let n=0;return()=>{const e=document.getElementById('carga-n');n++;if(e)e.textContent=n+' de 5'}})();</script>")

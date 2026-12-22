@@ -722,7 +722,7 @@ body[data-placa="corda"] :is(.placa, #vista > div > h1:first-of-type, .mundo-top
 /* sons de cada aviso */
 .pm-sons { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; }
 .pm-sons li { display: flex; align-items: center; gap: 8px; justify-content: space-between; font: 400 13px var(--pixel); }
-.pm-sons select { max-width: 14em; }
+.pm-sons select { max-width: 13em; margin-left: auto; } .pm-sons li { flex-wrap: wrap; } .pm-sons li > span:first-child { flex: 1 1 9em; } .pm-sons li small { display: block; font: 400 13px var(--corpo, sans-serif); opacity: .75; } .pm-sons li.tem > span:first-child { font-weight: 700; } .pm-som-g { margin-top: 8px; } .pm-som-g > summary { cursor: pointer; font: 400 18px var(--display); } .pm-som-g > summary small { font: 400 13px var(--corpo, sans-serif); opacity: .75; }
 .pm-ev small { display: block; font: 400 9px var(--rotulo); opacity: .8; margin-top: 2px; }
 
 /* ═════ janelas da mesa: bancada livre no computador ═════ */

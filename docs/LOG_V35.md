@@ -9,7 +9,15 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 > Este arquivo é do mestre. O texto para os jogadores é o `UPDATE_LOG_JOGADORES.md`.
 
 ## Se só der para testar cinco
-1. Grite o golpe. 2. O título (Mar, Mapa e Faixa preta). 3. A planta do navio e o batismo. 4. Quem faz o quê a bordo e o Zarpar. 5. O mapa de combate.
+1. O navio que gira. 2. Puxar um brinde. 3. O título com a sua música. 4. Grite o golpe. 5. Batizar o navio escolhendo o tamanho.
+
+## Novo depois do seu primeiro teste (22/12)
+- **O navio gira.** Navio › O navio › Girar. Arraste, ou use De frente, Três quartos, De lado e Por trás. Tem Lápis e Com cor. *Certo:* é o mesmo navio em todos os lados, com a cauda quadrada e o contorno branco entalhado.
+- **Puxar um brinde.** Na Ana: Mesa, perto dos dados. Ela diz a quê e marca quem entra. *Certo:* aparece um cartão para o mestre, e só depois do "Soltar na tela" o brinde começa. Quem não foi marcado só assiste. O mestre também pode soltar sozinho em Em cena.
+- **Sons seus.** Som › Som dos avisos. Na prévia já estão os que você tem na mesa: Village Harbour no título, Den Den Mushi, recado e canhão. *Certo:* o arquivo com o nome certo vai sozinho para o lugar. Sem som, silêncio. Os feitos por computador ficam desligados.
+- **Tamanho na hora de batizar.** *Certo:* ao escolher, mostra PV, canhões, cômodos e quanta gente pede; ao batizar, a ficha do navio muda junto. Depois: O navio › Tamanho, ou Estaleiro.
+- **O navio de vocês no intervalo**, em pixel art, navegando. *Certo:* só depois do batismo. Antes, aparece o barquinho de sempre.
+- **Ainda não está pronto:** as quatro folhas do GPT (De fora, A proa, O convés e Por dentro) continuam com a cauda em xadrez. O pedido novo está na Leva 11.
 
 ## Na tela de todo mundo (Mesa › Painel do mestre › Em cena)
 - **Grite o golpe.** O jogador monta os golpes em Personagem › Golpes (marca, cor e até 8 nomes) e solta na Mesa, perto dos dados. *Certo:* o nome corta a tela dos outros com o rosto dele. Se estiver ligado a uma rolagem da ficha, o dado sai logo depois. Para desligar: Em cena, caixinha dos golpes.
@@ -19,8 +27,8 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 - **Carta lacrada.** *Certo:* só quem recebeu quebra o lacre. Dá para guardar no diário.
 - **Den Den Mushi.** Toca até alguém atender. Não tem texto de NPC: quem fala é você.
 - **Decisão do bando.** *Certo:* ninguém vê a escolha do outro antes de você revelar.
-- **Brinde, Intervalo e Continua….** *Certo:* no último copo sai o KANPAI; o Intervalo conta o tempo; o Continua… fecha a tela em círculo.
-- **Sons na hora.** Sino, canhão, vela e outros, com um toque. São 29 sons: 9 do GPT e 20 meus, nenhum tirado do anime. Cada um pode ser trocado em Som › Som dos avisos.
+- **Intervalo, Continua… e brinde solto por você.** *Certo:* no último copo sai o KANPAI; o Intervalo conta o tempo; o Continua… fecha a tela em círculo.
+- **Sons na hora.** Só aparecem os que têm som seu. Cada um pode ser trocado em Som › Som dos avisos.
 
 ## O navio
 - **A planta viva** (Navio › O navio). As quatro folhas do GPT, com 8 etapas de construção e 18 partes para clicar. *Certo:* a tinta aparece conforme a obra anda, e nenhum jogador vê antes de você clicar em "Mostrar o desenho para todos". A cor da proa é proposta minha, uma aquarela por cima da tinta dele. Dá para desligar.

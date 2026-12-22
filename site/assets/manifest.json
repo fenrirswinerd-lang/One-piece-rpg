@@ -1192,6 +1192,12 @@
    "fw": 65,
    "fh": 65,
    "frames": 4
+  },
+  "navio_bando": {
+   "file": "anim_navio_bando.webp",
+   "fw": 104,
+   "fh": 118,
+   "frames": 12
   }
  },
  "images": {

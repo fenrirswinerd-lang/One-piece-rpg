@@ -8,7 +8,7 @@ const MO = [   // [chave, nome, ícone, o que faz]
   ['carta', 'Carta lacrada', 'status:notas', 'Chega para uma pessoa ou para o bando. Quem recebe quebra o lacre.'],
   ['denden', 'Den Den Mushi', 'mesa:denden', 'Toca na tela até alguém atender. Quem fala é você.'],
   ['voto', 'Decisão do bando', 'trip:rumores', 'Cada um escolhe em segredo e você revela tudo junto.'],
-  ['brinde', 'Brinde', 'itensop:sake', 'Todo mundo ergue o copo. No último, Kanpai!'],
+  ['brinde', 'Brinde', 'itensop:sake', 'Para qualquer comemoração: vitória, gente nova, despedida. Um jogador também pode puxar.'],
   ['pausa', 'Intervalo', 'modos:ampulheta', 'Tela de descanso com contagem para voltar.'],
   ['continua', 'Continua…', 'modos:selo', 'Fecha a sessão com a tela escurecendo.']
 ];
@@ -37,7 +37,7 @@ const moForm = {
   carta: () => `<label>O que está escrito <textarea id="mo-t" rows="6" maxlength="1800" autofocus></textarea></label><div class="mo-l"><label>Assinado por (opcional) <input id="mo-de" maxlength="50"></label><label>Desenho do lacre <span class="mo-ret"><button class="bt fino" id="mo-lacre" data-act="mo-lacre">${ic(MoUI.d.lacre || 'modos:selo', 32)} Trocar</button></span></label></div>${moParaHTML('Quem recebe')}<p class="nota">Para uma pessoa só: ela lê sozinha e pode guardar no diário. Para o bando: quem quebrar o lacre abre para todos.</p>`,
   denden: () => `<label>Quem está ligando <input id="mo-t" maxlength="40" placeholder="Número desconhecido" autofocus></label>${moParaHTML('Na tela de quem toca')}<p class="nota">Toca até alguém atender. Aí o caramujo fica no canto, e é você quem fala.</p>`,
   voto: () => `<label>Pergunta <input id="mo-t" maxlength="110" placeholder="Entregar o mapa?" autofocus></label><div class="mo-l">${[0, 1, 2, 3, 4].map(i => `<label>Opção ${i + 1}${i > 1 ? ' (se quiser)' : ''} <input id="mo-o${i}" maxlength="50" value="${['Sim', 'Não'][i] || ''}"></label>`).join('')}</div>`,
-  brinde: () => `<label>A que vocês brindam (opcional) <input id="mo-t" maxlength="90" placeholder="Ao novo companheiro!" autofocus></label>`,
+  brinde: () => `<label>A que vocês brindam (opcional) <input id="mo-t" maxlength="90" placeholder="Ao novo companheiro!" autofocus></label>${bdQuemHTML()}<p class="nota">Quem você marcar ganha um copo. Quando o último erguer, sai o Kanpai. Quem ficou de fora só assiste.</p>`,
   pausa: () => `<div class="mo-l"><label>Minutos <input id="mo-min" type="number" min="1" max="60" value="10" autofocus></label><label>Texto <input id="mo-t" maxlength="40" value="Intervalo"></label></div>`,
   continua: () => `<label>O que vem depois (opcional) <input id="mo-t" maxlength="90" placeholder="Próximo destino: nome da ilha" autofocus></label>`
 };
@@ -54,6 +54,7 @@ function moLer(k) {
   if (k === 'denden') return { k, d: { de: t, para: para ? [para] : [] } };
   if (k === 'voto') { const ops = [0, 1, 2, 3, 4].map(i => v('mo-o' + i)).filter(Boolean); return ops.length > 1 ? { k, d: { perg: t, ops } } : falta('Dê pelo menos duas opções.'); }
   if (k === 'pausa') return { k, d: { txt: t, ate: Date.now() + clamp(num(v('mo-min')) || 10, 1, 60) * 60000 } };
+  if (k === 'brinde') { const quem = bdLer(); return quem.length ? { k, d: { txt: t, quem } } : falta('Marque quem brinda.'); }
   return { k, d: { txt: t } };
 }
 ACT['mo-abrir'] = el => { if (!souMestre()) return; const k = el.dataset.k, x = MO.find(y => y[0] === k); if (!x) return; MoUI.k = k; MoUI.ret = null; MoUI.uid = '';
@@ -91,5 +92,5 @@ ACT['bordo-som'] = el => { if (souMestre() && BORDO_SONS.some(x => x[0] === el.d
 const BordoSom = { n: null };
 Mesa.on(ch => { if (ch !== 'estado' || !Mesa.aberta) return; const x = (M.estado || {}).bordoSom, n = x ? x.n : ''; if (BordoSom.n === null) { BordoSom.n = n; return; } if (!n || n === BordoSom.n) return; BordoSom.n = n; if (Math.abs(Date.now() - (x.em || 0)) < 20000 && BORDO_SONS.some(y => y[0] === x.k)) Sons.tocar(x.k, { folga: 0 }); });
 (() => { const orig = PainelMestre.cena; PainelMestre.cena = function (e) {
-  return orig.call(this, e) + `<details class="pm-hora" data-tog="pm-sons" ${lembrar('pm-sons') === '1' ? 'open' : ''}><summary>Sons na hora <small>um toque e todo mundo ouve</small></summary><div class="chips">${BORDO_SONS.map(([k, n, i]) => `<button class="chip" data-act="bordo-som" data-k="${k}">${temIc(i) ? ic(i, 20) + ' ' : ''}${n}</button>`).join('')}</div></details>`; }; })();
+  return orig.call(this, e) + `<details class="pm-hora" data-tog="pm-sons" ${lembrar('pm-sons') === '1' ? 'open' : ''}><summary>Sons na hora <small>um toque e todo mundo ouve</small></summary><div class="chips">${BORDO_SONS.filter(x => Sons.tem(x[0])).length ? '' : '<small class="nota">Nenhum com som ainda. Mande os seus em Som › Som dos avisos.</small>'}${BORDO_SONS.filter(x => Sons.tem(x[0])).map(([k, n, i]) => `<button class="chip" data-act="bordo-som" data-k="${k}">${temIc(i) ? ic(i, 20) + ' ' : ''}${n}</button>`).join('')}</div></details>`; }; })();
 AVISOS_SOM.push(['casco', 'Batida no casco'], ['madeira', 'Madeira rachando'], ['vela', 'Vela abrindo'], ['news_coo', 'News Coo'], ['proa', 'Proa do navio']);

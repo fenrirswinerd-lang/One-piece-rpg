@@ -1,3 +1,4 @@
 site/dist/
 __pycache__/
 site/lore_do_mestre.json
+site/sons_do_mestre/

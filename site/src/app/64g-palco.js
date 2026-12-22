@@ -104,12 +104,12 @@ const CENAS_ESPERA = {
     botoes: (p, d) => plAbriu(p) ? `<button class="bt fino ${d.fala === false ? '' : 'on'}" data-act="pl-fala">${d.fala === false ? 'Quieto' : 'Falando'}</button>` : '' },
 
   brinde: { nome: 'Brinde', ic: 'itensop:sake', fim: 'Encerrar',
-    chave: (p, d) => (d.fim ? 'fim' : 'erg') + plGente().map(j => plResp(j, p) ? j.uid : '-').join(),
-    html(p, d) { const js = plGente(), eu_ = plResp(eu0(), p), fim = d.fim || (js.length > 0 && js.every(j => plResp(j, p)));
-      return `<div class="bd ${fim ? 'fim' : ''}">${d.txt ? `<p class="bd-txt">${esc(d.txt)}</p>` : ''}<ul class="bd-l" style="--q:${Math.max(js.length, 1)}">${js.map((j, i) => `<li class="${plResp(j, p) || fim ? 'on' : ''}" style="--i:${i};--rc:${plCor(j)}"><span class="bd-copo"><img src="${img('caneca')}" alt=""></span><span class="pl-r">${plFoto(j)}</span><small>${esc(nomeJ(j))}</small></li>`).join('')}</ul>
-        ${fim ? '<p class="bd-kan">KANPAI!</p>' : souMestre() ? '' : `<button class="bt grande ouro" data-act="pl-brindar" ${eu_ ? 'disabled' : ''}>${eu_ ? 'Copo no alto!' : 'Erguer o copo'}</button>`}</div>`; },
-    pronto(el, p, d, novo) { const js = plGente(), fim = d.fim || (js.length > 0 && js.every(j => plResp(j, p))); if (fim && Palco.kan !== p.n) { Palco.kan = p.n; Sons.tocar('brinde', { folga: 0 }); Sons.tocar('don', { v: .6, atraso: .1 }); const bd = el.querySelector('.bd'); if (bd && !cnMenos()) bd.insertAdjacentHTML('beforeend', Array.from({ length: 46 }, () => `<i class="bd-g" style="--x:${(Math.random() * 100 - 50).toFixed(1)}vw;--y:${(-12 - Math.random() * 46).toFixed(1)}vh;--d:${(Math.random() * .18).toFixed(2)}s;--s:${(4 + Math.random() * 9).toFixed(0)}px"></i>`).join('')); clearTimeout(Palco.t); if (!souMestre()) Palco.t = setTimeout(() => { Palco.fechei = p.n; Palco.limpar(); }, 6500); } else if (novo) Sons.tocar('moeda', { v: .5 }); },
-    estado: p => { const js = plGente(), q = js.filter(j => plResp(j, p)); return `${q.length} de ${js.length} com o copo no alto`; },
+    chave: (p, d) => (d.fim ? 'fim' : 'erg') + bdGente(d).map(j => plResp(j, p) ? j.uid : '-').join(),
+    html(p, d) { const js = bdGente(d), eu_ = plResp(eu0(), p), fim = d.fim || (js.length > 0 && js.every(j => plResp(j, p)));
+      return `<div class="bd ${fim ? 'fim' : ''}">${d.de ? `<p class="bd-de">${esc(d.de)} puxou um brinde</p>` : ''}${d.txt ? `<p class="bd-txt">${esc(d.txt)}</p>` : ''}<ul class="bd-l" style="--q:${Math.max(js.length, 1)}">${js.map((j, i) => `<li class="${plResp(j, p) || fim ? 'on' : ''}" style="--i:${i};--rc:${plCor(j)}"><span class="bd-copo"><img src="${img('caneca')}" alt=""></span><span class="pl-r">${plFoto(j)}</span><small>${esc(nomeJ(j))}</small></li>`).join('')}</ul>
+        ${fim ? '<p class="bd-kan">KANPAI!</p>' : souMestre() || !js.some(j => j.uid === Eu.uid) ? '' : `<button class="bt grande ouro" data-act="pl-brindar" ${eu_ ? 'disabled' : ''}>${eu_ ? 'Copo no alto!' : 'Erguer o copo'}</button>`}</div>`; },
+    pronto(el, p, d, novo) { const js = bdGente(d), fim = d.fim || (js.length > 0 && js.every(j => plResp(j, p))); if (fim && Palco.kan !== p.n) { Palco.kan = p.n; Sons.tocar('brinde', { folga: 0 }); Sons.tocar('don', { v: .6, atraso: .1 }); const bd = el.querySelector('.bd'); if (bd && !cnMenos()) bd.insertAdjacentHTML('beforeend', Array.from({ length: 46 }, () => `<i class="bd-g" style="--x:${(Math.random() * 100 - 50).toFixed(1)}vw;--y:${(-12 - Math.random() * 46).toFixed(1)}vh;--d:${(Math.random() * .18).toFixed(2)}s;--s:${(4 + Math.random() * 9).toFixed(0)}px"></i>`).join('')); clearTimeout(Palco.t); if (!souMestre()) Palco.t = setTimeout(() => { Palco.fechei = p.n; Palco.limpar(); }, 6500); } else if (novo) Sons.tocar('moeda', { v: .5 }); },
+    estado: (p, d) => { const js = bdGente(d), q = js.filter(j => plResp(j, p)); return `${q.length} de ${js.length} com o copo no alto`; },
     botoes: (p, d) => d.fim ? '' : `<button class="bt fino ouro" data-act="pl-kanpai">Kanpai já</button>` },
 
   voto: { nome: 'Decisão do bando', ic: 'trip:rumores', fim: 'Encerrar',
@@ -135,7 +135,8 @@ const CENAS_ESPERA = {
 const eu0 = () => (M.jogadores || []).find(j => j.uid === Eu.uid) || {};
 /* quem respondeu primeiro (atendeu, quebrou o lacre) */
 const plAbriu = p => (M.jogadores || []).filter(j => plResp(j, p)).sort((a, b) => (a.pal.em || 0) - (b.pal.em || 0))[0] || null;
-const plNavioPausa = () => MANIFEST.anims.navio ? anim('navio', 2.6, { dur: 1.3 }) : ic('mar:navio_pirata', 128);
+const plNavioPausa = () => MANIFEST.anims.navio_bando && plaN().rev && plaPronto() ? anim('navio_bando', 2, { dur: 1.5 }) :   // depois do batismo, quem navega é o navio deles
+  MANIFEST.anims.navio ? anim('navio', 2.6, { dur: 1.3 }) : ic('mar:navio_pirata', 128);
 
 ACT['pl-fim'] = () => { if (!souMestre()) return; const p = plAtual(); if (p && p.k === 'denden') Sons.tocar('gatcha'); Palco.espiar = false; plFim(); };
 ACT['pl-espiar'] = () => { Palco.espiar = !Palco.espiar; if (!Palco.espiar) Palco.limpar(); Palco.fechei = null; Palco.chave = ''; Palco.ver(); };

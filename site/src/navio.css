@@ -144,3 +144,7 @@ details.nv-cons > summary { cursor: pointer; font-weight: 700; }
 @keyframes ttMira { 90% { opacity: 1; } 100% { opacity: 0; } } @keyframes ttMiraP { from { scale: 1.5; } to { scale: .8; } }
 @media (prefers-reduced-motion: reduce) { .tt-mira i { animation: none; } }
 .pm-hora { margin-top: 10px; } .pm-hora > summary { cursor: pointer; font: 400 20px/1.2 var(--display); } .pm-hora > summary small { font: 400 13px var(--body); opacity: .75; margin-left: 6px; } .pm-hora .chips { margin-top: 8px; }
+
+/* a folha que gira */
+.pt-folha.f0 { width: min(100%, min(76vh, 800px)); max-height: none; cursor: grab; touch-action: pan-y; outline-offset: 4px; } .pt-folha.f0.pega { cursor: grabbing; } .pt-folha.f0 > img { opacity: 0; } .pt-folha.f0.ok > img { opacity: 1; } .pt-folha.f0.ok.obra > img { opacity: .5; } .pt-folha.f0 > small { position: absolute; inset: 0; display: grid; place-content: center; color: #5f4026; } .pt-folha.f0.ok > small { display: none; }
+.pt-ang { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; } .pt-ang-s { width: 14px; } .pt-folha.f0:not(.cor) > img { mix-blend-mode: multiply; }
