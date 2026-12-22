@@ -11,7 +11,9 @@ VIEWS.diario = {
   depois(r) { const t = r.querySelector('#di-txt'); if (t) t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ACT['di-add'](); } }); }
 };
 ACT['di-add'] = () => { const t = $('#di-txt'), v = t.value.trim(); if (!v) return; Store.set(() => {}, v, { tipo: 'nota' }); };
-ACT['di-nova'] = () => confirmar(`Começar a sessão ${S().sessao + 1}? (O diário desta fica guardado.)`, () => Store.set(s => { s.sessao++; s.combate.log = []; }, 'Começou a sessão'));
+/* começar a sessão num lugar só: o Diário e o título do topo mudam juntos (antes o Diário só mudava o número dele) */
+ACT['di-nova'] = () => { const n = sessaoInfo().n + 1; confirmar(`Começar a sessão ${n}? O diário desta fica guardado.`, () => {
+  gravarEstado({ sessao: { n, nome: sessaoInfo().nome } }); Store.set(s => { s.sessao = n; s.combate.log = []; }, 'Começou a sessão'); setTimeout(() => ACT['ses-editar'](), 250); }, { titulo: 'Nova sessão', ok: `Começar a ${n}` }); };
 ACT['di-resumo'] = () => {
   const s = S(), d = s.diario.filter(x => x.sessao === s.sessao);
   const txt = `Sessão ${s.sessao} · arco ${s.xp.arco}\n` + d.map(x => `${hora(x.t)} ${x.tipo === 'nota' ? '★ ' : ''}${x.txt}`).join('\n');

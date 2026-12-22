@@ -1,0 +1,87 @@
+/* ═══════════ COMO EU FAÇO… (só o mestre) ═══════════
+   O mapa diz ONDE cada coisa mora; aqui é COMO se faz, em até três passos, com um botão que abre a aba e aponta
+   o botão certo na tela. Nasceu das perguntas do Fenrir ("como é que eu faço isso mesmo?").
+   Uma linha nova em COMO já entra na busca. s = o que apontar; pm = aba do Painel do mestre; faz = preparo antes de apontar. */
+const COMO = [
+  ['Antes da sessão', [
+    { q: 'Dar número e nome para a sessão', p: ['Clique no título lá em cima: “Sessão 1 · nome”.', 'Mude o nome. “Começar a próxima” já soma 1 no número.', 'Quer mostrar na tela de todos? Marque a caixinha antes de salvar.'], s: '.ses-bt', b: 'titulo episodio' },
+    { q: 'Escrever o jornal', p: ['Escreva a manchete, o texto e ponha uma foto. A prévia do lado mostra como fica.', 'Publicar: a News Coo passa e o jornal cai na tela de todos.'], r: 'jornal', s: '[data-act="jn-pub"]', b: 'noticia news coo' },
+    { q: 'Subir imagem, música ou efeito', p: ['No Painel do mestre: imagens ficam em Quadro; música e efeitos, em Som.', 'Dá para subir várias de uma vez.'], r: 'mesa', pm: 'quadro', s: '#mt-mestre [data-act="pm-enviar"]', b: 'mp3 foto arquivo som' },
+    { q: 'Montar uma luta e ver se ela é difícil', p: ['Ponha os inimigos. O site diz se é fácil, média, difícil ou mortal.', '“Levar para a luta” já abre o combate com eles.'], r: 'encontro', s: '[data-act="enc-add"]', b: 'encontro inimigo dificuldade' },
+    { q: 'Preparar a ilha', p: ['Crie a ilha, os NPCs e o que eles já sabem.', 'O cadeado mostra ou esconde de cada um. Nada aparece antes de você abrir.'], r: 'mundo', s: '[data-act="mu-ilha-nova"]', b: 'lugar npc mapa' },
+    { q: 'Deixar um amigo entrar na mesa', p: ['Escreva o e-mail do Google dele e clique em Liberar.', 'Ele entra pelo mesmo link que você usa.'], r: 'ajustes', s: '[data-act="mb-add"]', b: 'jogador novo convite email' }]],
+  ['Durante a sessão', [
+    { q: 'Mostrar uma imagem para todos', p: ['Painel do mestre › Quadro. Clique na imagem: ela aparece no quadro de todo mundo.', '“Esconder” tira.'], r: 'mesa', pm: 'quadro', s: '#mt-mestre .pm-corpo', b: 'cena lugar foto quadro' },
+    { q: 'Apontar uma coisa na imagem', p: ['Com uma imagem no quadro, clique no ◎ do canto e depois no lugar.', 'Todo mundo vê a mira por alguns segundos.'], r: 'mesa', s: '#qd-foco-bt', b: 'foco mira destaque' },
+    { q: 'Pedir um teste a eles', p: ['Painel do mestre › Em cena. Escolha a perícia e quem rola.', 'Cada um recebe um cartão com o botão de rolar. A CD só aparece se você deixar.'], r: 'mesa', pm: 'cena', s: '[data-act="pt-pedir"]', b: 'percepcao salvaguarda cd rolar' },
+    { q: 'Soltar um efeito na tela (tremor, Haki do Rei, rajada…)', p: ['Painel do mestre › Em cena › Efeitos na tela. Um clique e aparece para todos.', 'DON!, Vivre Card, Log Pose e passagem de tempo têm um campo para o texto.'], r: 'mesa', pm: 'cena', s: '[data-act="cn-fx"]', b: 'don vivre card log pose escuridao' },
+    { q: 'Passar o tempo', p: ['Painel do mestre › Tempo. +1 h, +8 h ou +1 dia.', 'Com a caixinha marcada, o céu corre na tela de todos.'], r: 'mesa', pm: 'tempo', s: '#mt-mestre [data-act="pm-tempo"]', b: 'relogio dia noite descanso clima' },
+    { q: 'Mostrar o nome do arco ou do episódio na tela', p: ['Painel do mestre › Comando › Título na tela.', 'Os botões prontos usam o arco e a sessão de agora.'], r: 'mesa', pm: 'mesa', s: '#pm-tit', b: 'titulo arco episodio' },
+    { q: 'Mandar um recado para todos', p: ['Painel do mestre › Comando › Den Den Mushi. Escreva e clique em Avisar.'], r: 'mesa', pm: 'mesa', s: '#pm-aviso', b: 'aviso denden mensagem' },
+    { q: 'Liberar uma aba para os jogadores', p: ['Painel do mestre › Comando › Liberar para os jogadores.', 'Cadeado aberto: eles veem.'], r: 'mesa', pm: 'mesa', s: '#mt-mestre [data-act="pm-liberar"]', b: 'jornal tripulacao cadeado trancar' },
+    { q: 'Começar uma luta', p: ['Jogadores entram com um clique. Inimigos: “Inimigo do Manual” ou “Criatura rápida”.', 'Role a iniciativa e clique em Começar combate.'], r: 'combate', s: '[data-act="cb-add-pcs"]', b: 'iniciativa turno batalha' },
+    { q: 'Batalha enorme, exército contra exército', p: ['Painel do mestre › Comando › Teste de Guerra.', 'Vale também para frotas. O site soma e mostra o resultado para todos.'], r: 'mesa', pm: 'mesa', s: '[data-act="gr-abrir"]', b: 'guerra frota exercito' },
+    { q: 'Teste de Navegação', p: ['Painel do mestre › Comando. O site acha o navegador e a CD do mar sozinho.', 'Falhou? Vá em Viagem e role o encontro.'], r: 'mesa', pm: 'mesa', s: '[data-act="pm-nav"]', b: 'mar viagem log pose' },
+    { q: 'Rolar escondido', p: ['Marque “secreta” antes de rolar. Só você vê.'], r: 'mesa', s: '.ck-mini', b: 'dado segredo' },
+    { q: 'Tirar uma dúvida de regra na hora', p: ['Tecla P em qualquer aba. Pergunte do seu jeito.', 'A resposta vem com a página do livro.'], r: 'oraculo', s: '#vista input', b: 'livro regra pergunta' }]],
+  ['Depois da luta e no fim', [
+    { q: 'Dar XP de uma luta que caiu de improviso', p: ['Em Encontro, confira se “improvisado” está marcado e quem lutou.', 'Registrar vitória: divide só entre quem participou.'], r: 'encontro', s: '[data-act="enc-vitoria"]', b: 'xp barra bonus vitoria' },
+    { q: 'Dar XP sem montar o encontro', p: ['Escreva o que foi, o XP total e quem lutou.'], r: 'barra', s: '[data-act="bx-manual"]', b: 'xp mao' },
+    { q: 'Fechar o arco: todo mundo sobe de nível', p: ['Confira quem está com a barra cheia (sobe 2).', 'Feche. Cada jogador recebe na tela o que ganha no nível novo.', 'Ele muda o nível na planilha e clica em Atualizar ficha.'], r: 'barra', s: '[data-act="bx-marco"]', b: 'nivel marco upar subir' },
+    { q: 'Mudar a recompensa de alguém', p: ['Mude o valor. Publicar cartaz faz ele cair na tela de todos.'], r: 'recompensas', s: '#vista input[type="number"]', b: 'cartaz berries procurado' },
+    { q: 'Levar o resumo da sessão para o chat de lore', p: ['“Copiar resumo” junta tudo que o site anotou e as suas notas.'], r: 'diario', s: '[data-act="di-resumo"]', b: 'diario copiar chatgpt' },
+    { q: 'Guardar uma cópia de tudo', p: ['Baixa um arquivo com a mesa inteira. Faça de vez em quando.'], r: 'ajustes', s: '[data-act="aj-baixar"]', b: 'backup salvar seguranca' },
+    { q: 'Ver a tela do jeito que um jogador vê', p: ['Escolha o jogador. Você vê a aba dele, no modo dele.'], r: 'personagem', s: '[data-act="espiar"]', b: 'espiar ficha jogador' }]]
+];
+const comoLista = COMO.flatMap(([, l]) => l);
+const Holofote = {
+  t: null,
+  tirar() { clearTimeout(this.t); const e = document.getElementById('holofote'); if (e) e.remove(); },
+  em(alvo, txt) {
+    this.tirar(); const h = Object.assign(document.createElement('div'), { id: 'holofote', className: 'holofote' }); h.setAttribute('role', 'status'); h.innerHTML = `<i></i><b>${esc(txt || 'É aqui')}</b>`; document.body.appendChild(h);
+    const por = () => { if (!h.isConnected) return; const r = alvo.getBoundingClientRect(), v = r.width > 0 && r.bottom > 0 && r.top < innerHeight; h.hidden = !v; if (v) { const m = 8, i = h.firstChild; Object.assign(i.style, { left: r.left - m + 'px', top: r.top - m + 'px', width: r.width + 2 * m + 'px', height: Math.min(r.height, innerHeight) + 2 * m + 'px' }); const b = h.lastChild, baixo = r.bottom + 54 < innerHeight; b.style.left = clamp(r.left, 8, innerWidth - 220) + 'px'; b.style.top = (baixo ? r.bottom + 16 : Math.max(8, r.top - 50)) + 'px'; b.classList.toggle('acima', !baixo); } requestAnimationFrame(por); };
+    por(); this.t = setTimeout(() => this.tirar(), 9000);
+  }
+};
+document.addEventListener('pointerdown', () => Holofote.tirar(), true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') Holofote.tirar(); }, true);
+async function comoMostrar(c) {
+  Holofote.tirar(); if (Modal.aberto()) Modal.fechar(); const espera = t => new Promise(r => setTimeout(r, t));
+  if (c.r && App.rota !== c.r) { App.ir(c.r); await espera(450); }
+  const ver = () => $$(c.s).find(x => x.getClientRects().length && !x.closest('[hidden]'));
+  if (c.pm) { const j = $('#jan-mestre, .jan:has(#mt-mestre)'); if (j && j.classList.contains('minimizada')) { const b = j.querySelector('[data-act="jan-min"]'); if (b) b.click(); } ACT['mt-aba']({ dataset: { a: c.pm } }); await espera(200); }
+  let el = null; for (let i = 0; i < 12 && !el; i++) { $$(c.s).forEach(x => { const d = x.closest('details:not([open])'); if (d) d.open = true; }); el = ver(); if (!el) await espera(180); }
+  if (!el) return toast(`A aba é esta. ${c.falta || 'O botão aparece quando houver o que mexer.'}`, { tempo: 6000 });
+  el.scrollIntoView({ block: 'center', behavior: 'instant' }); await espera(80); Holofote.em(el, 'É aqui'); return true;
+}
+ACT['como-ver'] = el => comoMostrar(comoLista[+el.dataset.i]);
+function comoHTML() {
+  let i = 0; return COMO.map(([g, l]) => `<h3 class="el-sub">${esc(g)}</h3><div class="como-gr">${l.map(c => { const k = i++; return `<article class="mapa-it como-it" data-busca="${esc([c.q, c.b, ...c.p].join(' '))}"><h4>${esc(c.q)}</h4><ol>${c.p.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button class="bt fino bom" data-act="como-ver" data-i="${k}">Me mostra onde</button></article>`; }).join('')}</div>`).join('');
+}
+/* a página do mapa ganha o "Como eu faço…" em cima; o resto vira consulta */
+(() => { const orig = VIEWS.mapa.render; VIEWS.mapa.titulo = 'Como eu faço…'; VIEWS.mapa.render = function () { const h = orig.apply(this, arguments); if (!souMestre()) return h;
+  return h.replace('Onde acho o quê</h1>', 'Como eu faço…</h1>').replace('Quando bater dúvida sobre onde fica alguma coisa. Clique em Ir para abrir a aba.', 'Procure com as suas palavras. “Me mostra onde” abre a aba e aponta o botão. Atalho: tecla H.')
+    .replace('placeholder="Buscar (ex.: nome, XP, exaustão, navio)"', 'placeholder="Ex.: título, XP, teste, jornal, passar o tempo"')
+    .replace('<h2>Minha dúvida é…</h2>', comoHTML() + '<h2>Minha dúvida é…</h2>'); }; })();
+/* tecla H (ou ?): busca rápida por cima de qualquer aba; embaixo, os atalhos do teclado */
+const _atalhos = ACT['atalhos'];
+ACT['atalhos'] = () => {
+  if (!souMestre()) return _atalhos();
+  Modal.abrir(`<h2>Como eu faço…</h2><input id="como-q" type="search" placeholder="Ex.: título, XP, teste, jornal, passar o tempo" aria-label="O que você quer fazer"><div id="como-res">${comoRes('')}</div>
+    <div class="modal-bts"><button class="bt fino" data-act="como-atalhos">Atalhos do teclado</button><button class="bt fino" data-rota="mapa">Ver a lista toda</button></div>`, { classe: 'larga como-modal', titulo: 'Como eu faço' });
+};
+ACT['como-atalhos'] = () => _atalhos();
+const COMO_COMUNS = ['Dar número e nome para a sessão', 'Pedir um teste a eles', 'Soltar um efeito na tela (tremor, Haki do Rei, rajada…)', 'Mostrar uma imagem para todos', 'Dar XP de uma luta que caiu de improviso', 'Fechar o arco: todo mundo sobe de nível'];
+function comoRes(q) {
+  const w = sem(q).split(/\s+/).filter(x => x.length > 1), l = w.length ? comoLista.map(c => { const t = sem(c.q), o = sem([c.b, ...c.p].join(' ')); return [c, w.reduce((a, x) => a + (t.includes(x) ? 3 : o.includes(x) ? 1 : -2), 0)]; }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]) : comoLista.filter(c => COMO_COMUNS.includes(c.q));
+  if (!l.length) return '<p class="nota">Não achei. Tente outra palavra, ou pergunte ao livro com a tecla P.</p>';
+  return `<div class="como-gr">${l.map(c => `<article class="mapa-it como-it"><h4>${esc(c.q)}</h4><ol>${c.p.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button class="bt fino bom" data-act="como-ver" data-i="${comoLista.indexOf(c)}">Me mostra onde</button></article>`).join('')}</div>`;
+}
+document.addEventListener('input', e => { if (e.target && e.target.id === 'como-q') $('#como-res').innerHTML = comoRes(e.target.value); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'como-q') { const b = $('#como-res [data-act="como-ver"]'); if (b) b.click(); } });
+
+/* a janela da sessão também pode mostrar o título na tela de todos */
+(() => { const ab = ACT['ses-editar'], ok = ACT['pm-sessao'];
+  ACT['ses-editar'] = () => { ab(); const m = document.querySelector('#modal .modal-bts'); if (m && !$('#pm-ses-tela')) m.insertAdjacentHTML('beforebegin', '<label class="check"><input type="checkbox" id="pm-ses-tela"> Mostrar o nome da sessão na tela de todos agora</label>'); };
+  ACT['pm-sessao'] = () => { const t = ($('#pm-ses-tela') || {}).checked, nome = ($('#pm-ses-nome') || {}).value, n = ($('#pm-ses-n') || {}).value; ok(); if (t && String(nome || '').trim()) avisar('titulo', nome.trim().slice(0, 60), { sup: 'Sessão ' + n, sub: '' }); }; })();
+if (window.__expor) Object.assign(window, { COMO, comoLista, comoMostrar, comoRes });
