@@ -61,9 +61,9 @@ async function comoMostrar(c) {
   el.scrollIntoView({ block: 'center', behavior: 'instant' }); await espera(80); Holofote.em(el, 'É aqui'); return true;
 }
 ACT['como-ver'] = el => comoMostrar(comoLista[+el.dataset.i]);
-function comoHTML() {
-  let i = 0; return COMO.map(([g, l]) => `<h3 class="el-sub">${esc(g)}</h3><div class="como-gr">${l.map(c => { const k = i++; return `<article class="mapa-it como-it" data-busca="${esc([c.q, c.b, ...c.p].join(' '))}"><h4>${esc(c.q)}</h4><ol>${c.p.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button class="bt fino bom" data-act="como-ver" data-i="${k}">Me mostra onde</button></article>`; }).join('')}</div>`).join('');
-}
+/* uma pergunta por linha: só a escolhida abre os passos e o botão (antes eram seis tutoriais abertos de uma vez) */
+const comoItem = (c, ab, grupo) => `<details class="mapa-it como-it" name="${grupo}" data-busca="${esc([c.q, c.b, ...c.p].join(' '))}" ${ab ? 'open' : ''}><summary>${esc(c.q)}</summary><ol>${c.p.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button class="bt fino bom" data-act="como-ver" data-i="${comoLista.indexOf(c)}">Me mostra onde</button></details>`;
+function comoHTML() { return COMO.map(([g, l]) => `<h3 class="el-sub">${esc(g)}</h3><div class="como-gr">${l.map(c => comoItem(c, false, 'como-pag')).join('')}</div>`).join(''); }
 /* a página do mapa ganha o "Como eu faço…" em cima; o resto vira consulta */
 (() => { const orig = VIEWS.mapa.render; VIEWS.mapa.titulo = 'Como eu faço…'; VIEWS.mapa.render = function () { const h = orig.apply(this, arguments); if (!souMestre()) return h;
   return h.replace('Onde acho o quê</h1>', 'Como eu faço…</h1>').replace('Quando bater dúvida sobre onde fica alguma coisa. Clique em Ir para abrir a aba.', 'Procure com as suas palavras. “Me mostra onde” abre a aba e aponta o botão. Atalho: tecla H.')
@@ -81,7 +81,7 @@ const COMO_COMUNS = ['Dar número e nome para a sessão', 'Pedir um teste a eles
 function comoRes(q) {
   const w = sem(q).split(/\s+/).filter(x => x.length > 1), l = w.length ? comoLista.map(c => { const t = sem(c.q), o = sem([c.b, ...c.p].join(' ')); return [c, w.reduce((a, x) => a + (t.includes(x) ? 3 : o.includes(x) ? 1 : -2), 0)]; }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]) : comoLista.filter(c => COMO_COMUNS.includes(c.q));
   if (!l.length) return '<p class="nota">Não achei. Tente outra palavra, ou pergunte ao livro com a tecla P.</p>';
-  return `<div class="como-gr">${l.map(c => `<article class="mapa-it como-it"><h4>${esc(c.q)}</h4><ol>${c.p.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button class="bt fino bom" data-act="como-ver" data-i="${comoLista.indexOf(c)}">Me mostra onde</button></article>`).join('')}</div>`;
+  return `<div class="como-l">${l.map((c, i) => comoItem(c, w.length && !i, 'como-jan')).join('')}</div>`;   /* procurou: a primeira resposta já vem aberta */
 }
 document.addEventListener('input', e => { if (e.target && e.target.id === 'como-q') $('#como-res').innerHTML = comoRes(e.target.value); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'como-q') { const b = $('#como-res [data-act="como-ver"]'); if (b) b.click(); } });

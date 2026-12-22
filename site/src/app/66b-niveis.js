@@ -45,12 +45,12 @@ function nvGerais(f, n, dv) {
   if (n % 2 === 0 && n <= 10) out.push({ n: '+3 Pontos de Treinamento', t: 'Para aprender os treinamentos do capítulo 5. Dá para guardar e juntar.', pg: 176, esc: true });
   return out;
 }
-function nvItemHTML(x, est) {
-  const ops = (x.ops || []).length ? `<p class="nv-ops">Opções: ${x.ops.map(o => esc(o.n)).join(' · ')}</p>` : '';
-  const ler = x.k === 'tec' || x.k === 'aux' ? 'Ver a Técnica do livro' : 'Ler tudo';
-  return `<li class="nv-it ${x.esc ? 'esc' : ''}"><p class="nv-n"><b>${esc(x.n)}</b>${x.pai ? ` <small>parte de “${esc(x.pai)}”</small>` : ''}${x.k === 'repete' ? ' <small>de novo</small>' : ''}${x.esc ? ' <span class="nv-tag">você escolhe</span>' : ''}</p>
-    ${x.t ? `<p class="nv-t">${esc(x.t)}</p>` : ''}${ops}
-    ${est || x.pg ? `<details class="nv-ler" data-n="${esc(x.n)}" data-pai="${esc(x.pai || '')}" data-pg="${x.pg || ''}" data-est="${esc(est || '')}" data-k="${esc(x.k || '')}" data-txt="${esc(x.t || '')}"><summary>${ler}${x.pg ? ` <small>LJ p. ${x.pg}</small>` : ''}</summary><div class="nv-txt"><p class="nota">Abrindo…</p></div></details>` : ''}</li>`;
+function nvItemHTML(x, est, feito) {
+  const ops = (x.ops || []).length ? `<p class="nv-ops">Opções: ${x.ops.map(o => esc(o.n)).join(' · ')}</p>` : '', ponto = /pontos de treinamento/i.test(x.n);
+  const ler = x.k === 'tec' || x.k === 'aux' ? 'Ver a Técnica do livro' : 'Ler tudo', tag = !x.esc ? '' : feito ? ' <span class="nv-tag novo">já na sua ficha</span>' : ponto ? ' <span class="nv-tag guarda">dá para guardar</span>' : ' <span class="nv-tag">você escolhe</span>';
+  const tit = `<b>${esc(x.n)}</b>${x.pai ? ` <small>parte de “${esc(x.pai)}”</small>` : ''}${x.k === 'repete' ? ' <small>de novo</small>' : ''}${tag}`, corpo = `${x.t ? `<p class="nv-t">${esc(x.t)}</p>` : ''}${ops}
+    ${est || x.pg ? `<details class="nv-ler" data-n="${esc(x.n)}" data-pai="${esc(x.pai || '')}" data-pg="${x.pg || ''}" data-est="${esc(est || '')}" data-k="${esc(x.k || '')}" data-txt="${esc(x.t || '')}"><summary>${ler}${x.pg ? ` <small>LJ p. ${x.pg}</small>` : ''}</summary><div class="nv-txt"><p class="nota">Abrindo…</p></div></details>` : ''}`;
+  return feito && x.esc ? `<li class="nv-it feito"><details><summary class="nv-n">${tit}</summary>${corpo}</details></li>` : `<li class="nv-it ${x.esc && !ponto ? 'esc' : ''}"><p class="nv-n">${tit}</p>${corpo}</li>`;
 }
 function nvModalHTML() {
   const f = NIV.f, n = NIV.n, N = (window.CATALOGO || {}).niveis || {}, Ls = nvEstilos(f), tot = num(f.nivel) || 1;
@@ -68,9 +68,9 @@ function nvModalHTML() {
       <p class="nota">Multiestilo: cada nível novo vai para um estilo só. Aqui você vê o que ${esc(E ? E.nome : '')} dá no ${k}º nível dele.</p>` : ''}
     ${typeof fpAnotarHTML === 'function' ? fpAnotarHTML(f, n, E, k, itens, fr) : ''}
     ${D ? `<section class="nv-sec"><h3>${ic('modos:regras', 32)} Do seu estilo: ${esc(D.nome)} <small>${k}º nível${D.exclusivo ? ' · estilo exclusivo 2.1' : ''}</small></h3>
-      ${itens.length ? `<ul class="nv-lista">${itens.map(x => nvItemHTML(x, D.exclusivo ? E.id : '')).join('')}</ul>` : '<p class="nota">Neste nível o estilo não traz característica nova: valem os ganhos de todo nível, logo abaixo.</p>'}</section>`
+      ${itens.length ? `<ul class="nv-lista">${itens.map(x => nvItemHTML(x, D.exclusivo ? E.id : '', fpFeito(f, n, E, k, x))).join('')}</ul>` : '<p class="nota">Neste nível o estilo não traz característica nova: valem os ganhos de todo nível, logo abaixo.</p>'}</section>`
     : `<p class="nota">Não reconheci o estilo da ficha (“${esc(f.estilo || 'vazio')}”). Os ganhos de todo nível estão abaixo; o do estilo fica no livro, cap. 3.</p>`}
-    ${fr.length ? `<section class="nv-sec"><h3>${ic('itensop:akuma_no_mi', 32)} Da Akuma no Mi${f.akuma ? ': ' + esc(f.akuma) : ''}</h3><ul class="nv-lista">${fr.map(x => nvItemHTML(x, '')).join('')}</ul></section>` : ''}
+    ${fr.length ? `<section class="nv-sec"><h3>${ic('itensop:akuma_no_mi', 32)} Da Akuma no Mi${f.akuma ? ': ' + esc(f.akuma) : ''}</h3><ul class="nv-lista">${fr.map(x => nvItemHTML(x, '', fpFeito(f, n, E, k, x, true))).join('')}</ul></section>` : ''}
     ${typeof fpFrutaNivel === 'function' ? fpFrutaNivel(n, f) : ''}
     <section class="nv-sec"><h3>${ic('poderes:subir_nivel', 32)} De todo nível</h3><ul class="nv-lista">${ger.map(x => nvItemHTML(x, '')).join('')}</ul></section>
     <p class="nota">Nada aqui muda a sua ficha sozinho. Na dúvida, vale o livro e o mestre.${n === 4 || n === 8 || n === 12 || n === 16 ? ' Multiestilo e Maestrias: LJ p. 113 e 117, se o mestre usar.' : ''}</p>${NIV.extra || ''}`;

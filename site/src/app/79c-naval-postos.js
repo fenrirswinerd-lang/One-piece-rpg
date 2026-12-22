@@ -48,7 +48,7 @@ function bnPostoHTML(b) {
     : `<p class="nota">${jaRolei ? 'Você já rolou este tiro. Olhe o registro.' : 'Quando o mestre mandar fogo, aparece aqui o botão para você rolar.'}</p>`;
   else if (j.posto === 'reparo') acao = `<div class="linha-bts"><button class="bt fino" data-act="bn-j-reparo">Rolar o Reparo Emergencial (Sabedoria, CD 15)</button></div><p class="nota">Só o Carpinteiro rola. Leva 1 minuto e gasta 1d4 kits de construção.</p>`;
   else if (j.posto === 'proteger') acao = niv >= 8 ? '<p class="nota">Valendo: você pula o seu turno no Combate e o navio fica mais difícil de acertar.</p>' : `<p class="nota"><b class="ruim">Ainda não vale:</b> o livro pede 8º nível${niv ? ` (você está no ${niv}º)` : ''}.</p>`;
-  return `<section class="pap bn-posto"><h2>${ic('mesa:tripulacao', 32)} Seu posto no ${esc(nav.nome)}</h2>
+  return `<section class="pap bn-posto"><h2>${ic('mesa:tripulacao', 32)} Seu posto no ${esc(nav.nome)} ${hbAjuda('Postos e lance')}</h2>
     <div class="bn-postos">${BN_POSTOS.map(([k, t, i]) => `<button class="${j.posto === k ? 'on' : ''}" data-act="bn-posto" data-k="${k}">${ic(i, 32)}<span>${t}</span></button>`).join('')}</div>
     ${P ? `<p class="bn-posto-d">${esc(P[3])}</p>${acao}` : '<p class="nota">Escolha onde você está no navio. Dá para trocar a qualquer hora.</p>'}
     ${lnJogHTML(b)}${bnPostosLista()}</section>`;
@@ -62,7 +62,7 @@ function bnPostosLista() {
 function bnTripHTML(b) {
   const nav = bnBando(b); if (!nav) return '';
   const man = (M.jogadores || []).filter(j => j.manobra && j.posto === 'leme' && Date.now() - j.manobra.em < 600000), lista = bnPostosLista(), prot = bnProt(nav), hda = bnHda(nav);
-  return `<section class="pap bn-trip"><h2>${ic('mesa:tripulacao', 32)} Tripulação a postos</h2>
+  return `<section class="pap bn-trip"><h2>${ic('mesa:tripulacao', 32)} Tripulação a postos ${hbAjuda('Postos e lance')}</h2>
     ${lista || `<p class="nota">Ninguém escolheu posto ainda. ${b.publico ? 'Os jogadores escolhem na aba Batalha naval deles.' : 'Ligue “Mostrar esta aba para os jogadores”: aí eles escolhem o posto e agem.'}</p>`}
     ${lnMestreHTML(b)}
     ${prot || hda ? `<p class="bn-trip-b">${prot ? `Protegendo: <b>+${prot} na CR</b>. ` : ''}${hda ? 'Homem das Armas: <b>+3 nos tiros</b>.' : ''}</p>` : ''}

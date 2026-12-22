@@ -49,14 +49,17 @@ function fpAnotar(f, n, E, k, itens, fr) {
     else if (/auxiliar/i.test(x.n)) { const li = { 1: 1, 6: 3, 12: 5 }[n]; L.push({ t: x.n, o: li ? `Akuma no Mi, X${4 + li}` : 'Akuma no Mi, coluna X', ok: li ? cel(f.tecAkuma, li, true) : null }); }
     else L.push({ t: x.n, o: 'Akuma no Mi, coluna B', ok: null });
   });
-  if (n % 2 === 0 && n <= 10) { const livre = num(f.pt) != null ? num(f.pt) - (num(f.ptGastos) || 0) : null; L.push({ t: livre > 0 ? `Pontos de Treinamento: ${livre} livre${livre > 1 ? 's' : ''}` : 'Pontos de Treinamento', o: 'Personalização e Inventário, Treinamentos. Dá para guardar', ok: livre != null && livre <= 0 ? true : null }); }
+  if (n % 2 === 0 && n <= 10) { const livre = num(f.pt) != null ? num(f.pt) - (num(f.ptGastos) || 0) : null; L.push({ t: livre > 0 ? `Pontos de Treinamento: ${livre} livre${livre > 1 ? 's' : ''}` : 'Pontos de Treinamento', o: 'Personalização e Inventário, Treinamentos. Dá para guardar', ok: livre != null && livre <= 0 ? true : null, guarda: livre > 0 ? livre : 0 }); }
   return L;
 }
+/* este item já está na ficha? (usado no guia do nível: escolha feita fica recolhida) */
+const fpFeito = (f, n, E, k, x, fruta) => n <= (num(f.nivel) || 1) && (fpAnotar(f, n, E, k, fruta ? [] : [x], fruta ? [x] : [])[1] || {}).ok === true;
 function fpAnotarHTML(f, n, E, k, itens, fr) {
-  const tot = num(f.nivel) || 1, L = fpAnotar(f, n, E, k, itens, fr), ja = n <= tot, falta = L.filter(x => x.ok === false).length;
-  return `<details class="fp-anotar" ${ja ? 'open' : ''}><summary>${ic('modos:regras', 32)} ${ja ? `Na sua ficha do Docs: ${falta ? `<b>falta${falta > 1 ? 'm' : ''} ${falta}</b>` : '<b class="ok">tudo anotado</b>'}` : 'O que você vai escrever na ficha'}</summary>
-    <p class="nota">Mudou o nível em <b>Valores, G7</b>, a ficha já calcula sozinha: PV, PP, Proficiência, Dados de Vida e Pontos de Treinamento. O resto é com você:</p>
-    <ul>${L.map(x => `<li class="${!ja ? '' : x.ok === true ? 'ok' : x.ok === false ? 'falta' : 'ver'}"><span class="fp-m" aria-label="${!ja ? '' : x.ok === true ? 'já está' : x.ok === false ? 'falta' : 'confira'}">${!ja ? '·' : x.ok === true ? '✓' : x.ok === false ? '○' : '?'}</span><div><b>${esc(x.t)}</b><small>${esc(x.o)}</small></div>${x.copia && x.ok === false ? `<button class="bt fino" data-act="fp-copiar" data-t="${esc(x.copia)}">Copiar o nome</button>` : ''}</li>`).join('')}</ul>
+  const tot = num(f.nivel) || 1, L = fpAnotar(f, n, E, k, itens, fr), ja = n <= tot, falta = L.filter(x => x.ok === false).length, livre = (L.find(x => x.guarda) || {}).guarda || 0, est = x => !ja ? '' : x.ok === true ? 'ok' : x.ok === false ? 'falta' : x.guarda ? 'guarda' : 'ver';
+  const M_ = { ok: ['✓', 'já está'], falta: ['○', 'falta'], guarda: ['+', 'dá para guardar'], ver: ['·', 'o site não consegue conferir este'], '': ['·', ''] }, exp = `Mudou o nível em <b>Valores, G7</b>, a ficha já calcula sozinha: PV, PP, Proficiência, Dados de Vida e Pontos de Treinamento.`;
+  return `<details class="fp-anotar" ${ja ? 'open' : ''}><summary>${ic('modos:regras', 32)} ${ja ? `${falta ? `Na sua ficha do Docs <b>falta${falta > 1 ? 'm' : ''} ${falta}</b>` : `<b class="ok">Obrigatório concluído</b>`}${livre ? ` <span class="fp-livre">${livre} ponto${livre > 1 ? 's' : ''} livre${livre > 1 ? 's' : ''}</span>` : ''}` : 'O que você vai escrever na ficha'}</summary>
+    ${falta || !ja ? `<p class="nota">${exp} O resto é com você:</p>` : `<details class="fp-exp"><summary>O que a ficha calcula sozinha</summary><p class="nota">${exp}</p></details>`}
+    <ul>${L.map(x => `<li class="${est(x)}"><span class="fp-m" aria-label="${M_[est(x)][1]}" title="${M_[est(x)][1]}">${M_[est(x)][0]}</span><div><b>${esc(x.t)}</b><small>${esc(x.o)}${est(x) === 'ver' ? ' (confira você: daqui eu não consigo ver)' : ''}</small></div>${x.copia && x.ok === false ? `<button class="bt fino" data-act="fp-copiar" data-t="${esc(x.copia)}">Copiar o nome</button>` : ''}</li>`).join('')}</ul>
     ${fpMeu(f) ? `<div class="linha-bts">${fpBts()}<button class="bt bom fino" data-act="jg-atualizar">Reler a ficha</button></div>` : ''}</details>`;
 }
 const fpMeu = f => !!f && (!souMestre() || alvoUid() !== Eu.uid) && !!(eu() || {}).fichaJson;   // no Grupo do mestre a ficha é de outra pessoa

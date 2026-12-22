@@ -34,7 +34,7 @@ const MAPA_ABAS = [
     ['mapa', 'Está perdido.', 'Esta página.']]],
   ['Regras', [
     ['oraculo', 'Tirar uma dúvida de regra no meio da sessão (tecla P).', 'Você pergunta do seu jeito; ele responde com a página do livro e faz a conta. Guarda as decisões da mesa.'],
-    ['colinha', 'Deu branco sobre nível e recompensa.', 'Roteiro da sessão (músicas, o que preparar) e o XP em três perguntas.'],
+    ['colinha', 'Deu branco sobre nível e recompensa.', 'Roteiro da sessão (músicas, o que preparar) e o XP em duas perguntas.'],
     ['escudo', 'Qualquer dúvida de regra.', 'Todas as regras com página do livro, busca e selos “não esquece disso”.'],
     ['regras', 'Quer tudo numa página só.', 'Regras rápidas: condições, exaustão, morte, descansos, turba, mares. (Fora do menu; aberta por um botão no Regras com página.)'],
     ['tabelas', 'Precisa inventar na hora com dado.', 'Tabelas do Guia do Narrador: eventos, personalidade, encontros.'],
@@ -42,7 +42,7 @@ const MAPA_ABAS = [
   ['Mar e progresso', [
     ['viagem', 'Navegando.', 'Clima do dia, encontro no mar, teste de navegação.'],
     ['tesouro', 'Acharam um tesouro. (Fica junto de Viagem: botões no topo.)', 'Tabela d100, mostrar e entregar.'],
-    ['barra', 'Fechar arco ou conferir XP de improviso.', 'XP em três perguntas, barra de cada um, fechar o arco (avisa todos na tela).']]],
+    ['barra', 'Fechar arco ou conferir XP de improviso.', 'XP em duas perguntas, barra de cada um, fechar o arco (avisa todos na tela).']]],
   ['Ajustes', [['ajustes', 'Mudar regra da casa ou guardar cópia.', 'Fichas dos jogadores, regras da casa, o que eles enxergam, cópia de segurança.']]]
 ];
 const MAPA_PARECIDAS = [

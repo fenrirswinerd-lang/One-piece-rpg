@@ -129,7 +129,8 @@ const hbCorpo = h => `<ol class="hb-passos">${h.como.map(x => `<li>${x}</li>`).j
 const hbAcha = t => HB.find(h => h.t === t) || HB.find(h => (h.antes || '').split(', ').includes(t));
 /* o "?" ao lado das coisas: explica aquela regra ali mesmo, sem sair da tela. O jogador vê a versão dele, quando existe */
 const hbAjuda = t => { const h = hbAcha(t); return !h || (!souMestre() && !h.j) ? '' : `<button class="hb-q" data-act="hb-ajuda" data-t="${esc(h.t)}" title="Como funciona: ${esc(h.t)}" aria-label="Como funciona: ${esc(h.t)}">?</button>`; };
-ACT['hb-ajuda'] = el => { const h = hbAcha(el.dataset.t); if (!h) return; const m = souMestre();
+ACT['hb-ajuda'] = el => { const h = hbAcha(el.dataset.t); if (!h) return; const m = souMestre(), jan = el.closest('#modal, .modal');
+  if (jan) { const ab = jan.querySelector('.hb-dentro'); if (ab) return ab.remove(); return el.closest('h1, h2, h3, p, div').insertAdjacentHTML('afterend', `<div class="hb-dentro"><p class="hb-frase">${h.para}</p><ol class="hb-passos">${(m ? h.como : h.j || h.como).map(x => `<li>${x}</li>`).join('')}</ol></div>`); }   /* já está numa janela: explica ali mesmo, sem fechar o que ele estava fazendo */
   Modal.abrir(`<h2>${ic(h.ic, 32)} ${h.t}</h2><p class="hb-frase">${m || !h.j ? h.para : h.para.replace(/você/g, 'o mestre')}</p>${m ? hbCorpo(h) : `<ol class="hb-passos">${h.j.map(x => `<li>${x}</li>`).join('')}</ol>${hbObra(h)}`}<div class="modal-bts"><button class="bt" data-act="modal-fechar">Entendi</button></div>`, { classe: 'larga', titulo: h.t }); };
 function homebrewHTML() {
   const gs = [...new Set(HB.map(h => h.g))], q = sem(HbUI.q);

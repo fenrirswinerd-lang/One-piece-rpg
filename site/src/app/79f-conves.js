@@ -69,7 +69,7 @@ function abBotaoHTML(b, n, alvo) {
 ACT['ab-abrir'] = () => { if (!souMestre()) return; const b = bn(), n = bnSel(b), alvo = n && bnAlvoDe(b, n); if (!n || !alvo) return;
   const e = mjEfe(), nJog = (M.jogadores || []).length, meu = n.lado === 'bando' ? n : alvo, outro = meu === n ? alvo : n;
   const nossos = meu.frotaId || !e ? Math.round(((NV.tam[meu.tamanho] || NV.tam.Pequeno).trip) * 0.4) : Math.max(0, nvN(e.tot) - nJog), deles = Math.round(((NV.tam[outro.tamanho] || NV.tam.Pequeno).trip) * 0.6);
-  Modal.abrir(`<h2>${ic('mesa:tripulacao', 32)} Abordar: ${esc(meu.nome)} × ${esc(outro.nome)}</h2>
+  Modal.abrir(`<h2>${ic('mesa:tripulacao', 32)} Abordar: ${esc(meu.nome)} × ${esc(outro.nome)} ${hbAjuda('Abordagem')}</h2>
     <p class="nota">Regra da casa. Aqui lutam só os <b>marujos</b>, em grupo, com um d20 por lado a cada rodada. Os protagonistas e os inimigos com nome lutam no Combate.</p>
     <p class="nota"><b>Para que serve:</b> o resultado diz quem domina o convés e quantos marujos sobram de cada lado. Ele <b>não</b> decide a cena inteira: se a briga com o capitão ou os chefes acontece, e como, é sua narração.</p>
     <p class="nota"><b>Se a luta ainda vai acontecer:</b> a abordagem <b>não impede</b> que os protagonistas sejam cercados. Ela só pesa a favor ou contra eles: menos inimigos chegando, ou vantagem em algum momento específico (o primeiro ataque, por exemplo). Quem decide é você.</p>

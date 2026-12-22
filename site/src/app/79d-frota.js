@@ -78,7 +78,7 @@ VIEWS.frota = {
   render() {
     if (!souMestre()) return `<div class="tela-trancada">${ic('mesa:cadeado', 128)}<h1>Frota</h1><p class="nota">Só o mestre vê a frota inteira. Os navios do bando aparecem em Tripulação.</p></div>`;
     const L = frota(), R = Relogio.agora(), inp = (f, k, ph, w) => `<input value="${esc(f[k] || '')}" data-chg="fr-campo" data-id="${f.id}" data-k="${k}" placeholder="${ph}" maxlength="120" style="${w}" aria-label="${ph}">`;
-    return `<div class="frota-v"><h1>${ic('navios:galeao', 64)}Frota</h1>
+    return `<div class="frota-v"><h1>${ic('navios:galeao', 64)}Frota ${hbAjuda('Frota e rota fixa')}</h1>
       <section class="painel-cat"><p>Navios de figurantes, uma linha cada. Os números vêm do modelo do livro (LJ p. 320–321). Nada aqui precisa de ficha: você só desenvolve o navio que ganhar importância na história.</p>
         <div class="linha-bts"><label class="campo-inline">Modelo <select id="fr-modelo">${Object.keys(NV.modelo).map(m => `<option>${m}</option>`).join('')}</select></label>
           <label class="campo-inline">Lado <select id="fr-lado">${FR_LADOS.map(([k, t]) => `<option value="${k}" ${k === 'inimigo' ? 'selected' : ''}>${t}</option>`).join('')}</select></label>

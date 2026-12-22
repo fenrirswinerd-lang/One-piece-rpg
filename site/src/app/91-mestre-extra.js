@@ -111,7 +111,7 @@ VIEWS.recompensas = {
         <div class="linha-bts">${js.length ? '<button class="bt fino" data-act="rec-mural-todos">Pregar todos no mural (sem cair na tela)</button>' : ''}
           ${velhos.length ? `<button class="bt fino ruim" data-act="mu-limpar-saiu">Tirar do mural quem saiu da mesa (${velhos.length})</button>` : ''}
           ${muralDe().length ? '<button class="bt fino ruim" data-act="mu-limpar-tudo">Limpar o mural todo</button>' : ''}</div></section>
-      <section class="pap"><h2>${ic('trip:cacadores', 32)} Caçadores de recompensa</h2>
+      <section class="pap"><h2>${ic('trip:cacadores', 32)} Caçadores de recompensa ${hbAjuda('Caçadores de recompensa')}</h2>
         <p>Recompensa total do grupo: <b>฿ ${fmt(tot)}</b> · chance agora: <b>1 a ${chance} no d20</b> (${chance * 5}%)</p>
         <div class="linha-bts"><button class="bt" data-act="caca-rolar">${ic('mesa:d20', 32)} Rolar chegada de caçadores (secreto)</button><button class="bt fino" data-act="caca-rolar" data-pub="1">Rolar na mesa</button></div>
         <p class="destaque"><b>Regra da casa (proposta, ajuste os números):</b> ao chegar numa ilha ou a cada viagem, role 1d20. Se cair na faixa da recompensa total, aparecem caçadores. O livro só diz que, com recompensa, piratas rivais e caçadores viram ameaça constante e a Marinha endurece (LJ p. 300–301).</p>

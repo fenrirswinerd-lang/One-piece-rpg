@@ -1,5 +1,5 @@
-/* ═══════════ XP EM TRÊS PERGUNTAS, FIM DE ARCO PARA TODOS ═══════════
-   A regra da mesa é curta, mas o Fenrir esquece entre uma sessão e outra. Aqui ela vira três perguntas e uma conta
+/* ═══════════ XP EM DUAS PERGUNTAS, FIM DE ARCO PARA TODOS ═══════════
+   A regra da mesa é curta, mas o Fenrir esquece entre uma sessão e outra. Aqui ela vira duas perguntas e uma conta
    com o grupo dele de agora. O mesmo quadro aparece no Bônus do arco e na Colinha.
    Fechou o arco: cada jogador recebe na tela dele de que nível para que nível vai, com o guia do que ganha. */
 function xpExemplo(s) {
@@ -8,10 +8,11 @@ function xpExemplo(s) {
 }
 function xpExplicaHTML(s) {
   const x = xpExemplo(s);
-  return `<section class="xp-ex"><h2>${ic('poderes:subir_nivel', 32)} XP em três perguntas</h2>
-    <ol class="xp-pas"><li><b>Você já tinha planejado essa luta?</b><p>Então ela <strong>não dá XP</strong>. O nível dela está guardado no fim do arco.</p><small>combinado da mesa</small></li>
-      <li><b>A luta caiu de improviso?</b><p>Encontro no mar, briga que eles arrumaram. Some o XP dos inimigos e <strong>divida por quem lutou</strong>. Vai para a barra de cada um.</p><small>GN p. 45 e 120</small></li>
-      <li><b>Acabou o arco?</b><p>Todo mundo ganha <strong>+1 nível</strong>. Quem encheu a barra ganha <strong>+1 extra</strong>. Nunca passa de 2 por arco.</p><small>combinado da mesa</small></li></ol>
+  return `<section class="xp-ex"><h2>${ic('poderes:subir_nivel', 32)} O XP em duas perguntas</h2>
+    <div class="xf"><div class="xf-c xf-p"><b>Você já tinha planejado essa luta?</b></div>
+      <div class="xf-r"><div class="xf-c"><i>Sim</i><p><strong>Não dá XP.</strong> O nível dela já está guardado no fim do arco.</p><small>combinado da mesa</small></div>
+        <div class="xf-c"><i>Não, caiu de improviso</i><p>Some o XP dos inimigos e <strong>divida por quem lutou</strong>. Vai para a barra de cada um.</p><small>GN p. 45 e 120</small></div></div>
+      <div class="xf-c xf-f"><b>Acabou o arco?</b><p>Todo mundo ganha <strong>+1 nível</strong>. Quem encheu a barra ganha <strong>+1 extra</strong>. Nunca passa de 2 por arco.</p><small>combinado da mesa</small></div></div>
     <div class="xp-conta"><p><b>Conta de exemplo com o seu grupo</b> (${x.n} jogador${x.n > 1 ? 'es' : ''}, nível ${x.nv}): um Cabo (${x.xa}) e um Soldado de 1ª Classe (${x.xb}), de improviso.</p>
       <p class="xp-linha"><span>${fmt(x.tot)} XP</span><i>÷ ${x.n}</i><span>${fmt(x.cada)} para cada</span><i>de</i><span>${fmt(x.tam)} da barra</span></p>
       <div class="barra xp"><i style="width:${Math.min(100, x.pc)}%"></i></div><p class="nota">Enche ${x.pc}% da barra. O site faz essa conta: na aba <b>Encontro</b>, deixe marcado “Encontro improvisado”, marque quem lutou e toque em <b>Registrar vitória</b>.</p></div></section>`;
@@ -39,12 +40,13 @@ ACT['bx-manual-ok'] = () => { const x = parseInt($('#bxm-x').value, 10), quem = 
     ok(); if (mostra && L.length) { const l = JSON.stringify(L); gravarEstado({ marco: { n: novoId(), em: Date.now(), arco, l } }); avisar('marco', arco, { l }); } };
 })();
 const mcLe = l => { try { return JSON.parse(l || '[]'); } catch (e) { return []; } };
-function mcPalco(a) {   // festa curta na tela de todos
-  const L = mcLe((a.dados || {}).l); return `<div class="aviso-marco">${MANIFEST.anims.nivel ? anim('nivel', 3, { umaVez: true, dur: 1.2 }) : ic('poderes:subir_nivel', 96)}<h2>Fim do arco</h2><p class="mc-arco">${esc(a.txt || '')}</p>
-    <ul>${L.map(x => { const j = (M.jogadores || []).find(q => q.uid === x.uid); return `<li>${j ? fotoJ(j, 64) : ''}<b>${esc(x.nome)}</b><span>Nível ${x.de} → <strong>${x.para}</strong></span>${x.para - x.de > 1 ? '<small>barra cheia</small>' : ''}</li>`; }).join('')}</ul></div>`;
+function mcPalco(a) {   // o bando no convés, no fim da tarde: a arte inteira (3:2), com o grupo no chão escuro
+  const L = mcLe((a.dados || {}).l); return `<div class="aviso-marco fa ${img('fim_arco') ? '' : 'sem'}" style="--fundo:url('${img('fim_arco') || ''}')"><header><h2>${ic('poderes:subir_nivel', 48)}Fim do arco</h2><p class="mc-arco">${esc(a.txt || '')}</p></header>
+    <ul>${L.map((x, i) => { const j = (M.jogadores || []).find(q => q.uid === x.uid); return `<li style="--i:${i}"><span class="fa-r">${fotoCartaz(j ? j.foto : null, x.nome)}</span><div><b>${esc(x.nome)}</b><span class="fa-n">Nível <i>${x.de}</i><strong>${x.para}</strong></span>${x.para - x.de > 1 ? '<small>barra cheia: 2 de uma vez</small>' : ''}</div></li>`; }).join('')}</ul></div>`;
 }
 function mcConferir() {   // o cartão do próprio jogador, fica até ele ver (mesmo se entrou depois)
   if (!Eu.uid || souMestre()) return; const k = (M.estado || {}).marco; if (!k || !k.n || lembrar('marco-visto-' + Eu.uid) === k.n || document.getElementById('mc-card')) return;
+  if (document.querySelector('.palco.on .aviso-marco, #palco.on .aviso-marco')) return void setTimeout(mcConferir, 1200);   // primeiro o bando inteiro; o recado de cada um só depois que a lista some
   const f = minhaFicha(), x = mcLe(k.l).find(q => q.uid === Eu.uid); if (!f || !x || (num(f.nivel) || 1) >= x.para || Date.now() - (k.em || 0) > 45 * 864e5) return;
   const c = Object.assign(document.createElement('div'), { id: 'mc-card', className: 'nv-card' }); c.setAttribute('role', 'status');
   c.innerHTML = `<div class="nv-cx">${ic('poderes:subir_nivel', 64)}<div class="nv-cc"><p class="nv-ct">Fim do arco: você vai para o nível ${x.para}!</p><p>${x.para - x.de > 1 ? 'Sua barra estava cheia: são 2 níveis. ' : ''}Veja o que ganha antes de mexer na ficha. Depois mude o nível no Docs e clique em Atualizar ficha.</p>

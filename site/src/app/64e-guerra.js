@@ -176,7 +176,7 @@ function grResHTML() {
 }
 function grAbrir() {
   if (!souMestre()) return; grCarregar(); GR.res = null;
-  Modal.abrir(`<h2>${ic('navios:canhao', 32)} Teste de Guerra <small>LJ p. 301–305</small></h2>
+  Modal.abrir(`<h2>${ic('navios:canhao', 32)} Teste de Guerra <small>LJ p. 301–305</small> ${hbAjuda('Teste de Guerra')}</h2>
     <p class="nota">Para quando dois exércitos ou frotas se enfrentam e os jogadores não lutam direto. Cada lado rola 3d20, fica com os 2 maiores e soma o modificador. Só você vê até tocar em “Mostrar para a mesa”.</p>
     <div class="gr-lados">${grLadoHTML('a')}<div class="gr-vs" aria-hidden="true">×</div>${grLadoHTML('b')}</div>
     <div class="gr-conta">${grContaHTML()}</div>
