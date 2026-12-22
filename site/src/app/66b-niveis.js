@@ -137,7 +137,7 @@ function nvConferir() {
     if (subiu && ag.length > 1) { const id = (nvEstilos(f).find(e => sem(e.nome) === sem(subiu.estilo)) || {}).id; if (id) NIV.est = id; }
     const c = Object.assign(document.createElement('div'), { id: 'nv-card', className: 'nv-card' });
     c.setAttribute('role', 'status');
-    c.innerHTML = `<div class="nv-cx">${ic('poderes:subir_nivel', 64)}<div class="nv-cc"><p class="nv-ct">Você subiu para o nível ${n}!</p><p>Veja o que ganha e o que pode escolher. A ficha não muda sozinha.</p>
+    c.innerHTML = `<div class="nv-cx">${ic('poderes:subir_nivel', 64)}<div class="nv-cc"><p class="nv-ct">Você subiu para o nível ${n}!</p><p>Veja o que ganha, o que pode escolher e o que falta anotar na ficha.</p>
       <div class="linha-bts"><button class="bt ouro" data-act="nv-card-ver">Ver o que ganho</button></div></div><button class="nv-x" data-act="nv-card-x" aria-label="Fechar">×</button></div>`;
     document.body.appendChild(c);
     try { Som.tocar('nivel'); } catch (e) {}

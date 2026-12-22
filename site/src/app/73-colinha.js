@@ -21,16 +21,9 @@ VIEWS.colinha = {
 
       <article class="pap col-bloco">
         <h2>${ic('poderes:subir_nivel', 32)} Como o grupo sobe de nível</h2>
-        <div class="col-fluxo">
-          <div class="col-passo"><b>Fecharam um arco</b><small>ou mini-arco, ou fizeram um grande feito</small><span class="col-seta">→</span><p class="col-fim">+1 nível para todo mundo</p><small class="col-pg">GN p. 120–121</small></div>
-          <div class="col-passo"><b>Venceram um encontro que não estava planejado</b><small>Rei dos Mares, pirata ou Marinha que caiu no dado, briga que nasceu de uma escolha deles</small><span class="col-seta">→</span>
-            <p class="col-fim">o XP vai para a Barra de Bônus de cada um. Barra cheia: <b>+1 nível extra</b> no próximo arco fechado (no máximo 1 por arco)</p><small class="col-pg">LJ p. 13 · GN p. 120 · <span class="col-tag">da mesa</span></small></div>
-          <div class="col-passo"><b>Cumpriram uma etapa</b><small>um objetivo, um lugar, um segredo, um destino</small><span class="col-seta">→</span><p class="col-fim">um prêmio, não nível: descanso curto na hora, 1 Dado de Vida ou alguns PP, ou recuperar usos</p><small class="col-pg">GN p. 120–121</small></div>
-        </div>
-        <h3>Na prática, depois de uma luta improvisada</h3>
-        <ol class="col-ol"><li>Na aba <b>Encontro</b>, toque em <b>Registrar vitória</b>. O site soma o XP das criaturas e divide entre os jogadores.</li>
-          <li>Na <b>Barra de Bônus</b>, veja quem encheu.</li><li>No fim do arco, toque em <b>Fechar o arco</b>: todos sobem 1, e quem encheu a barra sobe mais 1.</li></ol>
-        <p class="nota">Quanto rende uma luta, por jogador (grupo de 4, nível 3): fácil ~75 · média ~150 · difícil ~225 · mortal ~400 XP. No nível 3 a barra enche com uns 8 encontros difíceis. <small>GN p. 45</small></p>
+        ${xpExplicaHTML(s)}
+        <p class="nota"><b>Cumpriram uma etapa</b> (objetivo, lugar, segredo, destino)? Dê um prêmio que não é nível: descanso curto na hora, 1 Dado de Vida, alguns PP ou recuperar usos. <small>GN p. 120–121</small></p>
+        <p class="nota">Quanto rende uma luta, por jogador (grupo de 4, nível 3): fácil ~75 · média ~150 · difícil ~225 · mortal ~400 XP. <small>GN p. 45</small></p>
         <div class="col-status"><b>Arco atual:</b> ${esc(s.xp.arco)}${barras.length ? ` · ${barras.map(x => `<span class="${x.cheia ? 'cheia' : ''}">${esc(x.nome)} ${Math.min(100, Math.round(100 * x.xp / Math.max(1, x.tam)))}%</span>`).join(' · ')}` : ' · conecte as fichas na Mesa para ver as barras'}</div>
         <div class="linha-bts"><button class="bt" data-rota="barra">${ic('poderes:subir_nivel', 32)} Barra de Bônus</button><button class="bt" data-rota="encontro">${ic('mesa:d20', 32)} Montar encontro</button><button class="bt" data-rota="recompensas">${ic('trip:manchetes', 32)} Recompensa e renome</button></div>
       </article>

@@ -59,7 +59,7 @@ VIEWS.personagem = {
           <div class="vt"><b><i class="at-ic pv"></i>PV</b>${blocos(L.pv, pvMax, 'pv', { act: 'jg-vida-set' })}<span>${L.pv == null ? '—' : (pvMax ? Math.min(L.pv, pvMax) : L.pv)}${pvMax ? '/' + pvMax : ''}${L.temp ? ` (+${L.temp})` : ''}</span><button class="bt-ic mini" data-act="jg-vida" data-k="pv" data-d="-1" aria-label="Menos PV">−</button><button class="bt-ic mini" data-act="jg-vida" data-k="pv" data-d="1" aria-label="Mais PV">+</button></div>
           <div class="vt"><b><i class="at-ic pp"></i>PP</b>${blocos(L.pp, ppMax, 'pp', { act: 'jg-vida-set' })}<span>${L.pp ?? '—'}${ppMax ? '/' + ppMax : ''}</span><button class="bt-ic mini" data-act="jg-vida" data-k="pp" data-d="-1" aria-label="Menos PP">−</button><button class="bt-ic mini" data-act="jg-vida" data-k="pp" data-d="1" aria-label="Mais PP">+</button></div>
           ${(L.conds || []).length || L.exa ? `<p class="jg-conds">${(L.conds || []).map(c => `<span class="tag cond-cl" role="button" tabindex="0" data-act="cond-info" data-n="${esc(c.n)}" title="${esc((CONDI[c.n] || {}).r || '')} (toque para ler tudo)">${ic((CONDI[c.n] || {}).i || 'cond2:critico', 32)} ${esc(c.n)}</span>`).join('')}${L.exa ? `<span class="tag ruim">Exaustão ${L.exa}</span>` : ''}</p>` : ''}
-          ${L.morto ? '<p class="tag ruim">Morto</p>' : ''}
+          ${avisosModoHTML(true)}
         </div>
       </header>
       <nav class="abas jg-abas" role="tablist">${abas.map(([k, t, i]) => `<button role="tab" aria-selected="${this.aba === k}" class="aba ${this.aba === k ? 'on' : ''}" data-act="jg-aba" data-a="${k}">${ic(i, 32, k === 'profissao' && !profDe(f).length ? 'silhueta' : '')}<span>${t}</span></button>`).join('')}</nav>
@@ -102,7 +102,7 @@ const JOG = {
         <label>Qtd <input id="inv-qtd" type="number" min="1" value="1" style="width:4em"></label><label>kg <input id="inv-peso" type="number" min="0" step="0.1" value="0" style="width:5em"></label>
         <input id="inv-nota" placeholder="Nota (opcional)" maxlength="80"><button class="bt" data-act="inv-add">Adicionar</button></div>
       <div class="linha-bts">${f ? '<button class="bt fino" data-act="inv-importar">Importar armas e dinheiro da ficha</button>' : ''}${lojaAberta() ? `<button class="bt bom" data-act="loja-entrar">${iconeHTML(lojaAberta().icone, 32)} Entrar na loja: ${esc(lojaAberta().nome)}</button>` : ''}${souMestre() || verCatalogo() ? `<button class="bt fino" data-act="inv-precos">${ic('itensop:beli_notas', 32)} Preços do livro</button>` : ''}</div>
-      ${i.log.length ? `<h3>Gastos e ganhos</h3><ol class="inv-log">${i.log.slice(0, 25).map(l => `<li><span class="${l.v < 0 ? 'ruim' : 'bom'}">${l.v < 0 ? '−' : '+'}฿ ${fmt(Math.abs(l.v))}</span> ${esc(l.txt)} <time>${new Date(l.em).toLocaleDateString('pt-BR')}</time></li>`).join('')}</ol>` : ''}
+      ${i.log.length ? `<h3>Gastos e ganhos</h3><ol class="inv-log">${i.log.slice(0, 25).map(logBeliHTML).join('')}</ol>` : ''}
     </section>`;
   },
   diario(j, f) {
@@ -261,6 +261,8 @@ ACT['foto-url'] = () => { const u = ($('#foto-url').value || '').trim(); if (!/^
 ACT['foto-tirar'] = () => { Modal.fechar(); const a = (eu().foto || {}).arq; gravarEu({ foto: APAGAR }); if (a) Arquivos.apagar(a).catch(() => {}); };
 
 /* ───── inventário ───── */
+/* uma linha de "Gastos e ganhos" (compra antiga guardava o valor com outro nome; tesouro guardado não tem valor) */
+const logBeliHTML = l => { const v = num(l.v ?? l.valor); return `<li>${v ? `<span class="${v < 0 ? 'ruim' : 'bom'}">${v < 0 ? '−' : '+'}฿ ${fmt(Math.abs(v))}</span> ` : ''}${esc(l.txt)} <time>${new Date(l.em).toLocaleDateString('pt-BR')}</time></li>`; };
 const gravarInv = (i, log) => { if (log) i.log = [{ em: Date.now(), ...log }, ...(i.log || [])].slice(0, 80); return gravarEu({ inv: limpo(i) }); };
 ACT['inv-beli'] = el => { const i = inv(); i.beli = num(el.value) || 0; gravarInv(i); };
 ACT['inv-mov'] = el => {

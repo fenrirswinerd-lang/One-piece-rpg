@@ -179,6 +179,8 @@ const Avisos = {
             <p class="cz-w">WANTED</p><div class="cz-foto">${j ? fotoJ(j, 160) : retratoHTML(null, d.nome, 160)}</div><p class="cz-doa">DEAD OR ALIVE</p>
             <p class="cz-nome">${esc(d.nome || (j ? nomeJ(j) : ''))}</p><p class="cz-valor">฿ ${fmt(d.valor)}</p><p class="cz-m">MARINE</p></div></div>`;
       tempo = 9000; Som2.evento('recompensa', 'nivel');
+    } else if (a.tipo === 'marco') {
+      h = mcPalco(a); tempo = 12000; Som2.evento('liberado', 'nivel');
     } else if (a.tipo === 'jornal' && d.n) {
       h = jnChegada(d); tempo = 26000; Som2.evento('jornal', 'sino'); setTimeout(() => jnAjustar(p), 30);
     } else if (a.tipo === 'tesouro') {
@@ -205,7 +207,7 @@ const Avisos = {
         : `<div class="aviso-den"><div class="av-ic">${ico}</div><div><p class="av-t">${tit}</p><p class="av-txt">${esc(a.txt || '')}</p></div></div>`;
       Som2.evento(a.tipo, a.tipo === 'liberado' ? 'nivel' : 'sino');
     }
-    p.innerHTML = `<div class="palco-in ${/aviso-rolo|aviso-cartaz|aviso-tes|jn-chega/.test(h) ? 'sem-caixa' : ''}">${fechar}${h}</div>`; p.classList.add('on');
+    p.innerHTML = `<div class="palco-in ${/aviso-rolo|aviso-cartaz|aviso-tes|jn-chega|aviso-marco/.test(h) ? 'sem-caixa' : ''}">${fechar}${h}</div>`; p.classList.add('on');
     carregarArquivos(p);
     clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), tempo);
   }
@@ -280,7 +282,7 @@ const TelaMesa = {
     const el = $('#mt-rolar'); if (!el) return;
     const q = this.q || 1, mod = this.mod || 0, modo = this.modo || '';
     const ficha = !souMestre() ? fichaDe(eu()) : null, estilo = (eu().estilo || Eu.estilo);
-    el.innerHTML = `<div class="rl-linha"><div class="rl-q"><button class="bt-ic" data-act="rl-q" data-d="-1" aria-label="Menos dados">−</button><b>${q}</b><button class="bt-ic" data-act="rl-q" data-d="1" aria-label="Mais dados">+</button></div>
+    el.innerHTML = `${souMestre() ? '' : avisosModoHTML()}<div class="rl-linha"><div class="rl-q"><button class="bt-ic" data-act="rl-q" data-d="-1" aria-label="Menos dados">−</button><b>${q}</b><button class="bt-ic" data-act="rl-q" data-d="1" aria-label="Mais dados">+</button></div>
         ${[4, 6, 8, 10, 12, 20, 100].map(f => `<button class="rl-d ${f === 20 ? 'd20' : ''}" data-act="rl-dado" data-f="${f}">d${f}</button>`).join('')}
         <label class="rl-mod">mod <input id="rl-mod" type="number" value="${mod}" step="1" inputmode="numeric" data-chg="rl-mod"></label></div>
       <div class="rl-linha"><input id="rl-rot" class="rl-rot" placeholder="Para quê? (ex.: ataque, Percepção)" maxlength="40" value="${esc(this.rot || '')}" data-chg="rl-rot">
@@ -303,21 +305,21 @@ function ajusteAuto(tipo, attr, pericia) {
   if (tem('Sonolento') && tipo !== 'salv' && (attr === 'DES' || attr === 'SAB')) { desv = true; mot.push('Sonolento'); }
   if ((tem('Impedido') || tem('Despedaçado')) && tipo === 'salv' && attr === 'DES') { desv = true; mot.push(tem('Impedido') ? 'Impedido' : 'Despedaçado'); }
   if (tem('Doente') && (pericia === 'Furtividade' || pericia === 'Percepção')) { desv = true; mot.push('Doente'); }
-  const exa = (EXA[L.exa || 0] || [0, 0])[1] || 0; if (exa) mot.push(`exaustão ${L.exa} (${exa})`);
+  const exa = (EXA[L.exa || 0] || [0, 0])[1] || 0; if (exa) mot.push(`exaustão ${L.exa} (${sg(exa)})`);
   return { modo: desv ? 'desv' : '', pen: exa, motivo: mot.join(', ') };
 }
 function fichaRapida(f) {
   const salv = (f.attrs || []).map(a => `<button class="chip" data-act="rl-ficha" data-t="salv" data-a="${a.n}" data-b="${a.salv ?? a.m ?? 0}">Salv. ${a.n} ${sg(a.salv ?? a.m ?? 0)}</button>`).join('');
   const per = (f.pericias || []).map(p => `<button class="chip" data-act="rl-ficha" data-t="per" data-p="${esc(p.n)}" data-a="${PER_ATTR[p.n] || ''}" data-b="${p.v ?? 0}">${esc(p.n)} ${sg(p.v ?? 0)}</button>`).join('');
   return `<details class="rl-ficha"><summary>${ic('modos:regras', 32)} Rolar pela ficha</summary>
-    <div class="chips"><button class="chip on" data-act="rl-ficha" data-t="ini" data-a="DES" data-b="${f.desMod ?? attrMod(f, 'DES')}">Iniciativa ${sg(f.desMod ?? attrMod(f, 'DES'))}</button>${salv}</div><div class="chips">${per}</div></details>`;
+    ${ataquesChips(f)}<div class="chips"><button class="chip on" data-act="rl-ficha" data-t="ini" data-a="DES" data-b="${f.desMod ?? attrMod(f, 'DES')}">Iniciativa ${sg(f.desMod ?? attrMod(f, 'DES'))}</button>${salv}</div><div class="chips">${per}</div></details>`;
 }
 ACT['rl-ficha'] = el => {
-  const t = el.dataset.t, a = el.dataset.a, b = num(el.dataset.b) || 0, estilo = eu().estilo || Eu.estilo;
-  let modo = TelaMesa.modo || '', motivo = '', bonus = b;
-  if (estilo === 'engrenagem') { const aj = ajusteAuto(t === 'ini' ? 'teste' : t, a, el.dataset.p); if (aj.modo && !modo) modo = aj.modo; bonus += aj.pen; motivo = aj.motivo; }
-  const rot = t === 'ini' ? 'Iniciativa' : t === 'salv' ? `Salvaguarda de ${a}` : el.dataset.p;
-  rolarPublico(`d20${bonus ? sg(bonus).replace('−', '-') : ''}`, rot, { modo, forcarD20: true, tipo: t === 'ini' ? 'iniciativa' : t, motivo });
+  const t = el.dataset.t, a = el.dataset.a, b = num(el.dataset.b) || 0, rot = t === 'ini' ? 'Iniciativa' : t === 'salv' ? `Salvaguarda de ${a}` : t === 'atk' || t === 'atkt' ? `Ataque: ${el.dataset.p}` : el.dataset.p;
+  comModo(ajusteRolagem(t, a, el.dataset.p), rot, aj => {
+    const bonus = b + (aj.pen || 0), escolha = TelaMesa.modo || '', modo = juntaModo(escolha, aj.modo), anula = escolha && aj.modo && !modo;
+    rolarPublico(`d20${bonus ? sg(bonus).replace('−', '-') : ''}`, rot, { modo, forcarD20: true, tipo: t === 'ini' ? 'iniciativa' : t, motivo: (aj.motivo || '') + (anula ? ' (vantagem e desvantagem se anulam)' : '') });
+  });
 };
 ACT['rl-q'] = el => { TelaMesa.q = clamp((TelaMesa.q || 1) + +el.dataset.d, 1, 20); TelaMesa.rolar(); };
 ACT['rl-modo'] = el => { TelaMesa.modo = el.dataset.m; TelaMesa.rolar(); };

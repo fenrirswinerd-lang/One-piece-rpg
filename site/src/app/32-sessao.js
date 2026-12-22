@@ -4,9 +4,9 @@ const ESTILOS = {
   timao: { nome: 'Timão', sub: 'manual', icone: 'modos:timao',
     muda: ['Você rola e soma os modificadores. A ficha fica só de consulta.', 'Sem avisos automáticos, a não ser o que é muito complicado (0 PV, morte, Sobrecarga).', 'Inventário e diário livres, do seu jeito.'] },
   logpose: { nome: 'Log Pose', sub: 'padrão', icone: 'modos:logpose',
-    muda: ['Botões de teste já com o modificador da ficha. Você vê a conta e decide.', 'Avisos só do importante: PV baixo, sem PP, peso demais.', 'Usar técnica e gastar Beli pedem sua confirmação.'] },
+    muda: ['Botões de ataque e teste já com o bônus da ficha. Se uma condição mexe na rolagem, ele pergunta antes.', 'Avisos só do importante: PV baixo, sem PP, peso demais.', 'Usar técnica e gastar Beli pedem sua confirmação.'] },
   engrenagem: { nome: 'Engrenagem', sub: 'automático', icone: 'modos:engrenagem',
-    muda: ['Tudo do Log Pose, mais vantagem e desvantagem das condições aplicadas sozinhas.', 'Usar técnica desconta PP e comprar desconta Beli na hora.', 'Lembretes de condição, peso e descanso aparecem sem você pedir.'] }
+    muda: ['Tudo do Log Pose, mais vantagem e desvantagem das condições aplicadas sozinhas.', 'Usar técnica desconta PP e comprar desconta Beli na hora.', 'Lembretes de condição, exaustão, peso e descanso aparecem sem você pedir.'] }
 };
 const TESTE_PESSOAS = [
   { uid: 'mestre-teste', email: MESTRE_EMAIL, nome: 'Mestre (Fenrir)' },

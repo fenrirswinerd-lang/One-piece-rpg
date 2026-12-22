@@ -55,10 +55,10 @@ const Pedido = {
 };
 ACT['pt-rolar'] = () => {
   const p = (M.estado || {}).pedido; if (!p) return;
-  let bonus = ptBonus(eu(), p) || 0, modo = '', motivo = '';
-  if ((eu().estilo || Eu.estilo) === 'engrenagem') { const aj = ajusteAuto(p.k === 'ini' || p.k === 'attr' ? 'teste' : p.k, p.attr, p.nome); modo = aj.modo; bonus += aj.pen; motivo = aj.motivo; }
-  const r = d20(bonus, modo);
-  Pedido.responder(r.total, { nat: r.nat, dados: r.rolagens, bonus, modo: r.modo || '', motivo });
+  comModo(ajusteRolagem(p.k, p.attr, p.nome), ptRotulo(p), aj => {
+    const bonus = (ptBonus(eu(), p) || 0) + (aj.pen || 0), r = d20(bonus, aj.modo || '');
+    Pedido.responder(r.total, { nat: r.nat, dados: r.rolagens, bonus, modo: r.modo || '', motivo: aj.motivo || '' });
+  });
 };
 ACT['pt-mao'] = () => { const v = parseInt((($('#pt-mao') || {}).value || '').trim(), 10); if (!isFinite(v)) return toast('Escreva o total que você tirou.'); Pedido.responder(v, { mao: true }); };
 ACT['pt-fechar'] = () => { const el = document.getElementById('pedido-j'); if (el) el.remove(); };

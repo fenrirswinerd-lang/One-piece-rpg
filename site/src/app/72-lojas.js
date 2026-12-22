@@ -171,17 +171,25 @@ function lojaHTML() {
       : '<p class="nota">Esta loja ainda não vende nada.</p>'}</div>`;
 }
 ACT['loja-entrar'] = () => Modal.abrir(lojaHTML(), { classe: 'larga loja-modal' });
-ACT['loja-comprar'] = async el => {
+ACT['loja-comprar'] = el => {
   const ab = lojaAberta(), it = ab && ab.itens.find(i => i.id === el.dataset.id); if (!it || it.preco == null) return;
-  const i = inv(), p = it.preco;
-  if (i.beli != null && i.beli < p) return toast(`Falta Beli: você tem ฿ ${fmt(i.beli)} e isto custa ฿ ${fmt(p)}.`, { tipo: 'ruim' });
-  if (i.beli != null) i.beli -= p;
-  const ja = i.itens.find(x => x.nome === it.nome);
-  if (ja) ja.qtd = (num(ja.qtd) || 0) + 1;
-  else i.itens = [...i.itens, itemNovo(it.nome, 1, it.kg || null, { nota: `Comprado em ${ab.nome}`, ic: icLoja(it.cat) })];
-  await gravarInv(i, { txt: `Comprou ${it.nome} em ${ab.nome}${ab.ilha ? ' (' + ab.ilha + ')' : ''}`, valor: -p, tipo: 'ruim' });
-  toastBeli(-p, it.nome + (i.beli == null ? ' · anote o gasto, seu Beli não está no site' : ''));
-  const b = $('.lj-beli b'); if (b && i.beli != null) b.textContent = '฿ ' + fmt(i.beli);
+  const p = it.preco, tem = inv().beli;
+  if (tem != null && tem < p) return toast(`Falta Beli: você tem ฿ ${fmt(tem)} e isto custa ฿ ${fmt(p)}.`, { tipo: 'ruim' });
+  const comprar = async () => {
+    const i = inv(); if (i.beli != null) i.beli -= p;
+    const ja = i.itens.find(x => x.nome === it.nome);
+    if (ja) ja.qtd = (num(ja.qtd) || 0) + 1;
+    else i.itens = [...i.itens, itemNovo(it.nome, 1, it.kg || null, { nota: `Comprado em ${ab.nome}`, ic: icLoja(it.cat) })];
+    await gravarInv(i, { v: -p, txt: `Comprou ${it.nome} em ${ab.nome}${ab.ilha ? ' (' + ab.ilha + ')' : ''}` });
+    toastBeli(-p, it.nome + (i.beli == null ? ' · anote o gasto, seu Beli não está no site' : ''));
+    const b = $('.lj-beli b'); if (b && i.beli != null) b.textContent = '฿ ' + fmt(i.beli);
+  };
+  /* Engrenagem compra na hora; Log Pose e Timão confirmam (e a loja continua aberta por baixo) */
+  if (meuEstilo() === 'engrenagem') return comprar();
+  const li = el.closest('li'); if (!li || li.querySelector('.lj-conf')) return;
+  const c = Object.assign(document.createElement('span'), { className: 'lj-conf', innerHTML: `<small>${tem == null ? 'Comprar?' : `Sobram ฿ ${fmt(tem - p)}`}</small><button class="bt fino bom">Confirmar</button><button class="bt fino">Não</button>` });
+  const [sim, nao] = c.querySelectorAll('button'); el.hidden = true; el.after(c);
+  const volta = () => { c.remove(); el.hidden = false; }; nao.addEventListener('click', volta); sim.addEventListener('click', () => { volta(); comprar(); }); sim.focus();
 };
 
 /* a mesa mostra a loja aberta: uma plaquinha no canto, para todo mundo */

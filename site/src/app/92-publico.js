@@ -164,9 +164,7 @@ VIEWS.combate.depois = function (r) { if (souMestre() && _combMestre.depois) ret
 ACT['cb-ini-jog'] = () => {
   const f = minhaFicha(), est = meuEstilo();
   if (!f || est === 'timao') { const m = num(TelaMesa.mod) || 0; return rolarPublico(`1d20${m ? (m > 0 ? '+' : '') + m : ''}`, m ? 'Iniciativa' : 'Iniciativa (sem modificador: ajuste o mod. na mesa)', { tipo: 'iniciativa' }); }
-  let b = f.desMod ?? attrMod(f, 'DES'), modo = '', motivo = '';
-  if (est === 'engrenagem') { const aj = ajusteAuto('teste', 'DES'); modo = aj.modo; b += aj.pen; motivo = aj.motivo; }
-  rolarPublico(`d20${b >= 0 ? '+' : ''}${b}`, 'Iniciativa', { forcarD20: true, modo, tipo: 'iniciativa', motivo });
+  comModo(ajusteRolagem('ini', 'DES'), 'Iniciativa', aj => { const b = (f.desMod ?? attrMod(f, 'DES')) + (aj.pen || 0); rolarPublico(`d20${b >= 0 ? '+' : ''}${b}`, 'Iniciativa', { forcarD20: true, modo: aj.modo, tipo: 'iniciativa', motivo: aj.motivo }); });
 };
 
 ACT['tp-cap'] = () => {

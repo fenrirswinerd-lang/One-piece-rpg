@@ -1,4 +1,6 @@
 /* Layout: casca de madeira fixa no topo (convés), cartas de pergaminho em grade; noite primeiro, dia no mar como alternativa */
+/* a letra dos botões junta o “fi” num desenho só, e “ficha” virava “Acha”: sem ligaduras em lugar nenhum */
+*, *::before, *::after { font-variant-ligatures: none !important; }
 :root {
   --bg: #1b120c;          /* convés à noite */
   --bg2: #2a1b12;
@@ -19,7 +21,7 @@
   --hard: 3px 3px 0 rgba(0, 0, 0, .45);
   --display: "Beli Pixel", "Jersey 20", "Pixelify Sans", Impact, "Arial Narrow", sans-serif;
   --rotulo: "Beli Pixel", "Silkscreen", "Pixelify Sans", monospace;
-  --pixel: "Beli Pixel", "Pixelify Sans", "Courier New", monospace;
+  --pixel: "Beli Pixel", "Numeros", "Pixelify Sans", "Courier New", monospace;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --tex-madeira: url(__TEX_MADEIRA__); --tex-papel: url(__TEX_PERGAMINHO__); --tex-mar: url(__TEX_MAR__);
   --fundo: var(--bg) var(--tex-madeira) 0 0 / 512px 512px repeat;

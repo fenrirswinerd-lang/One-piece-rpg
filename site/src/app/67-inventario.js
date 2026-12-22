@@ -123,7 +123,7 @@ JOG.inventario = function (j, f) {
         <li>Acima dela: só arrastar (até 20 × Força), com deslocamento 1,5 m.</li>
         <li><b>Recipientes</b> (LJ p. 245): Algibeira 3 kg · Saco 10 kg · Cesto 20 kg · Mochila Pequena 30 kg · Média 60 kg · Grande 100 kg · Baú 150 kg. O que está dentro continua pesando em você: a mochila só diz quanto cabe nela. O livro dá quanto cabe em cada um; o peso da própria algibeira, do saco e do cesto é sugestão (o livro não diz).</li>
         <li><b>Variação Sobrecarga</b>, se a mesa usar: mais de 3 × Força, −3 m; mais de 6 × Força, −6 m e desvantagem em Força, Destreza e Constituição.</li></ul></details>
-      ${i.log.length ? `<h3>Gastos e ganhos</h3><ol class="inv-log">${i.log.slice(0, 25).map(l => `<li><span class="${l.v < 0 ? 'ruim' : 'bom'}">${l.v < 0 ? '−' : '+'}฿ ${fmt(Math.abs(l.v))}</span> ${esc(l.txt)} <time>${new Date(l.em).toLocaleDateString('pt-BR')}</time></li>`).join('')}</ol>` : ''}
+      ${i.log.length ? `<h3>Gastos e ganhos</h3><ol class="inv-log">${i.log.slice(0, 25).map(logBeliHTML).join('')}</ol>` : ''}
     </section>`;
 };
 /* novo item: peso vazio → peso do livro; nome de recipiente → recipiente */
