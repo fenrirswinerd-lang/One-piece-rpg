@@ -220,10 +220,11 @@ ACT['jg-atualizar'] = async () => {
   } catch (e) { if (st) st.textContent = e.message; toast(esc(e.message), { tipo: 'ruim', tempo: 8000 }); }
 };
 async function salvarFicha(f, link, falhas = 0) {
+  const velha = minhaFicha(), mud = velha ? fichaMudou(velha, f) : null; if (mud) lembrar(fpChave(), JSON.stringify({ em: Date.now(), L: mud }));
   const j = eu(), patch = { fichaJson: JSON.stringify(f), fichaEm: Date.now(), fichaFalhas: falhas, personagem: f.personagem || j.personagem || '' };
   if (link !== undefined) patch.link = link;
   if (!j.vivo) { patch.vivo = limpo(vivoNovo(f)); patch.vivoEm = Date.now(); }
-  await gravarEu(patch); Som.tocar('moeda'); toast(`Ficha de <b>${esc(f.personagem || 'personagem')}</b> atualizada.`, { tipo: 'bom' });
+  await gravarEu(patch); Som.tocar('moeda'); toast(`Ficha de <b>${esc(f.personagem || 'personagem')}</b> atualizada.${mud ? (mud.length ? ` ${mud.length === 1 ? 'Mudou 1 coisa' : `Mudaram ${mud.length} coisas`}.` : ' Nada mudou desde a última leitura.') : ''}`, { tipo: 'bom' });
 }
 ACT['jg-xlsx'] = () => escolherArquivos('.xlsx', false, async fs => { try { await salvarFicha(parseFicha(await lerXlsx(await fs[0].arrayBuffer())), undefined); } catch (e) { toast(esc(e.message), { tipo: 'ruim', tempo: 8000 }); } });
 ACT['jg-demo'] = () => salvarFicha(parseFicha(window.DEMO), '');
@@ -326,17 +327,17 @@ function carregarPdfJs() {
 }
 async function lerPdf(blob) {
   await carregarPdfJs();
-  const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise, linhas = [];
+  const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise, linhas = [], pgs = [];
   for (let i = 1; i <= Math.min(pdf.numPages, 120); i++) {
     const c = await (await pdf.getPage(i)).getTextContent(); let y0 = null, l = '';
     c.items.forEach(it => { const y = Math.round(it.transform[5]); if (y0 !== null && Math.abs(y - y0) > 2) { linhas.push(l.trim()); l = ''; } l += it.str; y0 = y; });
-    linhas.push(l.trim());
+    linhas.push(l.trim()); pgs.push(linhas.slice(pgs.reduce((s, x) => s + x.n, 0)));  pgs[pgs.length - 1].n = pgs[pgs.length - 1].length;
   }
   const ls = linhas.filter(Boolean);
   const titulos = ls.filter(l => l.length > 2 && l.length < 60 && (/^(cap[ií]tulo|parte|ato)\b/i.test(l) || /^[0-9IVX]+[.)\-–]\s+\S/.test(l) || (l === l.toUpperCase() && /[A-ZÁÉÍÓÚ]{3}/.test(l)))).slice(0, 30);
   const paras = []; let p = '';
   ls.forEach(l => { p += (p ? ' ' : '') + l; if (/[.!?…"”]$/.test(l) || l.length < 40) { if (p.length > 30) paras.push(p); p = ''; } }); if (p.length > 30) paras.push(p);
-  return { paginas: pdf.numPages, titulos, paras, texto: ls.join(' ') };
+  return { paginas: pdf.numPages, titulos, paras, texto: ls.join(' '), pgs: pgs.map(x => x.filter(Boolean)) };
 }
 /* "pontos do texto", sem IA. O site não entende a história: só escolhe trechos pela POSIÇÃO e por marcas de tempo
    (começo, "aos 15", "anos depois", "hoje", fim) e conta os nomes próprios. Antes escolhia as frases com as palavras

@@ -66,12 +66,14 @@ function nvModalHTML() {
       <button class="bt fino" data-act="nv-ir" data-n="${n + 1}" ${n >= 20 ? 'disabled' : ''}>Nível ${n + 1} ▸</button></nav>
     ${Ls.length > 1 ? `<div class="chips nv-chips">${Ls.map(e => `<button class="chip ${e.id === NIV.est ? 'on' : ''}" data-act="nv-est" data-e="${e.id}">${esc(e.nome)} ${e.nv || ''}</button>`).join('')}</div>
       <p class="nota">Multiestilo: cada nível novo vai para um estilo só. Aqui você vê o que ${esc(E ? E.nome : '')} dá no ${k}º nível dele.</p>` : ''}
+    ${typeof fpAnotarHTML === 'function' ? fpAnotarHTML(f, n, E, k, itens, fr) : ''}
     ${D ? `<section class="nv-sec"><h3>${ic('modos:regras', 32)} Do seu estilo: ${esc(D.nome)} <small>${k}º nível${D.exclusivo ? ' · estilo exclusivo 2.1' : ''}</small></h3>
       ${itens.length ? `<ul class="nv-lista">${itens.map(x => nvItemHTML(x, D.exclusivo ? E.id : '')).join('')}</ul>` : '<p class="nota">Neste nível o estilo não traz característica nova: valem os ganhos de todo nível, logo abaixo.</p>'}</section>`
     : `<p class="nota">Não reconheci o estilo da ficha (“${esc(f.estilo || 'vazio')}”). Os ganhos de todo nível estão abaixo; o do estilo fica no livro, cap. 3.</p>`}
     ${fr.length ? `<section class="nv-sec"><h3>${ic('itensop:akuma_no_mi', 32)} Da Akuma no Mi${f.akuma ? ': ' + esc(f.akuma) : ''}</h3><ul class="nv-lista">${fr.map(x => nvItemHTML(x, '')).join('')}</ul></section>` : ''}
+    ${typeof fpFrutaNivel === 'function' ? fpFrutaNivel(n, f) : ''}
     <section class="nv-sec"><h3>${ic('poderes:subir_nivel', 32)} De todo nível</h3><ul class="nv-lista">${ger.map(x => nvItemHTML(x, '')).join('')}</ul></section>
-    <p class="nota">Nada aqui muda a sua ficha: anote no Docs quando decidir. Na dúvida, vale o livro e o mestre.${n === 4 || n === 8 || n === 12 || n === 16 ? ' Multiestilo e Maestrias: LJ p. 113 e 117, se o mestre usar.' : ''}</p>${NIV.extra || ''}`;
+    <p class="nota">Nada aqui muda a sua ficha sozinho. Na dúvida, vale o livro e o mestre.${n === 4 || n === 8 || n === 12 || n === 16 ? ' Multiestilo e Maestrias: LJ p. 113 e 117, se o mestre usar.' : ''}</p>${NIV.extra || ''}`;
 }
 /* "Ler tudo": o texto do livro (ou do estilo exclusivo, ou a Técnica do catálogo), só quando abre */
 function nvTexto(d) {
@@ -121,7 +123,7 @@ ACT['nv-abrir'] = el => { const f = minhaFicha(); if (!f) return toast('Sua fich
 
 /* ───── o jogador subiu: o cartão aparece uma vez, quando a ficha relida mostra nível maior ───── */
 const nvChave = () => 'nv-visto-' + Eu.uid;
-function nvGuardar(f) { lembrar(nvChave(), JSON.stringify({ n: num(f.nivel) || 1, e: f.estilo || '' })); }
+function nvGuardar(f) { lembrar(nvChave(), JSON.stringify({ n: num(f.nivel) || 1, e: f.estilo || '', at: (f.attrs || []).map(a => a.v) })); }
 function nvConferir() {
   if (!Eu.uid || souMestre()) return;
   const f = minhaFicha(); if (!f || !num(f.nivel)) return;
@@ -130,7 +132,7 @@ function nvConferir() {
   if (!v) return nvGuardar(f);   // primeira vez neste aparelho: só anota
   if (n < v.n) return nvGuardar(f);
   if (n > v.n && !document.getElementById('nv-card')) {
-    NIV.novo = { de: v.n, para: n, e: v.e };
+    NIV.novo = { de: v.n, para: n, e: v.e, at: v.at };
     const ant = estilosDe(v.e), ag = estilosDe(f.estilo), subiu = ag.find(x => { const a = ant.find(y => sem(y.estilo) === sem(x.estilo)); return !a || (x.nv || 0) > (a.nv || 0); });
     if (subiu && ag.length > 1) { const id = (nvEstilos(f).find(e => sem(e.nome) === sem(subiu.estilo)) || {}).id; if (id) NIV.est = id; }
     const c = Object.assign(document.createElement('div'), { id: 'nv-card', className: 'nv-card' });
