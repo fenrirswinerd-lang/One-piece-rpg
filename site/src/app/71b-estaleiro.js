@@ -266,7 +266,7 @@ ACT['nv-dano'] = () => { const n = navio(), d = num($('#nv-val').value) || 0; if
        e o mestre ajusta em "Quem faz o quê". Cada pessoa faz até 3 funções (LJ p. 299): com 2 não treina na viagem, com 3 não exerce a profissão.
      · marujos (sem ficha): o número digitado na tabela. Completam o que o navio pede pelo tamanho, e nunca tiram o lugar do protagonista.
    Os números por função em mesa/tripulacao.efe passam a ser SÓ de marujos; efe.tot continua sendo todo mundo a bordo. */
-const NV_FUN = [['nav', 'Navegação'], ['limp', 'Limpeza'], ['vig', 'Vigilância'], ['art', 'Artilheiros'], ['polv', 'Rapazes da pólvora'], ['coz', 'Cozinha']];
+const NV_FUN = [['nav', 'Leme e velas'], ['limp', 'Limpeza'], ['vig', 'Vigia'], ['art', 'Canhões'], ['polv', 'Pólvora'], ['coz', 'Cozinha']];   // no livro: Navegação, Limpeza, Vigilância, Artilheiros, Rapazes da pólvora, Cozinha
 const nvProfFun = j => { const p = (fichaDe(j) || {}).profissao || '', r = []; if (/navegador|timoneiro/i.test(p)) r.push('nav'); if (/cozinheir/i.test(p)) r.push('coz'); return r; };
 /* o que cada um faz: 1) o que a própria pessoa (ou o mestre) escolheu, em jogadores/uid.bordo; 2) o jeito antigo (trip.funJ); 3) a profissão da ficha */
 const nvFunJ = j => { const o = Array.isArray(j.bordo) ? j.bordo : ((M.trip || {}).funJ || {})[j.uid]; return (Array.isArray(o) ? o : nvProfFun(j)).filter(k => NV_FUN.some(f => f[0] === k)).slice(0, 3); };
@@ -281,12 +281,12 @@ function nvEfetivo() {
   /* LJ p. 300: um cozinheiro (de profissão) alimenta 50; cada ajudante, mais 25. Dois cozinheiros de profissão alimentam 100 */
   const chefs = P.filter(p => p.fun.includes('coz') && /cozinheir/i.test(p.prof)).length, cz1 = Math.max(1, chefs), cz = tot > 0 ? (tot <= 50 * cz1 ? Math.ceil(tot / 50) : cz1 + Math.ceil((tot - 50 * cz1) / 25)) : 0;
   const L = [
-    { k: 'nav', n: 'Navegação', min: T.nav[0], nec: T.nav[1], sem: 'O navio não navega.', mn: 'Testes de navegação com desvantagem e o navio não faz manobras.' },
+    { k: 'nav', n: 'Leme e velas', min: T.nav[0], nec: T.nav[1], sem: 'O navio não navega.', mn: 'Testes de navegação com desvantagem e o navio não faz manobras.' },
     { k: 'limp', n: 'Limpeza', min: T.limp[0], nec: T.limp[1], sem: 'A cada 4 dias, Salvaguarda de Constituição CD 18 ou fica Doente. Andar no navio custa o dobro.', mn: 'Andar no navio custa o dobro.' },
-    { k: 'vig', n: 'Vigilância', min: T.vig[0], nec: vigia ? 2 : T.vig[1], sem: 'Infiltração pode roubar tudo e ataques-surpresa são frequentes.', mn: 'Ataque-surpresa se falhar Percepção CD 18 a cada duas noites.' },
-    { k: 'art', n: 'Artilheiros', min: can, nec: can, sem: `Só uma parte dos ${can} canhões atira (1 artilheiro por canhão).`, mn: '' },
-    { k: 'polv', n: 'Rapazes da pólvora', min: 0, nec: can, sem: '', mn: 'Canhão sem rapaz da pólvora não atira 2 turnos seguidos.' },
-    { k: 'coz', n: 'Cozinha (cozinheiros e ajudantes)', min: cz, nec: cz, sem: 'Parte da tripulação fica sem comer (1 cozinheiro alimenta 50; cada ajudante, mais 25).', mn: '' }
+    { k: 'vig', n: 'Vigia', min: T.vig[0], nec: vigia ? 2 : T.vig[1], sem: 'Infiltração pode roubar tudo e ataques-surpresa são frequentes.', mn: 'Ataque-surpresa se falhar Percepção CD 18 a cada duas noites.' },
+    { k: 'art', n: 'Canhões', min: can, nec: can, sem: `Só uma parte dos ${can} canhões atira (1 artilheiro por canhão).`, mn: '' },
+    { k: 'polv', n: 'Pólvora', min: 0, nec: can, sem: '', mn: 'Canhão sem rapaz da pólvora não atira 2 turnos seguidos.' },
+    { k: 'coz', n: 'Cozinha', min: cz, nec: cz, sem: 'Parte da tripulação fica sem comer (1 cozinheiro alimenta 50; cada ajudante, mais 25).', mn: '' }
   ];
   const resp = (M.trip || {}).resp || {};
   L.forEach(x => { x.resp = String(resp[x.k] || '').trim(); x.prot = P.filter(p => p.fun.includes(x.k)); x.mar = nvN(e[x.k]); x.tem = x.mar + x.prot.length; x.est = est(x.tem, x.min, x.nec); x.folga = Math.max(0, x.tem - x.nec); x.soProt = x.prot.length >= x.min && x.min > 0; });

@@ -8,9 +8,9 @@ details.nv-cons > summary { cursor: pointer; font-weight: 700; }
 .pt { padding: 12px; }
 .pt-abas { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-end; } .pt-obra { margin-left: auto; padding: 5px 12px; background: #f0b429; color: #2a180d; border: 2px solid #2a180d; font: 400 16px/1.1 var(--display); }
 .pt-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 330px); gap: 14px; align-items: start; }
-.pt-mesa { display: grid; place-items: center; padding: clamp(8px, 1.6vw, 22px); background: #4a2a15 var(--tex-madeira, none) 0 0 / 512px; border: 4px solid #1a0f08; box-shadow: inset 0 0 0 3px rgba(255, 214, 140, .18), inset 0 0 60px rgba(0, 0, 0, .55); }
+.pt-mesa { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(8px, 1.6vw, 22px); background: #4a2a15 var(--tex-madeira, none) 0 0 / 512px; border: 4px solid #1a0f08; box-shadow: inset 0 0 0 3px rgba(255, 214, 140, .18), inset 0 0 60px rgba(0, 0, 0, .55); }
 .pt-folha { position: relative; width: 100%; max-height: 82vh; background: #ecd9ae var(--tex-papel) 0 0 / 256px 256px; box-shadow: 0 2px 0 #b79a63, 0 5px 0 #8a6c3c, 0 14px 26px rgba(0, 0, 0, .5); user-select: none; -webkit-user-select: none; }
-.pt-folha.f1, .pt-folha.f2 { width: auto; height: min(82vh, 860px); max-width: 100%; }
+.pt-folha.f1, .pt-folha.f2 { width: min(100%, calc(min(82vh, 860px) * var(--ra, 1))); height: auto; max-height: none; }
 .pt-folha::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 30% 22% at 88% 92%, rgba(120, 74, 28, .28), transparent 70%), radial-gradient(ellipse 24% 18% at 6% 8%, rgba(120, 74, 28, .22), transparent 70%), linear-gradient(90deg, transparent 49.7%, rgba(80, 48, 18, .2) 49.9%, rgba(255, 248, 226, .3) 50.2%, transparent 50.6%); }
 .pt-tinta, .pt-cor { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: auto; } .pt-tinta.lapis { opacity: .2; } .pt-folha.obra:not(.f4) .pt-tinta.lapis { opacity: .34; } .pt-cor { mix-blend-mode: multiply; }
 .pt-pin { position: absolute; z-index: 3; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }

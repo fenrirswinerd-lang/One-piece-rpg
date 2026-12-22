@@ -4,7 +4,7 @@
    · "Quem é esse marujo?" sorteia nome, função e um jeito, só para o mestre improvisar uma conversa. Nada é guardado.
    · "Fixar" guarda o marujo numa linha (Rostos do convés). Ele continua sem ficha: só passa a ter nome e rosto.
    Tudo em mesa/tripulacao (efe e rostos): só o mestre escreve, todos leem. */
-const MJ_FUN = [['nav', 'Navegação', 'marujo de vela'], ['limp', 'Limpeza', 'marujo do esfregão'], ['vig', 'Vigilância', 'vigia'], ['art', 'Artilheiros', 'artilheiro'], ['polv', 'Rapazes da pólvora', 'rapaz da pólvora'], ['coz', 'Cozinha', 'ajudante de cozinha']];
+const MJ_FUN = [['nav', 'Leme e velas', 'marujo de vela'], ['limp', 'Limpeza', 'marujo do esfregão'], ['vig', 'Vigia', 'vigia'], ['art', 'Canhões', 'artilheiro'], ['polv', 'Pólvora', 'rapaz da pólvora'], ['coz', 'Cozinha', 'ajudante de cozinha']];
 const MJ_NOMES = ['Zé Corda', 'Dona Tainha', 'Bigode', 'Sardinha', 'Catraca', 'Lourenço', 'Maroca', 'Pé-de-Cabra', 'Juca Farol', 'Nhá Benta', 'Tatu', 'Caramujo', 'Rosalvo', 'Filó', 'Cotoco', 'Mané Proa', 'Belmira', 'Sabiá',
   'Chico Remo', 'Tonha', 'Barbatana', 'Quincas', 'Dadá', 'Pirulito', 'Vó Rede', 'Ostra', 'Januário', 'Garoupa', 'Tião Nó', 'Luzia', 'Baiacu', 'Zulmira', 'Cascudo', 'Nonato', 'Marimbondo', 'Xepa'];
 const MJ_JEITOS = ['ri alto de tudo', 'desconfiado', 'canta desafinado', 'sempre com fome', 'supersticioso', 'calado', 'fala pelos cotovelos', 'conta vantagem', 'tem medo de tempestade', 'sabe um pouco de tudo', 'novato, quer mostrar serviço',
