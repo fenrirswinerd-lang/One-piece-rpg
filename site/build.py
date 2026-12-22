@@ -3,7 +3,7 @@
 1) dist/site/   -> pasta para a Netlify (index.html + estilo.css + app.js + dados.js + fb.js + config.js + assets/ + sons/)
 2) dist/previa/ -> a mesma coisa sem o Firebase: é a prévia do Artifact (só modo de teste)
 3) python3 build.py unico -> também monta dist/previa.html, tudo num arquivo só
-4) python3 build.py pacote -> também monta dist/pacote/, a prévia em 10 arquivos (é a que vai para o Artifact)
+4) python3 build.py pacote -> também monta dist/pacote/, a prévia que vai para o Artifact (artes em arquivos soltos, nome = conteúdo)
 """
 import base64, hashlib, json, pathlib, re, shutil, sys
 
@@ -131,10 +131,13 @@ app = '(() => {\n' + '\n'.join(partes) + '\n})();'
 css_site = css(False)
 # no site, as texturas ficam em assets/ e o CSS fica na raiz: corrige o caminho
 css_site = re.sub(r'url\("(tex_[a-z]+\.webp\?v=[0-9a-f]+)"\)', r'url("assets/\1")', css_site)
-giro, girocor = (f'window.{n}=' + js(['data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((A / d).glob('*.webp'))]) + ';' for n, d in (('GIRO', 'giro'), ('GIROCOR', 'girocor')))   # o navio em 48 ângulos, baixado só ao abrir
+# o navio em 48 ângulos: um arquivo por ângulo, baixado conforme gira
+giros = {}
+for d in ('giro', 'girocor'):
+    (SITE / 'assets' / d).mkdir(); giros[d] = []
+    for p in sorted((A / d).glob('*.webp')):
+        shutil.copy(p, SITE / 'assets' / d / p.name); giros[d].append(f'assets/{d}/{p.name}?v={h(p.read_bytes())}')
 arquivos = {
-    'giro.js': giro.encode(),
-    'girocor.js': girocor.encode(),
     'estilo.css': css_site.encode(),
     'dados.js': dados(url_site).encode(),
     'app.js': app.encode(),
@@ -147,6 +150,7 @@ arquivos = {
 for nome, b in arquivos.items():
     (SITE / nome).write_bytes(b)
 v = {n: h(b) for n, b in arquivos.items()}
+letras = [m for m in re.findall(r'url\("?(fonts/[^")]+)"?\)', css_site) if re.search(r'jersey-20-latin-400|atkinson-hyperlegible-latin-[47]00-normal', m)]; letras = list(dict.fromkeys(letras))
 tpl = (SRC / 'template.html').read_text()
 index = f'''<!doctype html>
 <html lang="pt-BR">
@@ -157,20 +161,26 @@ index = f'''<!doctype html>
 <title>Mesa One Piece</title>
 <meta name="description" content="Mesa online da nossa campanha de One Piece RPG: fichas, dados, música, ilhas, diário e o controle do mestre.">
 <link rel="icon" href="{url_site['peca_leme.webp']}">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="stylesheet" href="estilo.css?v={v['estilo.css']}">
+{''.join(f'<link rel="preload" as="font" type="font/woff2" crossorigin href="{u}">' for u in letras)}
 </head>
 <body>
 {tpl}
 <script src="config.js?v={v['config.js']}"></script>
 <script src="fb.js?v={v['fb.js']}"></script>
-<script>window.CATALOGO_URL="catalogo.js?v={v['catalogo.js']}";window.LIVRO_URL="livro.js?v={v['livro.js']}";window.DADOFIS_URL="dadofis.js?v={v['dadofis.js']}";window.GIRO_URL={{giro:"giro.js?v={v['giro.js']}",girocor:"girocor.js?v={v['girocor.js']}"}};</script>
+<script>window.CATALOGO_URL="catalogo.js?v={v['catalogo.js']}";window.LIVRO_URL="livro.js?v={v['livro.js']}";window.DADOFIS_URL="dadofis.js?v={v['dadofis.js']}";window.GIRO_URL={js(giros)};window.SW_URL="sw.js";window.VERSAO="{h(''.join(v.values()).encode())}";</script>
 <script src="dados.js?v={v['dados.js']}"></script>
 <script src="app.js?v={v['app.js']}"></script>
 </body>
 </html>
 '''
 (SITE / 'index.html').write_text(index)
-(SITE / '_headers').write_text('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/sons/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.js\n  Cache-Control: public, max-age=0, must-revalidate\n')
+# todo arquivo com ?v= no endereço pode ficar guardado para sempre: mudou o arquivo, muda o endereço. A página e o sw.js sempre conferem.
+eterno = 'Cache-Control: public, max-age=31536000, immutable'
+(SITE / '_headers').write_text(''.join(f'{c}\n  {eterno}\n' for c in ['/assets/*', '/fonts/*', '/sons/*'] + [f'/{n}' for n in arquivos]) + '/sw.js\n  Cache-Control: no-cache\n')
+shutil.copy(SRC / 'sw.js', SITE / 'sw.js')
 
 # ───── 2) prévia (Artifact): a mesma pasta, sem o Firebase = modo de teste ─────
 PREVIA = OUT / 'previa'
@@ -191,32 +201,31 @@ if 'unico' in sys.argv:   # tudo num arquivo só (cuidado: o Artifact aceita at�
     # prévia só para teste local (não vai para o Artifact: passa do limite de tamanho): igual, com o texto do livro embutido
     (OUT / 'previa_livro.html').write_text(previa.replace('<script>\nwindow.ASSETS=', '<script>\n' + livro().replace('</', '<\\/') + '\nwindow.ASSETS=', 1))
 
-if 'pacote' in sys.argv:   # a prévia em poucos arquivos (o Artifact aceita 256 por envio): as artes vão dentro de 4 scripts
+if 'pacote' in sys.argv:   # a prévia do Artifact: igual ao site, um arquivo por arte (só baixa o que a tela usa). As pequenas vão juntas num script
     PAC = OUT / 'pacote'
     if PAC.exists():
         shutil.rmtree(PAC)
     PAC.mkdir()
-    partes_img, tam = [{} for _ in range(4)], [0] * 4
-    for k, u in sorted(url_prev.items(), key=lambda x: -len(x[1])):   # divide em quatro pedaços do mesmo peso
-        i = tam.index(min(tam)); partes_img[i][k] = u; tam[i] += len(u)
-    for i, x in enumerate(partes_img, 1):
-        (PAC / f'arte{i}.js').write_text('window.ASSETS=Object.assign(window.ASSETS||{},' + js(x) + ');window.__carga&&window.__carga();')
-    som64 = {p.stem: 'data:audio/mpeg;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((A / 'sons').glob('*.mp3'))}
-    linhas = dados(url_prev, True).split('\n'); assert linhas[0].startswith('window.ASSETS=') and linhas[1].startswith('window.SONS=')
-    (PAC / 'dados.js').write_text('\n'.join(['window.SONS=' + js(som64) + ';'] + linhas[2:]) + '\nwindow.__carga&&window.__carga();')
+    def solto(p, pasta, n=None):   # nomes curtos e fixos: para saber o que reenviar, comparar o conteúdo com o que está no ar
+        (PAC / pasta).mkdir(exist_ok=True); n = f'{pasta}/{n or p.name}'; shutil.copy(p, PAC / n); return n
+        (PAC / pasta).mkdir(exist_ok=True); n = f'{pasta}/{h(p.read_bytes())}{p.suffix}'; shutil.copy(p, PAC / n); return n
+    url_pac = {p.name: solto(p, 'a') if p.stat().st_size >= 36000 or p.name.startswith('tex_') else uri(p) for p in webps}
+    giros_pac = {d: [solto(p, 'g', d[4:5] + p.name) for p in sorted((A / d).glob('*.webp'))] for d in ('giro', 'girocor')}
+    css_pac = re.sub(r'url\("?assets/([^"?)]+)\?v=[0-9a-f]+"?\)', lambda m: f'url("{url_pac[m.group(1)]}")', css_site)
+    css_pac = re.sub(r'url\("?(fonts/[^"?)]+)(\?v=[0-9a-f]+)?"?\)', lambda m: f'url("{solto(A / m.group(1), "f")}")', css_pac)
+    assert 'assets/' not in css_pac and 'fonts/' not in css_pac; (PAC / 'estilo.css').write_text(css_pac)
+    dd = dados(url_pac, True).split('\n'); assert dd[1].startswith('window.SONS='); dd[1] = 'window.SONS=' + js({p.stem: solto(p, 's') for p in sorted((A / 'sons').glob('*.mp3'))}) + ';'
     # os sons que o mestre já usa na mesa dele: só na prévia (que é dele); nunca no site nem no repositório
     (PAC / 'sons').mkdir(); teste = []
     for i, p in enumerate(sorted((R / 'sons_do_mestre').glob('*.mp3')), 1):
-        cat, nome = p.stem.split('__', 1); h = hashlib.md5(p.read_bytes()).hexdigest()[:8]; shutil.copy(p, PAC / 'sons' / f'{h}.mp3'); teste.append({'id': f'meu{h}', 'nome': nome, 'cat': cat, 'tipo': 'audio/mpeg', 'tam': p.stat().st_size, 'partes': 1, 'dono': 'mestre', 'em': i, 'url': f'sons/{h}.mp3'})
-    with open(PAC / 'dados.js', 'a') as f: f.write('\nwindow.ARQ_TESTE=' + js(teste) + ';')
+        cat, nome = p.stem.split('__', 1); hs = hashlib.md5(p.read_bytes()).hexdigest()[:8]; shutil.copy(p, PAC / 'sons' / f'{hs}.mp3'); teste.append({'id': f'meu{hs}', 'nome': nome, 'cat': cat, 'tipo': 'audio/mpeg', 'tam': p.stat().st_size, 'partes': 1, 'dono': 'mestre', 'em': i, 'url': f'sons/{hs}.mp3'})
+    dd.append('window.ARQ_TESTE=' + js(teste) + ';')
     if (R / 'sons_do_mestre/jornal.json').exists():   # a edição que está no ar, para testar o jornal novo com ela
-        with open(PAC / 'dados.js', 'a') as f: f.write('\nwindow.JORNAL_TESTE=' + (R / 'sons_do_mestre/jornal.json').read_text().replace('</', '<\\/') + ';')
-    (PAC / 'estilo.css').write_text(css(True))
-    for n, c in (('app.js', app), ('catalogo.js', catalogo()), ('livro.js', livro()), ('giro.js', giro), ('girocor.js', girocor), ('dadofis.js', DADOFIS.read_text())):
+        dd.append('window.JORNAL_TESTE=' + (R / 'sons_do_mestre/jornal.json').read_text().replace('</', '<\\/') + ';')
+    dd.append('window.CATALOGO_URL="catalogo.js";window.LIVRO_URL="livro.js";window.DADOFIS_URL="dadofis.js";window.GIRO_URL=' + js(giros_pac) + ';')
+    (PAC / 'dados.js').write_text('\n'.join(dd))
+    for n, c in (('app.js', app), ('catalogo.js', catalogo()), ('livro.js', livro()), ('dadofis.js', DADOFIS.read_text())):
         (PAC / n).write_text(c)
-    carga = ('<div id="carga" style="position:fixed;inset:0;z-index:99999;display:grid;place-content:center;gap:10px;text-align:center;background:#2a180d;color:#f6ead0;font:18px/1.4 Verdana,sans-serif">Abrindo a mesa… <span id="carga-n">0 de 5</span></div>'
-             "<script>window.__carga=(()=>{let n=0;return()=>{const e=document.getElementById('carga-n');n++;if(e)e.textContent=n+' de 5'}})();</script>")
-    scripts = ''.join(f'<script src="arte{i}.js"></script>\n' for i in range(1, 5)) + '<script src="dados.js"></script>\n<script>window.CATALOGO_URL="catalogo.js";window.LIVRO_URL="livro.js";window.DADOFIS_URL="dadofis.js";document.getElementById("carga").remove();</script>\n<script src="app.js"></script>'
     (PAC / 'index.html').write_text(f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -226,9 +235,9 @@ if 'pacote' in sys.argv:   # a prévia em poucos arquivos (o Artifact aceita 256
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-{carga}
 {tpl}
-{scripts}
+<script src="dados.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
 ''')

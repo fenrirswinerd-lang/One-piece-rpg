@@ -44,6 +44,10 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 - [ajuste] No guia do nível, o que já está na sua ficha fica recolhido, e ponto livre não aparece mais como dúvida.
 - [corrigido] Mudança em Tripulação só aparecia depois de sair da aba.
 
+**⚡ Mais rápido**
+- [novo] Depois da primeira visita, o site **abre quase na hora**, até com internet ruim.
+- [novo] Quando sai versão nova, ela entra sozinha. Se você estiver no meio de alguma coisa, aparece um aviso e quem escolhe a hora é você.
+
 ---
 
 ## Versão 34 · A mesa ganhou voz

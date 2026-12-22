@@ -9,15 +9,22 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 > Este arquivo é do mestre. O texto para os jogadores é o `UPDATE_LOG_JOGADORES.md`.
 
 ## Se só der para testar cinco
-1. O navio que gira. 2. Puxar um brinde. 3. O título com a sua música. 4. Grite o golpe. 5. Batizar o navio escolhendo o tamanho.
+1. O navio juntado: girar e trocar de folha. 2. As 8 etapas da construção. 3. Batizar o navio e depois Zarpar. 4. Puxar um brinde. 5. Grite o golpe.
+
+## O que mudou agora, com a versão do GPT (22/12, à tarde)
+- **Um navio só, com o melhor dos dois.** Do GPT veio a largura. Do meu ficou o jeito de detalhar. O fio do primeiro mastro foi para a borda, longe da estrela. A estrela é um bloco grosso, e a grossura dela é entalhada com ondas e contas. A cauda sobe reta. Saíram o peixe e a concha. *Certo:* é o mesmo navio em Girar, De fora, A proa, O convés e Por dentro.
+- **Oito marcas pequenas na estrela**, uma em cada ponta. São desenhos do GPT, sem sentido explicado em lugar nenhum. Se você não quiser que apareçam ainda, eu tiro.
+- **A construção tem desenho próprio.** São 8: quilha, costelas, casco, convés, mastros, estrela, cauda e velas. *Teste:* Navio › O navio › "Quilha pronta: mostrar na tela de todos". *Certo:* o desenho novo cresce por cima do anterior, com o navio pronto bem fraco por trás.
+- **A cor é escolha sua.** O jogador só vê o lápis, até você marcar "Os jogadores podem ver com cor". São 6 opções na imagem `Cores_do_navio`. No batismo dá para ligar ou desligar a cor.
+- **As pixel arts do GPT entraram.** O navio de vocês navega no Intervalo, luta na Batalha naval, vai embora no Zarpar e pode chegar numa ilha (Mundo › Arte da chegada). *Certo:* tudo isso só depois do batismo. Endireitei a cauda nas imagens em que ela estava torta ou em xadrez. A cor delas é provisória.
+- **O site abre mais rápido.** Depois da primeira visita ele fica guardado no aparelho e abre na hora, mesmo com a internet ruim. Quem já entrou na mesa não espera mais a conferência da conta: ela roda por trás. *Certo:* a primeira visita é igual à de hoje; da segunda em diante, abre quase na hora. Quando eu subir versão nova, ela entra sozinha, ou aparece um aviso se você estiver no meio de algo. **Só vale depois de subir.**
+- **Três telas mais limpas**, com o olhar do GPT. *Quem faz o quê a bordo:* os cartões dizem só o que falta. *Batalha naval:* o formulário fecha depois do segundo navio, e tem um botão para abrir os postos aos jogadores. *Mapa de combate:* as permissões foram para "Quem mexe nas fichas".
 
 ## Novo depois do seu primeiro teste (22/12)
-- **O navio gira.** Navio › O navio › Girar. Arraste, ou use De frente, Três quartos, De lado e Por trás. Tem Lápis e Com cor. *Certo:* é o mesmo navio em todos os lados, com a cauda quadrada e o contorno branco entalhado.
+- **O navio gira.** Navio › O navio › Girar. Arraste, ou use De frente, Três quartos, De lado e Por trás. *Certo:* nada some nem muda de lugar quando ele gira.
 - **Puxar um brinde.** Na Ana: Mesa, perto dos dados. Ela diz a quê e marca quem entra. *Certo:* aparece um cartão para o mestre, e só depois do "Soltar na tela" o brinde começa. Quem não foi marcado só assiste. O mestre também pode soltar sozinho em Em cena.
 - **Sons seus.** Som › Som dos avisos. Na prévia já estão os que você tem na mesa: Village Harbour no título, Den Den Mushi, recado e canhão, mais os do seu pack de edição (Kanpai, Continua…, sino, Haki, golpes). O jornal de Lastro também está lá, já no papel novo. *Certo:* o arquivo com o nome certo vai sozinho para o lugar. Sem som, silêncio. Os feitos por computador ficam desligados.
 - **Tamanho na hora de batizar.** *Certo:* ao escolher, mostra PV, canhões, cômodos e quanta gente pede; ao batizar, a ficha do navio muda junto. Depois: O navio › Tamanho, ou Estaleiro.
-- **O navio de vocês no intervalo**, em pixel art, navegando. *Certo:* só depois do batismo. Antes, aparece o barquinho de sempre.
-- **Ainda não está pronto:** as quatro folhas do GPT (De fora, A proa, O convés e Por dentro) continuam com a cauda em xadrez. O pedido novo está na Leva 11.
 
 ## Na tela de todo mundo (Mesa › Painel do mestre › Em cena)
 - **Grite o golpe.** O jogador monta os golpes em Personagem › Golpes (marca, cor e até 8 nomes) e solta na Mesa, perto dos dados. *Certo:* o nome corta a tela dos outros com o rosto dele. Se estiver ligado a uma rolagem da ficha, o dado sai logo depois. Para desligar: Em cena, caixinha dos golpes.
@@ -31,7 +38,7 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 - **Sons na hora.** Só aparecem os que têm som seu. Cada um pode ser trocado em Som › Som dos avisos.
 
 ## O navio
-- **A planta viva** (Navio › O navio). As quatro folhas do GPT, com 8 etapas de construção e 18 partes para clicar. *Certo:* a tinta aparece conforme a obra anda, e nenhum jogador vê antes de você clicar em "Mostrar o desenho para todos". A cor da proa é proposta minha, uma aquarela por cima da tinta dele. Dá para desligar.
+- **A planta viva** (Navio › O navio). Cinco folhas, 8 etapas de construção e 18 partes para clicar. *Certo:* nenhum jogador vê antes de você clicar em "Mostrar o desenho para todos".
 - **Batismo.** *Certo:* o navio entra, a onda passa e o nome fica.
 - **Arrumar por dentro.** Os quartos e o porão estão vazios. *Certo:* cada um só mexe no que é seu, e os outros veem de quem é.
 - **O convés de vocês.** Com o navio pronto e mostrado, a Tripulação usa o convés com a cauda, de dia e de noite. Na Batalha naval o navio também vira o de vocês.
@@ -73,7 +80,8 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 ## O que ainda não está pronto
 - **Subir no site de verdade.** Espera o seu ok.
 - **Banco real.** Testei no modo de teste, imitando as recusas do banco de verdade, com até 4 pessoas ao mesmo tempo. Com a sua conta e o seu grupo, só depois de subir.
-- **Cor do navio inteiro.** Só a folha da proa tem cor, e é proposta.
+- **A cor do navio.** Falta você escolher. As folhas estão com a opção 1. Com a cor certa, eu refaço as folhas e peço ao GPT os pixel arts iguais.
+- **Interior do navio.** Fica vazio de propósito, para eles arrumarem.
 - **Timoneiro:** Impulso e Surf Naval aparecem como lembrete. A conta é sua.
 - **Altura** não desconta o deslocamento de quem sobe.
 - **Celular:** as telas cabem, mas o foco foi o PC.
@@ -82,6 +90,9 @@ Como testar sozinho: abra a prévia em duas abas. Numa entre como Mestre, na out
 ## Falta você decidir
 1. Pode subir?
 2. O nome do navio.
-3. A aquarela da proa fica ou sai?
-4. Canhões à vista, escondidos ou nenhum?
-5. Marujo vira personagem só quando você quiser, ou eles podem pedir?
+3. A cor do navio: de 1 a 6, ou uma mistura.
+4. As marcas da estrela ficam ou saem por enquanto?
+5. O tamanho: sugiro o Médio.
+6. Canhões à vista, escondidos ou nenhum?
+7. Marujo vira personagem só quando você quiser, ou eles podem pedir?
+8. Deixar o repositório do GitHub privado. Só você consegue.

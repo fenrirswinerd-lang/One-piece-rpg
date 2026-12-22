@@ -63,7 +63,7 @@ function bnTripHTML(b) {
   const nav = bnBando(b); if (!nav) return '';
   const man = (M.jogadores || []).filter(j => j.manobra && j.posto === 'leme' && Date.now() - j.manobra.em < 600000), lista = bnPostosLista(), prot = bnProt(nav), hda = bnHda(nav);
   return `<section class="pap bn-trip"><h2>${ic('mesa:tripulacao', 32)} Tripulação a postos ${hbAjuda('Postos e lance')}</h2>
-    ${lista || `<p class="nota">Ninguém escolheu posto ainda. ${b.publico ? 'Os jogadores escolhem na aba Batalha naval deles.' : 'Ligue “Mostrar esta aba para os jogadores”: aí eles escolhem o posto e agem.'}</p>`}
+    ${lista || `<p class="nota">Ninguém escolheu posto ainda. ${b.publico ? 'Os jogadores escolhem na aba Batalha naval deles.' : 'Os jogadores ainda não veem esta aba.'}</p>${b.publico ? '' : '<button class="bt ouro" data-act="bn-abrir">Abrir os postos para os jogadores</button>'}`}
     ${lnMestreHTML(b)}
     ${prot || hda ? `<p class="bn-trip-b">${prot ? `Protegendo: <b>+${prot} na CR</b>. ` : ''}${hda ? 'Homem das Armas: <b>+3 nos tiros</b>.' : ''}</p>` : ''}
     ${BN.pend ? `<p class="bn-trip-p">${ic('navios:canhao', 32)} <b>Fogo!</b> Esperando os artilheiros rolarem. <button class="bt fino" data-act="bn-pend-site">Rolar pelo site</button></p>` : ''}

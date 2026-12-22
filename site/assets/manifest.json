@@ -1195,8 +1195,8 @@
   },
   "navio_bando": {
    "file": "anim_navio_bando.webp",
-   "fw": 104,
-   "fh": 118,
+   "fw": 112,
+   "fh": 126,
    "frames": 12
   }
  },
@@ -1836,28 +1836,23 @@
   },
   "planta_1": {
    "file": "planta_1.webp",
-   "w": 1100,
-   "h": 1100
+   "w": 1300,
+   "h": 1300
   },
   "planta_2": {
    "file": "planta_2.webp",
-   "w": 960,
-   "h": 1036
+   "w": 1200,
+   "h": 1295
   },
   "planta_3": {
    "file": "planta_3.webp",
-   "w": 1400,
-   "h": 668
+   "w": 1500,
+   "h": 719
   },
   "planta_4": {
    "file": "planta_4.webp",
-   "w": 1500,
-   "h": 750
-  },
-  "planta_cor": {
-   "file": "planta_cor.webp",
-   "w": 720,
-   "h": 777
+   "w": 1600,
+   "h": 800
   },
   "deck_dia": {
    "file": "cena_deck_dia.webp",
@@ -1903,6 +1898,116 @@
    "file": "mapa_titulo.webp",
    "w": 480,
    "h": 252
+  },
+  "planta_1c": {
+   "file": "planta_1c.webp",
+   "w": 1300,
+   "h": 1300
+  },
+  "planta_2c": {
+   "file": "planta_2c.webp",
+   "w": 1200,
+   "h": 1295
+  },
+  "planta_3c": {
+   "file": "planta_3c.webp",
+   "w": 1500,
+   "h": 719
+  },
+  "planta_4c": {
+   "file": "planta_4c.webp",
+   "w": 1600,
+   "h": 800
+  },
+  "obra_1": {
+   "file": "obra_1.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_1c": {
+   "file": "obra_1c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_2": {
+   "file": "obra_2.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_2c": {
+   "file": "obra_2c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_3": {
+   "file": "obra_3.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_3c": {
+   "file": "obra_3c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_4": {
+   "file": "obra_4.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_4c": {
+   "file": "obra_4c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_5": {
+   "file": "obra_5.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_5c": {
+   "file": "obra_5c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_6": {
+   "file": "obra_6.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_6c": {
+   "file": "obra_6c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_7": {
+   "file": "obra_7.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_7c": {
+   "file": "obra_7c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_8": {
+   "file": "obra_8.webp",
+   "w": 800,
+   "h": 800
+  },
+  "obra_8c": {
+   "file": "obra_8c.webp",
+   "w": 800,
+   "h": 800
+  },
+  "navio_popa": {
+   "file": "navio_popa.webp",
+   "w": 208,
+   "h": 244
+  },
+  "navio_proa": {
+   "file": "cena_navio_proa.webp",
+   "w": 900,
+   "h": 337
   }
  },
  "tex": {

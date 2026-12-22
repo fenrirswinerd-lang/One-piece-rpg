@@ -169,8 +169,8 @@ VIEWS.tatico = {
     return `<div class="tt"><header class="tt-topo"><h1>${ic('itensop:mapa_tesouro', 64)}Mapa de combate</h1>
         <div class="linha-bts">${cb.ativo ? `<span class="rodada-n">Rodada <b>${cb.rodada}</b></span><button class="bt" data-act="cb-ant" title="Voltar um turno">◀</button><button class="bt bom grande" data-act="cb-prox">Próximo turno ▶</button>` : `<a class="bt" href="#combate" data-rota="combate">${ic('tesouro:espada', 32)}Montar a luta em Combate</a>`}
           <label class="check tt-pub"><input type="checkbox" data-chg="tt-publico" ${t.on ? 'checked' : ''}> Mostrar aos jogadores</label>
-          ${t.on ? `<label class="check tt-pub" title="Cada jogador arrasta a própria ficha. Você continua podendo mover todas."><input type="checkbox" data-chg="tt-livre" data-k="livre" ${t.livre ? 'checked' : ''}> Jogador move a própria ficha</label>
-            ${t.livre ? `<label class="check tt-pub"><input type="checkbox" data-chg="tt-livre" data-k="soVez" ${t.soVez ? 'checked' : ''}> só na vez dele</label>` : ''}` : ''}</div></header>
+          ${t.on ? `<details class="tt-acesso" data-tt-det="ac" ${TT.det && TT.det.ac ? 'open' : ''}><summary>Quem mexe nas fichas</summary><div><label class="check" title="Cada jogador arrasta a própria ficha. Você continua podendo mover todas."><input type="checkbox" data-chg="tt-livre" data-k="livre" ${t.livre ? 'checked' : ''}> Jogador move a própria ficha</label>
+            ${t.livre ? `<label class="check"><input type="checkbox" data-chg="tt-livre" data-k="soVez" ${t.soVez ? 'checked' : ''}> só na vez dele</label>` : ''}</div></details>` : ''}</div></header>
       ${V.fs.length ? `<div class="tt-tira" aria-label="Ordem de iniciativa">${tira}</div>` : `<p class="pap tt-vazio">Ninguém na luta ainda. Vá em <b>Combate</b>, adicione os jogadores e os inimigos e role a iniciativa. Eles aparecem aqui como fichas.</p>`}
       <div class="tt-corpo">${ttMapaHTML(V, true)}
         <aside class="tt-lado">
@@ -182,7 +182,7 @@ VIEWS.tatico = {
                 ${t.molde ? '<button class="bt fino" data-act="tt-molde-fim">Tirar área</button>' : ''}</div>
               <p class="nota">${sel ? `Sai de <b>${esc(sel.nome)}</b>.` : 'Escolha uma ficha para ser a origem, ou clique num ponto do mapa.'} Clique ou arraste no mapa para apontar. ${t.molde ? (pegos.length ? `Pega: <b>${pegos.map(k => esc(k.nome)).join(', ')}</b>.` : 'Ninguém na área.') : ''}</p>` : ''}
             ${TT.modo === 'marca' ? ttMarcaPainel(t) : ''}</section>
-          ${sel ? ttPainelSel(V, sel) : ''}
+          ${!sel ? '' : TT.modo === 'marca' ? `<details class="pap tt-rec" data-tt-det="sel" ${TT.det && TT.det.sel ? 'open' : ''}><summary>Ficha escolhida: ${esc(sel.nome)}</summary>${ttPainelSel(V, sel)}</details>` : ttPainelSel(V, sel)}
           ${fora.length ? `<section class="pap"><h3>Fora do mapa (${fora.length})</h3><p class="nota">${fora.map(f => esc(f.nome)).join(', ')}</p><button class="bt bom" data-act="tt-todos">Pôr todos no mapa</button></section>` : ''}
           <details class="pap" data-tt-det="mapa" ${TT.det && TT.det.mapa ? 'open' : ''}><summary>Chão e tamanho do mapa</summary>
             <p class="pm-sub">Chão simples (não precisa de imagem)</p>

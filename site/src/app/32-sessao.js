@@ -33,26 +33,37 @@ const Sessao = {
     if (!u) { Object.assign(Eu, { uid: null, email: '', mestre: false, papel: null, membro: false }); return this.tela('login'); }
     Object.assign(Eu, { uid: u.uid, email: u.email, nome: u.nome, foto: u.foto, mestre: u.email === MESTRE_EMAIL });
     this.tela('carregando');
+    /* quem já entrou neste aparelho não espera a lista de liberados: abre direto, e a conferência corre atrás (quem manda mesmo são as regras do banco) */
+    const ja = lembrar('papel-' + Eu.uid); if (!TESTE && (ja === 'mestre' ? Eu.mestre : ja === 'jogador' && lembrar('liberado-' + Eu.uid) === '1')) { Eu.membro = true; this.conferir(ja); return this.escolher(ja); }
     let membros = null;
     try { membros = await DB.ler('config/membros'); }
     catch (e) { return this.tela('erro', 'Não consegui ler a lista de jogadores. Confira se as regras do banco foram publicadas. (' + esc(e.code || e.message) + ')'); }
     if (TESTE && !membros) { membros = { emails: ['ana@teste.com', 'bia@teste.com', 'caio@teste.com', 'duda@teste.com'] }; await DB.gravar('config/membros', membros); }
     if (Eu.mestre && !membros) { membros = { emails: [] }; try { await DB.gravar('config/membros', membros); } catch (e) { /* mostra depois */ } }
     Eu.membro = Eu.mestre || ((membros && membros.emails) || []).map(x => String(x).toLowerCase()).includes(Eu.email);
-    const ultimo = lembrar('papel-' + Eu.uid);
+    lembrar('liberado-' + Eu.uid, Eu.membro ? '1' : '0'); const ultimo = lembrar('papel-' + Eu.uid);
     if (ultimo === 'mestre' && Eu.mestre) return this.escolher('mestre');
     if (ultimo === 'jogador' && Eu.membro) return this.escolher('jogador');
     this.tela('papel');
+  },
+  async conferir(papel) {   // roda por trás, com a mesa já aberta
+    if (Eu.mestre && papel === 'mestre') return; let d; const ficha = DB.ler('jogadores/' + Eu.uid).catch(() => undefined);
+    try { d = Eu.mestre ? { emails: [Eu.email] } : await DB.ler('config/membros'); } catch (e) { if (!/permission/.test(String(e.code || e))) return; d = { emails: [] }; }   // sem rede: fica com o que tem. Se o banco recusou, a pessoa saiu da lista
+    if (d && !(d.emails || []).map(x => String(x).toLowerCase()).includes(Eu.email)) { lembrar('liberado-' + Eu.uid, '0'); Eu.membro = false; Mesa.parar(); return this.tela('papel'); }
+    const j = await ficha; if (j === undefined) return;
+    if (!j || !j.estilo) { lembrar('estilo-' + Eu.uid, ''); Mesa.parar(); return this.tela('estilo'); }
+    if (j.estilo !== Eu.estilo) { Eu.estilo = j.estilo; lembrar('estilo-' + Eu.uid, j.estilo); }
   },
   async escolher(papel) {
     if (papel === 'mestre' && !Eu.mestre) return toast('Só o e-mail do mestre abre essa área.', { tipo: 'ruim' });
     if (papel === 'jogador' && !Eu.membro) return this.tela('papel');
     Eu.papel = papel; lembrar('papel-' + Eu.uid, papel);
-    if (papel === 'jogador') {
+    if (papel === 'jogador' && !TESTE && ESTILOS[lembrar('estilo-' + Eu.uid)]) Eu.estilo = lembrar('estilo-' + Eu.uid);   // o de sempre; se mudou noutro aparelho, a mesa corrige quando a ficha chega
+    else if (papel === 'jogador') {
       let j = null; try { j = await DB.ler('jogadores/' + Eu.uid); } catch (e) { return this.tela('erro', 'Não consegui abrir sua ficha no banco (' + esc(e.code || e.message) + ').'); }
       if (TESTE && (!j || !j.estilo)) j = (await prepararTeste(Eu.uid)) || j;
       if (!j || !j.estilo) return this.tela('estilo');
-      Eu.estilo = j.estilo;
+      Eu.estilo = j.estilo; lembrar('estilo-' + Eu.uid, j.estilo);
     }
     Mesa.abrir();
   },
@@ -99,6 +110,6 @@ ACT['s-estilo'] = async el => {
     await DB.gravar('jogadores/' + Eu.uid, { uid: Eu.uid, email: Eu.email, nome: Eu.nome, fotoGoogle: Eu.foto || '', estilo: k, criado: Date.now(), visto: Date.now() });
   } catch (e) { return toast('Não deu para salvar: ' + esc(e.code || e.message), { tipo: 'ruim' }); }
   if (Eu.mestre) { try { const m = await DB.ler('config/membros'); if (m && (m.fora || []).includes(Eu.uid)) await DB.gravar('config/membros', { fora: m.fora.filter(x => x !== Eu.uid) }); } catch (e) { /* segue */ } }   // o mestre voltou a entrar como jogador
-  Eu.estilo = k; Som.tocar('moeda'); Mesa.abrir();
+  Eu.estilo = k; lembrar('estilo-' + Eu.uid, k); Som.tocar('moeda'); Mesa.abrir();
   setTimeout(() => toast(`Estilo ${ESTILOS[k].nome}. Agora cole o link da sua ficha na aba Personagem.`, { tempo: 7000 }), 600);
 };

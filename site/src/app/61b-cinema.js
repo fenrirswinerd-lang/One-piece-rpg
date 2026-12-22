@@ -27,7 +27,8 @@ function cineHTML(a) {
 
 /* arte da chegada: imagem enviada (id do arquivo) ou arte do site ("img:nome", ex.: as artes de Casca Branca da Leva 4) */
 const chImg = (arq, cls, alt = '') => String(arq).startsWith('img:') ? `<img class="${cls}" src="${img(String(arq).slice(4))}" alt="${alt}">` : `<img class="${cls}" data-arq="${esc(arq)}" alt="${alt}">`;
-const CH_ARTES = [['casca_chegada', 'Casca Branca vista do mar'], ['casca_escadaria', 'Pé da grande escadaria'], ['t_login', 'Porto ao pôr do sol'], ['cat_mural', 'Praça do porto'], ['cat_loja', 'Mercado']];
+const CH_ARTES = [['casca_chegada', 'Casca Branca vista do mar'], ['casca_escadaria', 'Pé da grande escadaria'], ['t_login', 'Porto ao pôr do sol'], ['cat_mural', 'Praça do porto'], ['cat_loja', 'Mercado'], ['navio_proa', 'O navio de vocês chegando']];
+const chArtes = () => CH_ARTES.filter(([k]) => (MANIFEST.images || {})[k] && (k !== 'navio_proa' || plaDeck() !== 't_conves'));   // o navio do bando só entra na lista depois do batismo
 /* ───── título na tela (Painel do mestre) ───── */
 function titPainelHTML() {
   const arco = ((S().xp || {}).arco || '').trim(), si = sessaoInfo();
@@ -53,7 +54,7 @@ ACT['ch-arte'] = el => { if (!souMestre()) return; const id = el.dataset.id, i =
     <p class="nota">Aparece grande na tela de todos quando você clicar <b>Chegar</b>. Uma paisagem deitada (16:9) fica melhor. Sem arte, aparece o ícone da ilha.</p>
     ${L.length ? `<ul class="ch-galeria">${L.slice(0, 40).map(a => `<li><button class="${i.chegada === a.id ? 'on' : ''}" data-act="ch-arte-ok" data-id="${id}" data-arq="${a.id}" title="${esc(a.nome || '')}"><img data-arq="${a.id}" alt="${esc(a.nome || '')}"></button></li>`).join('')}</ul>`
       : '<p class="nota">Ainda não tem imagem enviada. Envie uma aqui, ou pelo Quadro da Mesa.</p>'}
-    <p class="pm-sub">Artes do site</p><ul class="ch-galeria">${CH_ARTES.filter(([k]) => (MANIFEST.images || {})[k]).map(([k, t]) => `<li><button class="${i.chegada === 'img:' + k ? 'on' : ''}" data-act="ch-arte-ok" data-id="${id}" data-arq="img:${k}" title="${esc(t)}"><img src="${img(k)}" alt="${esc(t)}"></button></li>`).join('')}</ul>
+    <p class="pm-sub">Artes do site</p><ul class="ch-galeria">${chArtes().map(([k, t]) => `<li><button class="${i.chegada === 'img:' + k ? 'on' : ''}" data-act="ch-arte-ok" data-id="${id}" data-arq="img:${k}" title="${esc(t)}"><img src="${img(k)}" alt="${esc(t)}"></button></li>`).join('')}</ul>
     <div class="modal-bts"><button class="bt bom" data-act="ch-arte-up" data-id="${id}">Enviar imagem nova</button>${i.chegada ? `<button class="bt fino" data-act="ch-arte-ok" data-id="${id}" data-arq="">Tirar a arte (fica o ícone)</button><button class="bt fino" data-act="ch-previa" data-id="${id}">Ver só para mim</button>` : ''}<button class="bt fino" data-act="modal-fechar">Fechar</button></div>`, { classe: 'larga', titulo: 'Arte da chegada' });
   carregarArquivos($('#modal')); };
 ACT['ch-arte-ok'] = el => { const id = el.dataset.id, arq = el.dataset.arq || ''; salvarMundo(s => { const i = ilhaPor(s, id); if (i) { if (arq) i.chegada = arq; else delete i.chegada; } }); Modal.fechar(); toast(arq ? 'Arte da chegada escolhida.' : 'Arte tirada. Na chegada aparece o ícone da ilha.', { tipo: 'bom' }); };

@@ -208,7 +208,7 @@ ACT['eu-menu'] = () => {
     <div class="modal-bts"><button class="bt fino" data-act="novidades">Novidades</button><button class="bt fino" data-act="atalhos">Atalhos do teclado (?)</button>${Eu.mestre ? `<button class="bt" data-act="eu-trocar">${souMestre() ? 'Entrar como jogador' : 'Entrar como mestre'}</button>` : ''}<button class="bt fino" data-act="s-sair">Sair da conta</button></div>`);
 };
 ACT['eu-estilo'] = async el => {
-  const k = el.dataset.e; Eu.estilo = k;
+  const k = el.dataset.e; Eu.estilo = k; lembrar('estilo-' + Eu.uid, k);
   await DB.gravar('jogadores/' + Eu.uid, { estilo: k });
   $$('.estilos.mini .estilo-c').forEach(b => b.classList.toggle('on', b.dataset.e === k));
   const ex = $('#estilo-expl'); if (ex) ex.textContent = ESTILOS[k].muda.join(' ');

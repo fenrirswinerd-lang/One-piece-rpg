@@ -284,7 +284,7 @@ VIEWS.naval = {
       <div class="bn-grade-v">
         <div class="bn-esq">
           ${mestre ? `<div class="bn-ctl">
-            <label>Mostrar <select data-chg="bn-mapa">${BN_ZOOM.map(([v, t, d]) => `<option value="${v}" ${b.mapa === v ? 'selected' : ''}>${t} · ${v >= 1000 ? '1,2 km' : v + ' m'} (${d})</option>`).join('')}</select></label>
+            <label>Escala do mapa <select data-chg="bn-mapa">${BN_ZOOM.map(([v, t, d]) => `<option value="${v}" ${b.mapa === v ? 'selected' : ''}>${v >= 1000 ? '1,2 km' : v + ' m'} · ${d}</option>`).join('')}</select></label>
             <label>Corrente <select data-chg="bn-corr-n">${[0, 1, 2, 3].map(v => `<option value="${v}" ${b.corrente.nivel === v ? 'selected' : ''}>${v ? `${BN_CORRENTE[v]} nós (nível ${v})` : 'parada (Calm Belt)'}</option>`).join('')}</select></label>
             <label>indo para <select data-chg="bn-corr-d">${BN_DIRS.map(([t, g]) => `<option value="${g}" ${b.corrente.dir === g ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
             <span class="bn-so">Ainda longe: <button class="bt fino" data-act="bn-navegar" data-n="1">avançar 1 rodada</button><button class="bt fino" data-act="bn-navegar" data-n="10">avançar 1 minuto</button></span></div>` : ''}
@@ -294,7 +294,7 @@ VIEWS.naval = {
         </div>
         <aside class="bn-dir">
           <section class="pap bn-ordem"><h2>${b.rodada ? 'Ordem dos navios' : 'Navios'}</h2>${lista}
-            ${mestre ? `<details class="caixa" data-bn-det="novo" ${!b.navios.length || BN.det.novo ? 'open' : ''}><summary>Pôr navio no mapa</summary>
+            ${mestre ? `<details class="caixa" data-bn-det="novo" ${b.navios.length < 2 || BN.det.novo ? 'open' : ''}><summary>Pôr ${b.navios.length > 1 ? 'mais um ' : ''}navio no mapa</summary>
               <div class="bn-ficha"><label>Nome <input id="bn-n-nome" maxlength="30" placeholder="ex.: Navio da Marinha"></label>
                 <label>Lado <select id="bn-n-lado"><option value="inimigo">Inimigo</option><option value="bando">Bando</option><option value="neutro">Neutro</option></select></label>
                 <label>Aparência <select id="bn-n-spr"><option value="">Automática (inimigo: pirata)</option>${Object.entries(BN_SPR).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
@@ -343,19 +343,20 @@ ACT['bn-sel'] = el => bnMuda(b => { b.sel = el.dataset.id; }, true);
 ACT['bn-form'] = el => { BN.form[el.dataset.k] = el.value; if (el.dataset.k === 'arma') { const n = bnSel(bn()), a = n && n.armas.find(x => x.n === el.value), q = $('#bn-qtd'); if (a && q) q.value = a.q; } };
 ACT['bn-alvo'] = el => { BN.alvo = el.value; App.render(); };
 ACT['bn-lateral'] = el => bnMuda(b => { b.lateral = !!el.checked; });
+ACT['bn-abrir'] = () => souMestre() && ACT['bn-publico']({ checked: true });
 ACT['bn-mapa'] = el => bnMuda(b => { const v = +el.value, o = b.mapa || 600; b.mapa = v; b.navios.forEach(n => { n.x = clamp(v / 2 + (n.x - o / 2), 0, v); n.y = clamp(v / 3 + (n.y - o / 3), 0, v * 2 / 3); }); });
 ACT['bn-corr-n'] = el => bnMuda(b => { b.corrente.nivel = +el.value; });
 ACT['bn-corr-d'] = el => bnMuda(b => { b.corrente.dir = +el.value; });
 ACT['bn-log-limpar'] = () => confirmar('Limpar o registro da batalha? Os navios e as posições continuam.', () => bnMuda(b => { b.log = []; }), { ok: 'Limpar' });
 ACT['bn-add'] = () => {
   const nome = $('#bn-n-nome').value.trim() || 'Navio', lado = $('#bn-n-lado').value, tamanho = $('#bn-n-tam').value, madeira = $('#bn-n-mad').value, sprite = $('#bn-n-spr').value;
-  bnMuda(b => { const k = b.navios.length, W = b.mapa || 600, n = bnCriar({ nome, lado, sprite, tamanho, madeira, x: W * (lado === 'bando' ? 0.3 : 0.7), y: W * 2 / 3 * (0.3 + 0.18 * (k % 3)), dir: lado === 'bando' ? 90 : 270 }); b.navios.push(n); b.sel = n.id; });
+  bnMuda(b => { const k = b.navios.length, W = b.mapa || 600, n = bnCriar({ nome, lado, sprite, tamanho, madeira, x: W * (lado === 'bando' ? 0.3 : 0.7), y: W * 2 / 3 * (0.3 + 0.18 * (k % 3)), dir: lado === 'bando' ? 90 : 270 }); b.navios.push(n); b.sel = n.id; if (b.navios.length > 1) BN.det.novo = false; });
 };
 ACT['bn-add-bando'] = () => {
   const v = navio(), t = TAM_NAVIO[v.tamanho] || TAM_NAVIO.Pequeno;
   const armas = (v.armas || []).filter(a => BN_ARMAS[a.n]).map(a => ({ n: a.n, q: a.q || 1 }));
   bnMuda(b => { const W = b.mapa || 600, n = bnCriar({ nome: v.nome || 'Navio do bando', lado: 'bando', sprite: 'mercante', bando: true, tamanho: v.tamanho, madeira: v.madeira, cr: num(v.cr) || 10, br: num(v.br) || 0, pv: num(v.pv) || 0, pvMax: num(v.pvMax) || t.pv,
-    velMax: num(v.vel) || t.vel, vel: Math.min(num(v.vel) || t.vel, 6), armas: armas.length ? armas : [{ n: 'Canhão Comum', q: 0 }], x: W * 0.3, y: W / 3, dir: 90 }); b.navios.push(n); b.sel = n.id; });
+    velMax: num(v.vel) || t.vel, vel: Math.min(num(v.vel) || t.vel, 6), armas: armas.length ? armas : [{ n: 'Canhão Comum', q: 0 }], x: W * 0.3, y: W / 3, dir: 90 }); b.navios.push(n); b.sel = n.id; if (b.navios.length > 1) BN.det.novo = false; });
   toast('Navio do bando no mapa, com os números da aba Navio. Confira a Presença do capitão e a Destreza do atirador na ficha do navio.', { tempo: 7000 });
 };
 ACT['bn-tirar'] = () => { const n = bnSel(bn()); if (!n) return; confirmar(`Tirar <b>${esc(n.nome)}</b> do mapa?`, () => bnMuda(b => { const i = b.navios.findIndex(x => x.id === n.id); b.navios.splice(i, 1); if (b.vez >= b.navios.length) b.vez = b.navios.length ? 0 : -1; else if (i < b.vez) b.vez--; b.navios.forEach(x => { if (x.preso === n.id) x.preso = null; }); b.sel = null; }), { ok: 'Tirar' }); };
