@@ -36,7 +36,7 @@ VIEWS.mesa.render = function () {
     <div class="mt-ceu" id="mt-ceu" aria-hidden="true"></div><div class="mt-chuva" id="mt-chuva" hidden aria-hidden="true"></div>
     <section class="mt-centro">
       <div class="mt-quadro" id="mt-quadro"><div class="mt-img" id="mt-img"></div><div class="mt-dado" id="mt-dado" hidden></div>
-        <div class="mt-ferr"><button class="bt-ic mini" data-act="jan-trava" id="mt-trava" title="Travar ou soltar as janelas">⇱</button><button class="bt-ic mini" data-act="mt-organizar" title="Escolher o que aparece na tela">☰</button></div></div>
+        <div class="mt-ferr">${souMestre() ? '<button class="bt-ic mini" id="qd-foco-bt" data-act="qd-foco" aria-pressed="false" title="Foco: aponte um lugar do quadro e o resto escurece para todos">◎</button>' : ''}<button class="bt-ic mini" data-act="jan-trava" id="mt-trava" title="Travar ou soltar as janelas">⇱</button><button class="bt-ic mini" data-act="mt-organizar" title="Escolher o que aparece na tela">☰</button></div></div>
       <div class="mt-rolar caixa" id="mt-rolar" data-painel="rolar" ${oc.has('rolar') ? 'hidden' : ''}></div>
       <div class="mt-hist caixa" id="mt-hist" data-painel="hist" ${oc.has('hist') ? 'hidden' : ''}></div>
     </section>
