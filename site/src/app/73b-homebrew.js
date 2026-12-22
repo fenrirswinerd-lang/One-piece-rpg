@@ -17,7 +17,7 @@ const HB = [
   { g: 'Personagens', t: 'Combinados soltos', ic: 'modos:anotar', selo: 'mesa', r: 'escudo',
     curto: 'As decisões pequenas que evitam discussão.',
     para: 'As decisões pequenas que evitam discussão na hora.',
-    como: ['<b>Haki do Rei</b> desperta por atitude e decisão do personagem. Nunca é prêmio automático.', '<b>Kits de profissão:</b> com 1 kit já dá para usar. Se o dado pedir mais do que tem, gasta o que sobrou.', '<b>Técnica que exige outra ativa</b> (como a ROOM): o desconto de PP já está no custo impresso.', '<b>Subiu de nível?</b> O site avisa o que a pessoa ganha e o que pode escolher. Quem muda a ficha é ela.'],
+    como: ['<b>Haki do Rei</b> desperta por atitude e decisão do personagem. Nunca é prêmio automático.', '<b>Kits de profissão:</b> com 1 kit já dá para usar. Se o dado pedir mais do que tem, gasta o que sobrou.', '<b>Técnica que só funciona com outra ativa:</b> o desconto de PP já está no custo impresso.', '<b>Subiu de nível?</b> O site avisa o que a pessoa ganha e o que pode escolher. Quem muda a ficha é ela.'],
     onde: 'Escudo › Regras da nossa mesa.', pg: '' },
   { g: 'Personagens', t: 'Caçadores de recompensa', ic: 'trip:cacadores', selo: 'proposta', r: 'recompensas',
     curto: 'Cabeça mais cara, mais gente atrás.',
@@ -133,7 +133,7 @@ const HB = [
     ex: 'O bando com 300 aliados contra 600 marinheiros. Totais 31 a 27: vitória por pouco. Os aliados perdem 105 pessoas e a Marinha, 300.', onde: 'Painel do mestre › Comando › Teste de Guerra. Luta dos personagens é Combate. Dois navios trocando tiro é Batalha naval.', pg: 'LJ p. 301–305. Só o “quase igual até 10%” é leitura nossa.' }
 ];
 const HB_SELO = { mesa: 'da mesa', livro: 'do livro', proposta: 'proposta' };
-const HB_ABERTO = ['Os tamanhos novos de navio e o preço de cada um. Agora batem com a conta do livro.', 'Só nós ou bando cheio: o que some e o que fica em cada jeito.', 'Os efeitos do lance, do rochedo, da neblina e do redemoinho.', 'A tabela dos caçadores de recompensa.', 'O dinheiro de um dia de trabalho na ilha.', 'Teste de Guerra: “quase igual” vale até 10% de diferença?', 'A ROOM some se a usuária desmaiar?', 'Uso Alternativo (Paramecia): só técnicas da fruta ou também do estilo?', 'Qual atributo define a CD de cada Akuma no Mi?'];
+const HB_ABERTO = ['Os tamanhos novos de navio e o preço de cada um. Agora batem com a conta do livro.', 'Só nós ou bando cheio: o que some e o que fica em cada jeito.', 'Os efeitos do lance, do rochedo, da neblina e do redemoinho.', 'A tabela dos caçadores de recompensa.', 'O dinheiro de um dia de trabalho na ilha.', 'Teste de Guerra: “quase igual” vale até 10% de diferença?', 'Efeito de Akuma no Mi que fica no lugar some se a pessoa desmaiar?', 'Uso Alternativo (Paramecia): só técnicas da fruta ou também do estilo?', 'Qual atributo define a CD de cada Akuma no Mi?'];
 const hbEstado = h => h.rec ? (cvRec(h.rec) ? '<span class="tag bom">desbloqueado</span>' : '<span class="tag">bloqueado</span>') : '';
 const hbTab = t => `<div class="hb-tab"><table class="tab"><thead><tr>${t[0].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 /* a ficha de uma homebrew: a mesma na Colinha, na janelinha do "?" e (com outra roupa) no PDF */

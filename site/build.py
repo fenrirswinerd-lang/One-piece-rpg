@@ -3,6 +3,7 @@
 1) dist/site/   -> pasta para a Netlify (index.html + estilo.css + app.js + dados.js + fb.js + config.js + assets/ + sons/)
 2) dist/previa/ -> a mesma coisa sem o Firebase: é a prévia do Artifact (só modo de teste)
 3) python3 build.py unico -> também monta dist/previa.html, tudo num arquivo só
+4) python3 build.py pacote -> também monta dist/pacote/, a prévia em 10 arquivos (é a que vai para o Artifact)
 """
 import base64, hashlib, json, pathlib, re, shutil, sys
 
@@ -91,7 +92,14 @@ def css(embutir):
     assert '__TEX_' not in c
     return c
 
-def dados(assets):
+# a lore do mestre NUNCA vai na pasta publicada: quem abrisse o código leria. Lá vai só o sorteio (nomes e listas soltas).
+# O arquivo lore_do_mestre.json fica fora do repositório (o mestre põe na conta dele pelo Escudo de lore). Se estiver aqui, entra só na prévia.
+LORE_MESTRE = R / 'lore_do_mestre.json'
+def lore(previa):
+    g = {'gerador': json.loads((D / 'gerador.json').read_text())}
+    return {**(json.loads(LORE_MESTRE.read_text()) if previa and LORE_MESTRE.exists() else {}), **g}
+
+def dados(assets, previa=False):
     return '\n'.join([
         'window.ASSETS=' + js(assets) + ';',
         'window.SONS=' + js(url_sons) + ';',
@@ -102,7 +110,7 @@ def dados(assets):
         'window.ESCUDO=' + js(json.loads((D / 'escudo.json').read_text())) + ';',
         'window.PROFS=' + js(json.loads((D / 'profissoes.json').read_text())) + ';',
         'window.TABGN=' + js(json.loads((D / 'tabelas_gn.json').read_text())) + ';',
-        'window.LORE=' + js(json.loads((D / 'lore_notion.json').read_text())) + ';',
+        'window.LORE=' + js(lore(previa)) + ';',
         'window.GLOSS=' + js(json.loads((D / 'glossario.json').read_text())) + ';',
         'window.NOVIDADES=' + js((SRC / 'novidades.md').read_text()) + ';',   # o mesmo texto do UPDATE_LOG_JOGADORES.md
     ])
@@ -169,13 +177,51 @@ shutil.copytree(SITE, PREVIA, ignore=shutil.ignore_patterns('fb.js', 'config.js'
 META = '<meta name="claude:search" content="Prévia do site Mesa One Piece, a mesa online de RPG de One Piece de uma tripulação de amigos. Modo de teste: abra uma aba como mestre e outra como jogador para ver dados, fichas, Quadro, navio e efeitos na tela. Visual em pixel art de jogo de piratas.">\n<meta name="claude:viewport-fit-sides" content="cover">\n'
 prev = re.sub(r'<script src="(config|fb)\.js[^>]*></script>\n', '', index).replace('<link rel="icon"', META + '<link rel="icon"', 1)
 assert 'fb.js' not in prev and 'config.js' not in prev
+prev_dados = dados(url_site, True).encode(); (PREVIA / 'dados.js').write_bytes(prev_dados)
+prev = prev.replace(f"dados.js?v={v['dados.js']}", f'dados.js?v={h(prev_dados)}')
+assert not any(x in arquivos['dados.js'].decode() for x in ('Grisk', 'Orvald', 'Barnacle')), 'a lore do mestre vazou para o site publicado'
 (PREVIA / 'index.html').write_text(prev)
 if 'unico' in sys.argv:   # tudo num arquivo só (cuidado: o Artifact aceita até 16 MiB por página)
     previa = ('<!doctype html>\n<html lang="pt-BR">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Mesa One Piece</title>\n<meta name="claude:search" content="Prévia do site Mesa One Piece, a mesa online de RPG de One Piece de uma tripulação de amigos. Modo de teste: abra uma aba como mestre e outra como jogador para ver dados, fichas, Quadro, falas de NPC e efeitos na tela. Visual em pixel art de jogo de piratas.">\n<meta name="claude:viewport-fit-sides" content="cover">\n'
-              f'<style>\n{css(True)}\n</style>\n{tpl}\n<script>\n{dados(url_prev)}\n{catalogo().replace("</", "<\\/")}\n</script>\n<script>\n{DADOFIS.read_text().replace("</script", "<\\/script")}\n</script>\n<script>\n{app.replace("</script", "<\\/script")}\n</script>\n')
+              f'<style>\n{css(True)}\n</style>\n{tpl}\n<script>\n{dados(url_prev, True)}\n{catalogo().replace("</", "<\\/")}\n</script>\n<script>\n{DADOFIS.read_text().replace("</script", "<\\/script")}\n</script>\n<script>\n{app.replace("</script", "<\\/script")}\n</script>\n')
     (OUT / 'previa.html').write_text(previa)
     # prévia só para teste local (não vai para o Artifact: passa do limite de tamanho): igual, com o texto do livro embutido
     (OUT / 'previa_livro.html').write_text(previa.replace('<script>\nwindow.ASSETS=', '<script>\n' + livro().replace('</', '<\\/') + '\nwindow.ASSETS=', 1))
+
+if 'pacote' in sys.argv:   # a prévia em poucos arquivos (o Artifact aceita 256 por envio): as artes vão dentro de 4 scripts
+    PAC = OUT / 'pacote'
+    if PAC.exists():
+        shutil.rmtree(PAC)
+    PAC.mkdir()
+    partes_img, tam = [{} for _ in range(4)], [0] * 4
+    for k, u in sorted(url_prev.items(), key=lambda x: -len(x[1])):   # divide em quatro pedaços do mesmo peso
+        i = tam.index(min(tam)); partes_img[i][k] = u; tam[i] += len(u)
+    for i, x in enumerate(partes_img, 1):
+        (PAC / f'arte{i}.js').write_text('window.ASSETS=Object.assign(window.ASSETS||{},' + js(x) + ');window.__carga&&window.__carga();')
+    som64 = {p.stem: 'data:audio/mpeg;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((A / 'sons').glob('*.mp3'))}
+    linhas = dados(url_prev, True).split('\n'); assert linhas[0].startswith('window.ASSETS=') and linhas[1].startswith('window.SONS=')
+    (PAC / 'dados.js').write_text('\n'.join(['window.SONS=' + js(som64) + ';'] + linhas[2:]) + '\nwindow.__carga&&window.__carga();')
+    (PAC / 'estilo.css').write_text(css(True))
+    for n, c in (('app.js', app), ('catalogo.js', catalogo()), ('livro.js', livro()), ('dadofis.js', DADOFIS.read_text())):
+        (PAC / n).write_text(c)
+    carga = ('<div id="carga" style="position:fixed;inset:0;z-index:99999;display:grid;place-content:center;gap:10px;text-align:center;background:#2a180d;color:#f6ead0;font:18px/1.4 Verdana,sans-serif">Abrindo a mesa… <span id="carga-n">0 de 5</span></div>'
+             "<script>window.__carga=(()=>{let n=0;return()=>{const e=document.getElementById('carga-n');n++;if(e)e.textContent=n+' de 5'}})();</script>")
+    scripts = ''.join(f'<script src="arte{i}.js"></script>\n' for i in range(1, 5)) + '<script src="dados.js"></script>\n<script>window.CATALOGO_URL="catalogo.js";window.LIVRO_URL="livro.js";window.DADOFIS_URL="dadofis.js";document.getElementById("carga").remove();</script>\n<script src="app.js"></script>'
+    (PAC / 'index.html').write_text(f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mesa One Piece</title>
+{META}<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+{carga}
+{tpl}
+{scripts}
+</body>
+</html>
+''')
 
 tot = sum(f.stat().st_size for f in SITE.rglob('*') if f.is_file())
 print('site:', len(list(SITE.rglob('*'))), 'arquivos,', round(tot / 1024), 'KB · prévia:', len([f for f in PREVIA.rglob('*') if f.is_file()]), 'arquivos')

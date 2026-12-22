@@ -63,7 +63,7 @@ const Mesa = {
     this.ouvirLista('mesa/bordo/entradas', { ordem: 'em', desc: true, max: 80 }, 'bordo');
     this.ouvirLista('mesa/jornal/noticias', { ordem: 'em', desc: true, max: 40 }, 'jornal');
     this.ouvirLista('mesa/capitao/entradas', { ordem: 'em', desc: true, max: 60 }, 'capDiario');
-    if (souMestre()) { this.ouvir('segredos/mundo', 'segMundo', d => d); this.ouvir('segredos/config', 'segConfig'); this.ouvir('segredos/lojas', 'segLojas', d => d || {}); Sincronia.iniciar(); }
+    if (souMestre()) { this.ouvir('segredos/mundo', 'segMundo', d => d); this.ouvir('segredos/config', 'segConfig'); this.ouvir('segredos/lojas', 'segLojas', d => d || {}); this.ouvir('segredos/lore', 'segLore', d => d || {}); Sincronia.iniciar(); }
     else this.ouvir(`jogadores/${Eu.uid}/privado/notas`, 'privado', d => d || {});
     const visto = () => { if (document.visibilityState !== 'visible') return; (souMestre() ? DB.gravar('mesa/presenca', { mestre: Date.now() }) : DB.gravar('jogadores/' + Eu.uid, { visto: Date.now() })).catch(() => {}); };
     visto(); this.timerVisto = setInterval(visto, 60000);

@@ -28,7 +28,7 @@ const MAPA_ABAS = [
     ['mural', 'Mostrar os cartazes de procurado. (Fica junto de Recompensas: botões no topo.)', 'O mural bonito (o valor muda em Recompensas).'],
     ['bordo', 'Registrar o que os jogadores precisam lembrar.', 'Diário de bordo (público), diário do capitão e quadro da mesa.']]],
   ['Lore e sessão', [
-    ['escudolore', 'Sentar para narrar e lembrar a lore.', '4 abas: Agora (cena da vez, regras de bolso, pendências), Arcos (cenas e gente de cada arco), Rápido (faíscas: nome, conflito, gancho) e Notas (suas; copia para o chat de lore).'],
+    ['escudolore', 'Sentar para narrar e lembrar a lore.', '4 abas: Agora (cena da vez, regras de bolso, pendências), Arcos (cenas e gente de cada arco), Rápido (faíscas: nome, conflito, gancho) e Notas (suas; copia para o chat de lore). A lore fica só na sua conta.'],
     ['guia', 'Os jogadores consultam o mundo e as espécies.', 'Guia de lore (o que eles podem ler).'],
     ['diario', 'Anotar rapidinho durante a sessão.', 'Tudo que o site registra sozinho, mais suas notas. Copia o resumo.'],
     ['mapa', 'Está perdido.', 'Esta página.']]],

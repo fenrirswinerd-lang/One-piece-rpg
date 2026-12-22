@@ -1,0 +1,314 @@
+{
+ "nomes": {
+  "porto": {
+   "rot": "Porto (Lastro, East Blue)",
+   "primeiros": [
+    "Tarugo",
+    "Bram",
+    "Nell",
+    "Jory",
+    "Orla",
+    "Wick",
+    "Pim",
+    "Marlin",
+    "Tamsin",
+    "Sedge",
+    "Fenn",
+    "Hobb",
+    "Lysa",
+    "Garrick",
+    "Odo",
+    "Maud",
+    "Bento",
+    "Dina",
+    "Rufo",
+    "Cora"
+   ],
+   "sobrenomes": [
+    "Calafate",
+    "Gurupés",
+    "Estai",
+    "Cabrestante",
+    "Escota",
+    "Amarra",
+    "Ancorote",
+    "Mastro",
+    "Poleame",
+    "Cunha",
+    "Lastro",
+    "Estopa",
+    "Alcatrão",
+    "Remo",
+    "Bolina"
+   ]
+  },
+  "louca": {
+   "rot": "Louça (Casca Branca)",
+   "primeiros": [
+    "Mirelle",
+    "Tobias",
+    "Ondina",
+    "Lucan",
+    "Verena",
+    "Ansel",
+    "Pietra",
+    "Corin",
+    "Dalia",
+    "Hugo",
+    "Selma",
+    "Ivo",
+    "Nara",
+    "Taddeo",
+    "Bruna"
+   ],
+   "sobrenomes": [
+    "Caulim",
+    "Esmalte",
+    "Biscoito",
+    "Vidrado",
+    "Porcelana",
+    "Barro",
+    "Grês",
+    "Faiança",
+    "Celadon",
+    "Cobalto",
+    "Argila",
+    "Forno",
+    "Roda",
+    "Moldura"
+   ]
+  },
+  "nobre": {
+   "rot": "Nobre e Governo",
+   "primeiros": [
+    "Aurelian",
+    "Cassian",
+    "Leopold",
+    "Philomena",
+    "Octavia",
+    "Balthazar",
+    "Evander",
+    "Seraphine",
+    "Lucrécio",
+    "Ottavia",
+    "Percival",
+    "Isidora"
+   ],
+   "sobrenomes": [
+    "de Dourado-Pálido",
+    "von Áureo",
+    "Marchmont",
+    "Veloso-Ouro",
+    "de Vidraça",
+    "Glass",
+    "Fontelume",
+    "Brocado",
+    "de Cristal-Fino"
+   ]
+  },
+  "marinha": {
+   "rot": "Marinha",
+   "postos": [
+    "Recruta",
+    "Cabo",
+    "Sargento",
+    "Tenente",
+    "Capitão",
+    "Comodoro"
+   ],
+   "sobrenomes": [
+    "Pell",
+    "Harrow",
+    "Voss",
+    "Thorne",
+    "Garrow",
+    "Medina",
+    "Brandt",
+    "Osei",
+    "Quill",
+    "Marsh",
+    "Dunmore",
+    "Ferraz"
+   ]
+  },
+  "pirata": {
+   "rot": "Pirata (apelido)",
+   "primeiros": [
+    "Corvo",
+    "Mocho",
+    "Zé",
+    "Barnabé",
+    "Tuco",
+    "Salomão",
+    "Dente",
+    "Rato",
+    "Peixe",
+    "Nico"
+   ],
+   "apelidos": [
+    "Mão-Fria",
+    "Olho-Fundo",
+    "Barba-Mofo",
+    "Dente-de-Ouro",
+    "Língua-Solta",
+    "Perna-de-Pau",
+    "Bico-Doce",
+    "Gancho-Torto",
+    "Cinco-Facas",
+    "Rasga-Vela",
+    "Pé-de-Chumbo",
+    "Sem-Sorte"
+   ]
+  },
+  "clandestino": {
+   "rot": "Revolução (codinome)",
+   "codinomes": [
+    "Lanterna",
+    "Sino",
+    "Raiz",
+    "Pardal",
+    "Tinteiro",
+    "Carretel",
+    "Agulha",
+    "Vidro",
+    "Farol",
+    "Poeira",
+    "Corda",
+    "Pomba"
+   ]
+  }
+ },
+ "listas": {
+  "oficio": {
+   "rot": "Ofício",
+   "itens": [
+    "estivador",
+    "calafate",
+    "padeiro(a)",
+    "fiscal da alfândega",
+    "remendeiro(a) de redes",
+    "vendedor(a) de jornal",
+    "ex-marinheiro",
+    "boticário(a)",
+    "carpinteiro(a)",
+    "taverneiro(a)",
+    "pescador(a)",
+    "coletor de impostos",
+    "estalajadeiro(a)",
+    "contrabandista",
+    "escrivão(ã)",
+    "oleiro(a)",
+    "cantor(a) de rua",
+    "criado(a) de nobre",
+    "guarda do cais",
+    "curandeiro(a)",
+    "mensageiro(a)",
+    "cozinheiro(a) de navio",
+    "ferreiro(a)",
+    "faroleiro(a)"
+   ]
+  },
+  "traco": {
+   "rot": "Traço",
+   "itens": [
+    "fala baixo e para no meio da frase",
+    "conta tudo duas vezes",
+    "ri nervoso quando mente",
+    "desconfia de quem sorri",
+    "oferece comida antes de qualquer pergunta",
+    "nunca olha nos olhos",
+    "corrige a gramática dos outros",
+    "guarda tudo que acha",
+    "fala sozinho(a) com um objeto",
+    "sempre tem pressa",
+    "é gentil demais para ser verdade",
+    "reclama de tudo, mas ajuda",
+    "conhece todo mundo pelo apelido",
+    "faz promessas que não pode cumprir",
+    "tem medo de água",
+    "coleciona favores",
+    "canta sem perceber",
+    "cheira a algo forte (tinta, peixe, ervas)"
+   ]
+  },
+  "segredo": {
+   "rot": "Segredo",
+   "itens": [
+    "deve dinheiro a alguém poderoso",
+    "viu algo que não devia no cais",
+    "já foi pirata",
+    "esconde um parente doente",
+    "é informante da Marinha",
+    "é da Revolução",
+    "roubou algo pequeno e se arrepende",
+    "sabe onde está um tesouro velho",
+    "fingiu a própria morte",
+    "foi ameaçado(a) e finge que não",
+    "escreve cartas para alguém que não responde",
+    "guarda um objeto de um desaparecido"
+   ]
+  },
+  "conflito": {
+   "rot": "Conflito",
+   "itens": [
+    "dois estivadores brigam pela mesma carga",
+    "a Marinha pede documentos de todo mundo",
+    "falta comida na cidade baixa",
+    "um nobre manda recolher uma dívida na marra",
+    "alguém foi acusado de roubo sem prova",
+    "o jornal publicou uma mentira sobre a guilda",
+    "um navio não pagou a taxa do cais",
+    "uma criança sumiu e todos culpam os forasteiros",
+    "a água do poço está estranha",
+    "um preso tenta fugir na hora errada",
+    "um bêbado grita um segredo na praça",
+    "dois aliados discordam sobre o que fazer"
+   ]
+  },
+  "gancho": {
+   "rot": "Gancho",
+   "itens": [
+    "uma carta sem selo na mão de um menino",
+    "um mapa rasgado ao meio",
+    "um barco sem ninguém à deriva",
+    "um estranho pagando tudo com moeda antiga",
+    "uma música que todos cantam e ninguém sabe de onde veio",
+    "uma porta nova num muro velho",
+    "um cartaz de procurado com o rosto de um dos jogadores",
+    "alguém seguindo o grupo há dois dias",
+    "um tremor que ninguém comenta",
+    "um preso que sabe o nome de um dos jogadores"
+   ]
+  },
+  "sentido": {
+   "rot": "Cheiro, som, vista",
+   "itens": [
+    "cheiro de pão queimado",
+    "cheiro de maresia e tinta fresca",
+    "cheiro de ferro e fumaça",
+    "som de corrente arrastando",
+    "som de cantiga de carga ao longe",
+    "silêncio estranho, sem gaivotas",
+    "luz dourada filtrada por cortinas sujas",
+    "madeira rangendo como se respirasse",
+    "vento frio que entra sem porta aberta",
+    "gosto de sal no ar e de cinza na boca",
+    "ruído de multidão atrás de uma parede",
+    "poeira de cal caindo do teto"
+   ]
+  },
+  "pergunta": {
+   "rot": "Pergunta para os jogadores",
+   "itens": [
+    "O que o seu personagem guardou da última cena?",
+    "Quem ele deixou para trás?",
+    "O que ele faria agora se ninguém estivesse olhando?",
+    "De quem ele desconfia aqui?",
+    "Qual foi o último favor que ele deve?",
+    "O que ele diria à pessoa mais velha do lugar?",
+    "Qual lembrança dessa ilha vira um sonho?",
+    "Quem ele protege primeiro?"
+   ]
+  }
+ }
+}

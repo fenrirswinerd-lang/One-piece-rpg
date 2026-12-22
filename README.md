@@ -39,7 +39,16 @@ este arquivo, não os de `docs/`).
   Piece sem ele precisar pesquisar, e dar faíscas para vilões/sessões. As decisões
   e o processo criativo são dele.
 
-## Estado atual (v33)
+## Estado atual (v35 pronta na branch `v35-navio`; no ar está a v33)
+- **v35 · Grite o seu golpe** (log: `docs/LOG_V35.md`): o Palco (`64f`, `64g`, `64h`, `66e`), título em três jeitos (`61c`),
+  planta viva do navio (`71d`), aba Navio em três partes (`71e`), Quem faz o quê a bordo e jeito do bando (`71f`), vaquinha (`71c-banco`),
+  mapa de combate vivo (`83b`), homebrews num molde só com "?" (`73b`), XP em duas perguntas (`80b`), sons próprios (`60b`, `assets/sons`).
+- **Lore do mestre fora do site e deste repositório.** O Escudo de lore (`77-escudo-lore.js`) lê `segredos/lore`, que só a conta do mestre abre.
+  O arquivo é `site/lore_do_mestre.json` (no `.gitignore`; cópia no Vault do Obsidian). O build põe a lore só na prévia e falha se ela vazar para o site.
+- **Prévia:** `python3 build.py pacote` monta `dist/pacote/`, em 11 arquivos, para o Artifact.
+- **v34 · A mesa ganhou voz** (log: `docs/LOG_V34.md`): entra junto com a v35.
+
+### v33
 - **v33 · Vontade pesa**: moral do convés vale mais (10 = +4); abordagem não evita a luta (avisos); PDF da homebrew em docs/. Ideias futuras em docs/PARA_DEPOIS.md.
 
 ### v31

@@ -350,7 +350,7 @@ VIEWS.oraculo = {
       ${r.grupos.length ? `<h2 class="ora-h">${r.diretas.length ? 'Regras ligadas a isso' : 'O que o livro diz'}</h2><div class="ora-grade">${r.grupos.map(oraGrupoHTML).join('')}</div>` : ''}
       ${liv.h}
       ${mestre ? `<section class="pap ora-dec"><h3>Decidiu algo na mesa sobre isso?</h3><p class="nota">Escreva a decisão. Ela vira regra da casa e passa a aparecer primeiro nas próximas buscas.</p>
-        <div class="linha-bts"><input id="ora-dec" class="cresce" placeholder="Ex.: a ROOM some se a usuária desmaiar" data-enter="ora-dec-add"><button class="bt bom" data-act="ora-dec-add">Guardar decisão</button></div></section>` : ''}`;
+        <div class="linha-bts"><input id="ora-dec" class="cresce" placeholder="Ex.: a área da fruta some se a pessoa desmaiar" data-enter="ora-dec-add"><button class="bt bom" data-act="ora-dec-add">Guardar decisão</button></div></section>` : ''}`;
     return `<div class="ora"><header class="esc-topo"><h1>${ic('status:busca', 64)}Pergunte ao livro</h1>
         <div class="ora-form cresce"><input id="ora-q" type="search" autocomplete="off" placeholder="Escreva a dúvida (ex.: ele está a 15 m, chega neste turno?)" value="${esc(Ora.q)}" data-enter="ora-ir">
           <button class="bt bom" type="button" data-act="ora-ir">Perguntar</button>${Ora.q ? '<button class="bt fino" type="button" data-act="ora-limpar">Limpar</button>' : ''}</div></header>

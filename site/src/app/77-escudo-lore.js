@@ -1,14 +1,33 @@
 /* ═══════════ ESCUDO DE LORE (só o mestre) ═══════════
-   Cópia do Notion "Escudo do Mestre" dentro do site. Os textos vêm de data/lore_notion.json (window.LORE),
-   então funcionam mesmo sem Notion e sem Claude. Tudo que o mestre mexe fica salvo na mesa (estado.lore)
-   e aparece igual em todas as janelas abertas (dá para deixar uma janela só com o escudo no 2º monitor).
+   A lore NÃO vai dentro do site publicado: quem abrisse o código leria tudo. Ela mora em segredos/lore, que só a conta
+   do mestre lê (regra do banco): { txt: o arquivo lore_do_mestre.json, em, nome, m: o que ele marca e escreve }.
+   O mestre escolhe o arquivo uma vez (botão "Atualizar a lore"); trocar a lore não pede subir o site de novo.
+   No site publicado, window.LORE traz só os nomes e as listas soltas do sorteio. Na prévia vem a lore inteira, para testar.
 
    Abas: Agora (cena da vez + bolso + pendências) · Arcos (visão geral, cenas, gente) · Rápido (faíscas: nome, conflito, gancho…)
          · Notas (cartões seus, com botão para copiar e levar ao chat de lore).
-   Arcos, cenas e pessoas novas: o mestre cria sem precisar de ninguém (botões "+"). Ao atualizar o Notion, é só
-   regravar data/lore_notion.json: arcos novos aparecem sozinhos (as cenas trazem o nome do arco). */
+   Arcos, cenas e pessoas novas: o mestre cria sem precisar de ninguém (botões "+"). Arco novo no arquivo aparece
+   sozinho (as cenas trazem o nome do arco). */
 const EL = { aba: 'agora', arco: '', res: {}, tema: 'porto', abertos: new Set(), papel: '', hist: [] };
-const elEstado = () => (M.estado || {}).lore || {};
+/* o texto guardado na conta do mestre; sem ele, o que veio com a página (na prévia, tudo; no site, só o sorteio) */
+let elLida = { em: null, d: null };
+function elLore() {
+  const g = M.segLore || {}, base = window.LORE || {}; if (!g.txt) return base;
+  if (elLida.em !== g.em || !elLida.d) { let d = null; try { d = JSON.parse(g.txt); } catch (e) { /* fica com a da página */ } elLida = { em: g.em, d }; }
+  return elLida.d ? Object.assign({ gerador: base.gerador }, elLida.d) : base;
+}
+const elVazia = () => { const L = elLore(); return !(L.cenas || []).length && !(L.elenco || []).length; };
+/* o que o mestre marca e escreve. Antes ficava em mesa/estado, que o navegador de todo jogador baixa: muda de casa sozinho no primeiro acesso */
+const elEstado = () => (M.segLore || {}).m || (M.estado || {}).lore || {};
+const gravarLore = patch => DB.gravar('segredos/lore', { m: patch }).catch(e => toast('Não deu para salvar: ' + esc(e.code || e.message), { tipo: 'ruim' }));
+let elMudando = false;
+const elObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const elJuntar = (a, b) => { const o = { ...a }; Object.entries(b).forEach(([k, v]) => { o[k] = elObj(v) && elObj(o[k]) ? elJuntar(o[k], v) : v; }); return o; };   // o mais novo ganha, nada se perde
+async function elMudarDeCasa() {
+  const velho = (M.estado || {}).lore; if (elMudando || !souMestre() || !Mesa.aberta || !M.segLore || !velho) return; elMudando = true;
+  try { await DB.gravar('segredos/lore', { m: elJuntar(velho, M.segLore.m || {}) }); await DB.gravar('mesa/estado', { lore: APAGAR }); } catch (e) { console.warn('lore', e); } finally { elMudando = false; }
+}
+Mesa.on(ch => { if (ch === 'segLore' || ch === 'estado') elMudarDeCasa(); });
 const EL_ST = ['Não jogada', 'Em jogo', 'Jogada'];
 const EL_CAT = ['Cena', 'Pessoa', 'Lugar', 'Gancho', 'Segredo', 'Regra', 'Nota'];
 const EL_ABAS = [['agora', 'Agora', 'tesouro:livro'], ['arcos', 'Arcos', 'modos:wiki'], ['rapido', 'Rápido', 'mesa:d20'], ['notas', 'Notas', 'status:notas']];
@@ -18,7 +37,7 @@ const elSlug = t => sem(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /* ───── dados: arcos, cenas e gente (os do Notion + os que o mestre cria) ───── */
 function elArcos() {
-  const L = window.LORE || {}, s = elEstado(), base = (L.arcos || []).map(a => Object.assign({}, a));
+  const L = elLore(), s = elEstado(), base = (L.arcos || []).map(a => Object.assign({}, a));
   // arco que aparece nas cenas do Notion mas ainda não tem página de resumo: nasce sozinho
   const cobertos = new Set(base.flatMap(a => a.notion || []));
   [...new Set((L.cenas || []).map(c => c.arco))].filter(a => !cobertos.has(a)).forEach(a => {
@@ -32,20 +51,20 @@ function elArcos() {
 const elCenaDe = (id, x) => ({ id, cena: x.t, tam: '', entrega: x.tx, fixo: '', regra: '', arco: x.arco || '', propria: true });
 const elPessoaDe = (id, x) => ({ id, nome: x.t, papel: 'Minha', lugar: '', traco: x.tx, frase: '', propria: true });
 function elCenasDe(a) {
-  const L = window.LORE || {}, ex = elEstado().extras || {};
+  const L = elLore(), ex = elEstado().extras || {};
   const feitas = (L.cenas || []).filter(c => (a.notion || []).includes(c.arco)).sort((x, y) => x.ordem - y.ordem);
   const minhas = Object.entries(ex).filter(([, x]) => x && x.cat === 'Cena' && x.arco === a.id).sort((x, y) => (x[1].em || 0) - (y[1].em || 0)).map(([id, x]) => elCenaDe(id, x));
   return feitas.concat(minhas);
 }
 function elGenteDe(a) {
-  const L = window.LORE || {}, ex = elEstado().extras || {};
+  const L = elLore(), ex = elEstado().extras || {};
   const feitos = a.lugar ? (L.elenco || []).filter(e => e.lugar === a.lugar) : [];
   const meus = Object.entries(ex).filter(([, x]) => x && x.cat === 'Pessoa' && x.arco === a.id).map(([id, x]) => elPessoaDe(id, x));
   return feitos.concat(meus);
 }
-const elStDe = id => ((elEstado().cenas || {})[id] || {}).st || EL_ST[0];
+const elStDe = id => ((elEstado().cenas || {})[id] || {}).st || ((elLore().cenas || []).find(c => c.id === id) || {}).st || EL_ST[0];
 function elProxima() {
-  const L = window.LORE || {}, todas = (L.cenas || []).slice().sort((a, b) => a.ordem - b.ordem);
+  const L = elLore(), todas = (L.cenas || []).slice().sort((a, b) => a.ordem - b.ordem);
   const i = todas.findIndex(c => elStDe(c.id) === 'Em jogo'), j = i >= 0 ? i : todas.findIndex(c => elStDe(c.id) !== 'Jogada');
   return { atual: j >= 0 ? todas[j] : null, depois: j >= 0 ? todas.slice(j + 1).find(c => elStDe(c.id) !== 'Jogada') || null : null };
 }
@@ -55,13 +74,13 @@ const elNomeArco = id => { const a = elArcos().find(x => x.id === id); return a 
 /* ───── peças de tela ───── */
 function elPin(id) { return `<button class="el-pin ${elEstado().fix && elEstado().fix[id] ? 'on' : ''}" data-act="el-fixar" data-id="${esc(id)}" title="Fixar na aba Agora" aria-label="Fixar">📌</button>`; }
 function elCena(c, forca) {
-  const est = (elEstado().cenas || {})[c.id] || {}, st = est.st || EL_ST[0], i = EL_ST.indexOf(st), nota = est.nota || '', aberto = !!forca || EL.abertos.has(c.id);
+  const est = (elEstado().cenas || {})[c.id] || {}, st = elStDe(c.id), i = EL_ST.indexOf(st), nota = est.nota || '', aberto = !!forca || EL.abertos.has(c.id);
   return `<article class="el-row el-item el-cena st-${i} ${aberto ? 'aberta' : ''}" data-busca="${esc([c.cena, c.entrega, c.regra, c.fixo].join(' '))}">
     <header><button class="chip el-st" data-act="el-status" data-id="${esc(c.id)}" title="Clique para mudar: não jogada → em jogo → jogada">${esc(st)}</button>
       <button class="el-tit" data-act="el-abrir" data-id="${esc(c.id)}" aria-expanded="${aberto}"><b>${esc(c.cena)}</b>${aberto ? '' : `<span class="el-ent">${esc(c.entrega)}</span>`}</button>
       ${nota && !aberto ? '<span class="el-tem-nota" title="Tem nota">📝</span>' : ''}${elPin(c.id)}</header>
     ${aberto ? `<div class="el-corpo"><p><span class="el-rot">Lembrar</span> ${esc(c.entrega)}</p>
-      ${c.regra ? `<p class="el-regra"><span class="el-rot">Regra</span> ${esc(c.regra)}</p>` : ''}
+      ${c.parou ? `<p class="el-regra el-parou"><span class="el-rot">Parou aqui</span> ${esc(c.parou)}</p>` : ''}${c.regra ? `<p class="el-regra"><span class="el-rot">${st === 'Jogada' ? 'Anotado' : 'Regra'}</span> ${esc(c.regra)}</p>` : ''}
       <textarea class="el-nota" rows="${nota ? 2 : 1}" placeholder="Nota desta cena (o que aconteceu, o que prometeram)" data-chg="el-cnota" data-id="${esc(c.id)}" aria-label="Nota da cena">${esc(nota)}</textarea>
       ${c.propria ? `<button class="link" data-act="el-nota-del" data-id="${esc(c.id)}">apagar esta cena</button>` : ''}</div>` : ''}</article>`;
 }
@@ -75,7 +94,7 @@ function elDecisao(d) {
   return `<article class="el-card el-item el-dec ${st === 'Decidido' ? 'ok' : ''}" data-busca="${esc([d.cod, d.decisao, d.opcoes, d.rec].join(' '))}">
     <header><b>${esc(d.cod)}</b> <span>${esc(d.decisao)}</span>${elPin(d.id)}</header>
     <button class="chip el-st" data-act="el-dec" data-id="${esc(d.id)}" title="Clique para mudar">${esc(st)}</button>
-    <p><span class="el-rot">Opções</span> ${esc(d.opcoes)}</p><p><span class="el-rot">Recomendação</span> ${esc(d.rec)}</p></article>`;
+    ${d.opcoes ? `<p><span class="el-rot">${st === 'Decidido' ? 'Detalhe' : 'Opções'}</span> ${esc(d.opcoes)}</p>` : ''}${d.rec ? `<p><span class="el-rot">${st === 'Decidido' ? 'Situação' : 'Lembrar'}</span> ${esc(d.rec)}</p>` : ''}</article>`;
 }
 function elNota(id, x) {
   const arco = x.arco ? elNomeArco(x.arco) : '';
@@ -83,17 +102,17 @@ function elNota(id, x) {
     ${x.tx ? `<p>${esc(x.tx).replace(/\n/g, '<br>')}</p>` : ''}<button class="link" data-act="el-nota-del" data-id="${esc(id)}">apagar</button></article>`;
 }
 function elCartao(id) {
-  const L = window.LORE || {}, ex = (elEstado().extras || {})[id];
+  const L = elLore(), ex = (elEstado().extras || {})[id];
   const c = (L.cenas || []).find(x => x.id === id); if (c) return elCena(c);
   const e = (L.elenco || []).find(x => x.id === id); if (e) return elPessoa(e);
   const d = (L.decisoes || []).find(x => x.id === id); if (d) return elDecisao(d);
   if (ex) return ex.cat === 'Cena' ? elCena(elCenaDe(id, ex)) : ex.cat === 'Pessoa' ? elPessoa(elPessoaDe(id, ex)) : elNota(id, ex);
   return '';
 }
-const elAbertas = () => (window.LORE.decisoes || []).filter(d => (((elEstado().dec || {})[d.id] || {}).st || d.status) !== 'Decidido');
+const elAbertas = () => (elLore().decisoes || []).filter(d => (((elEstado().dec || {})[d.id] || {}).st || d.status) !== 'Decidido');
 
 /* ───── sorteios (aba Rápido) ───── */
-const elGer = () => (window.LORE || {}).gerador || { nomes: {}, listas: {} };
+const elGer = () => elLore().gerador || { nomes: {}, listas: {} };
 const elMeus = k => Object.values(((elEstado().ger || {})[k]) || {});
 const elItens = k => ((elGer().listas[k] || {}).itens || []).concat(elMeus(k));
 const EL_TEMAS = [['porto', 'Porto'], ['louca', 'Louça'], ['nobre', 'Nobre'], ['marinha', 'Marinha'], ['pirata', 'Pirata'], ['clandestino', 'Revolução']];
@@ -136,14 +155,16 @@ function elRapido() {
 
 /* ───── a tela ───── */
 VIEWS.escudolore = {
-  titulo: 'Escudo de lore', icone: 'tesouro:livro', chaves: ['estado'],
+  titulo: 'Escudo de lore', icone: 'tesouro:livro', chaves: ['segLore'],
   render() {
     if (!souMestre()) return '<section class="el"><p class="nota">Só o mestre vê o escudo de lore.</p></section>';
     document.body.classList.toggle('el-solo', window.name === 'escudolore');
-    const L = window.LORE || { cenas: [], elenco: [], decisoes: [], bolso: {} }, s = elEstado(), B = L.bolso || {}, arcos = elArcos();
+    const L = elLore(), s = elEstado(), B = L.bolso || {}, arcos = elArcos();
     const abertas = elAbertas().length;
     let corpo = '';
-    if (EL.aba === 'agora') {
+    if (elVazia() && (EL.aba === 'agora' || (EL.aba === 'arcos' && !arcos.length))) corpo = `<section class="el-falta"><h2>Falta pôr a sua lore aqui</h2>
+      <p>Antes ela ia dentro do site, e quem fuçasse no código conseguia ler. Agora fica só na sua conta. Escolha o arquivo <b>lore_do_mestre.json</b>. É uma vez só, e as suas marcações continuam.</p><div class="linha-bts">${elEscolher('Escolher o arquivo', 'bom')}</div></section>`;
+    else if (EL.aba === 'agora') {
       const { atual, depois } = elProxima(), fix = Object.keys(s.fix || {}).filter(id => s.fix[id] && elCartao(id));
       const emp = EL.res.empurrao;
       corpo = `<div class="el-agora"><section><h2>Cena da vez</h2>${atual ? elCena(atual, true) : '<p class="nota">Todas as cenas estão jogadas.</p>'}
@@ -185,10 +206,23 @@ VIEWS.escudolore = {
         <div class="el-grade">${ex.map(([id, x]) => elNota(id, x)).join('') || '<p class="nota">Nenhum cartão seu ainda. Use para ideias novas, pessoas que os jogadores inventaram e ganchos soltos. Cenas e pessoas guardadas aqui também aparecem no arco escolhido.</p>'}</div>`;
     }
     return `<section class="el"><header class="col-cab"><h1>${ic('tesouro:livro', 64)}Escudo de lore</h1>
-      <p class="nota">Cópia do Notion de ${esc(L.atualizado || '')}. O que você marca aqui fica salvo na mesa e aparece igual em todas as janelas abertas.</p>
-      <div class="linha-bts"><button class="bt ouro" data-act="el-janela">Abrir em outra janela (2º monitor)</button>${EL.aba !== 'rapido' ? '<input id="el-busca" type="search" placeholder="Buscar nesta aba" aria-label="Buscar">' : ''}${window.name === 'escudolore' ? '<button class="bt fino" data-act="el-solo-sair">Mostrar o menu do site</button>' : ''}</div></header>
+      <p class="nota">${elVazia() ? '' : `Lore de <b>${esc(L.atualizado || 'data desconhecida')}</b>. `}Só você lê: fica na sua conta, fora do site. O que você marca aparece igual em todas as suas janelas.</p>
+      <div class="linha-bts">${elVazia() ? '' : elEscolher('Atualizar a lore', 'fino')}<button class="bt ouro" data-act="el-janela">Abrir em outra janela (2º monitor)</button>${EL.aba !== 'rapido' ? '<input id="el-busca" type="search" placeholder="Buscar nesta aba" aria-label="Buscar">' : ''}${window.name === 'escudolore' ? '<button class="bt fino" data-act="el-solo-sair">Mostrar o menu do site</button>' : ''}</div></header>
       <nav class="chips el-abas">${EL_ABAS.map(([k, n, i]) => `<button class="chip ${EL.aba === k ? 'on' : ''}" data-act="el-aba" data-k="${k}">${ic(i, 32)} ${n}</button>`).join('')}</nav>${corpo}</section>`;
   }
+};
+
+/* ───── pôr ou trocar a lore ───── */
+const elEscolher = (txt, cls) => `<label class="bt ${cls}" for="el-arq">${txt}</label><input id="el-arq" type="file" accept=".json,application/json" class="sr" data-chg="el-arq">`;
+ACT['el-arq'] = async el => {
+  const f = el.files && el.files[0]; if (!f || !souMestre()) return; el.value = '';
+  if (f.size > 800000) return toast('Esse arquivo é grande demais para ser a lore.', { tipo: 'ruim' });
+  let txt = '', d = null; try { txt = await f.text(); d = JSON.parse(txt); } catch (e) { d = null; }
+  if (!d || !Array.isArray(d.cenas) || !Array.isArray(d.elenco) || !Array.isArray(d.arcos)) return toast('Esse arquivo não é a lore da mesa. O nome dele é <b>lore_do_mestre.json</b>.', { tipo: 'ruim', tempo: 8000 });
+  const por = () => DB.gravar('segredos/lore', { txt: JSON.stringify(d), em: Date.now(), nome: String(f.name).slice(0, 80) })
+    .then(() => toast(`Lore de <b>${esc(d.atualizado || 'hoje')}</b> guardada na sua conta.`, { tipo: 'bom' })).catch(e => toast('Não deu para salvar: ' + esc(e.code || e.message), { tipo: 'ruim' }));
+  if (elVazia()) return por();
+  confirmar(`Trocar a lore de <b>${esc(elLore().atualizado || '?')}</b> pela de <b>${esc(d.atualizado || '?')}</b>? O que você marcou e escreveu continua.`, por, { ok: 'Trocar' });
 };
 
 /* ───── ações ───── */
@@ -197,18 +231,18 @@ ACT['el-arco'] = el => { EL.arco = el.dataset.a; App.render(); };
 ACT['el-papel'] = el => { EL.papel = el.dataset.p; App.render(); };
 ACT['el-tema'] = el => { EL.tema = el.dataset.k; App.render(); };
 ACT['el-abrir'] = el => { const id = el.dataset.id; EL.abertos.has(id) ? EL.abertos.delete(id) : EL.abertos.add(id); App.render(); };
-ACT['el-fixar'] = el => { const id = el.dataset.id, on = !(elEstado().fix || {})[id]; gravarEstado({ lore: { fix: { [id]: on ? 1 : APAGAR } } }); };
-ACT['el-status'] = el => { const id = el.dataset.id; gravarEstado({ lore: { cenas: { [id]: { st: EL_ST[(EL_ST.indexOf(elStDe(id)) + 1) % 3] } } } }); };
-ACT['el-dec'] = el => { const id = el.dataset.id, d = (window.LORE.decisoes || []).find(x => x.id === id), atual = ((elEstado().dec || {})[id] || {}).st || d.status; gravarEstado({ lore: { dec: { [id]: { st: atual === 'Decidido' ? 'Em aberto' : 'Decidido' } } } }); };
-ACT['el-cnota'] = el => gravarEstado({ lore: { cenas: { [el.dataset.id]: { nota: el.value } } } });
-ACT['el-empurrao'] = () => { const l = (window.LORE.bolso || {}).empurroes || []; if (!l.length) return; EL.res.empurrao = elPick(l); Som.tocar('dado'); App.render(); };
+ACT['el-fixar'] = el => { const id = el.dataset.id, on = !(elEstado().fix || {})[id]; gravarLore({ fix: { [id]: on ? 1 : APAGAR } }); };
+ACT['el-status'] = el => { const id = el.dataset.id; gravarLore({ cenas: { [id]: { st: EL_ST[(EL_ST.indexOf(elStDe(id)) + 1) % 3] } } }); };
+ACT['el-dec'] = el => { const id = el.dataset.id, d = (elLore().decisoes || []).find(x => x.id === id), atual = ((elEstado().dec || {})[id] || {}).st || d.status; gravarLore({ dec: { [id]: { st: atual === 'Decidido' ? 'Em aberto' : 'Decidido' } } }); };
+ACT['el-cnota'] = el => gravarLore({ cenas: { [el.dataset.id]: { nota: el.value } } });
+ACT['el-empurrao'] = () => { const l = (elLore().bolso || {}).empurroes || []; if (!l.length) return; EL.res.empurrao = elPick(l); Som.tocar('dado'); App.render(); };
 
-function elSalvar(cat, arco, t, tx) { gravarEstado({ lore: { extras: { [novoId()]: { t: t || 'Sem título', tx: tx || '', cat, arco: arco || '', em: Date.now() } } } }); }
+function elSalvar(cat, arco, t, tx) { gravarLore({ extras: { [novoId()]: { t: t || 'Sem título', tx: tx || '', cat, arco: arco || '', em: Date.now() } } }); }
 ACT['el-nota-add'] = () => {
   const t = ($('#el-nt').value || '').trim(), tx = ($('#el-nx').value || '').trim(); if (!t && !tx) return toast('Escreva um título ou um texto.');
   elSalvar($('#el-nc').value, $('#el-na').value, t, tx); toast('Cartão guardado.', { tipo: 'bom' });
 };
-ACT['el-nota-del'] = el => confirmar('Apagar este cartão?', () => gravarEstado({ lore: { extras: { [el.dataset.id]: APAGAR }, cenas: { [el.dataset.id]: APAGAR }, fix: { [el.dataset.id]: APAGAR } } }));
+ACT['el-nota-del'] = el => confirmar('Apagar este cartão?', () => gravarLore({ extras: { [el.dataset.id]: APAGAR }, cenas: { [el.dataset.id]: APAGAR }, fix: { [el.dataset.id]: APAGAR } }));
 
 /* arcos novos */
 const elFormArco = (a, id) => `<h2>${id ? 'Editar arco' : 'Novo arco'}</h2><div class="el-form">
@@ -221,10 +255,10 @@ ACT['el-arco-editar'] = el => Modal.abrir(elFormArco((elEstado().arcos || {})[el
 ACT['el-arco-salvar'] = el => {
   const n = ($('#ea-n').value || '').trim(); if (!n) return toast('Dê um nome ao arco.');
   const id = el.dataset.id || novoId(), atual = (elEstado().arcos || {})[id] || {};
-  gravarEstado({ lore: { arcos: { [id]: { nome: n, emoji: ($('#ea-e').value || '🧭').trim(), resumo: ($('#ea-r').value || '').trim(), em: atual.em || Date.now() } } } });
+  gravarLore({ arcos: { [id]: { nome: n, emoji: ($('#ea-e').value || '🧭').trim(), resumo: ($('#ea-r').value || '').trim(), em: atual.em || Date.now() } } });
   EL.arco = id; EL.aba = 'arcos'; Modal.fechar();
 };
-ACT['el-arco-apagar'] = el => confirmar('Apagar este arco? Os cartões dele continuam na aba Notas.', () => { EL.arco = ''; gravarEstado({ lore: { arcos: { [el.dataset.id]: APAGAR } } }); });
+ACT['el-arco-apagar'] = el => confirmar('Apagar este arco? Os cartões dele continuam na aba Notas.', () => { EL.arco = ''; gravarLore({ arcos: { [el.dataset.id]: APAGAR } }); });
 ACT['el-add'] = el => Modal.abrir(`<h2>Adicionar ao arco ${esc(elNomeArco(el.dataset.a))}</h2><div class="el-form">
   <label>Tipo<select id="ex-c">${EL_CAT.map(c => `<option ${c === el.dataset.t ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
   <label>Título<input id="ex-t" type="text" placeholder="Nome da cena, da pessoa ou da ideia"></label>
@@ -251,14 +285,14 @@ ACT['el-guardar'] = el => {
 };
 ACT['el-ger-add'] = () => {
   const k = $('#el-gk').value, t = ($('#el-gt').value || '').trim(); if (!t) return toast('Escreva o item.');
-  gravarEstado({ lore: { ger: { [k]: { [novoId()]: t } } } }); $('#el-gt').value = ''; toast('Adicionado à lista.', { tipo: 'bom' });
+  gravarLore({ ger: { [k]: { [novoId()]: t } } }); $('#el-gt').value = ''; toast('Adicionado à lista.', { tipo: 'bom' });
 };
 ACT['el-ger-ver'] = () => {
   const G = elGer().listas || {}, ger = elEstado().ger || {}, nome = k => k === 'nome' ? 'Nome completo' : (G[k] || {}).rot || k;
   const linhas = Object.entries(ger).flatMap(([k, m]) => Object.entries(m || {}).map(([id, t]) => `<li><b>${esc(nome(k))}:</b> ${esc(t)} <button class="link" data-act="el-ger-del" data-k="${esc(k)}" data-id="${esc(id)}">apagar</button></li>`));
   Modal.abrir(`<h2>Meus itens</h2>${linhas.length ? `<ul class="el-meus">${linhas.join('')}</ul>` : '<p class="nota">Você ainda não adicionou nada.</p>'}`);
 };
-ACT['el-ger-del'] = el => { gravarEstado({ lore: { ger: { [el.dataset.k]: { [el.dataset.id]: APAGAR } } } }); const li = el.closest('li'); if (li) li.remove(); };
+ACT['el-ger-del'] = el => { gravarLore({ ger: { [el.dataset.k]: { [el.dataset.id]: APAGAR } } }); const li = el.closest('li'); if (li) li.remove(); };
 
 /* segundo monitor */
 ACT['el-janela'] = () => { const w = window.open(location.href.split('#')[0] + '#escudolore', 'escudolore', 'width=1000,height=1000'); if (!w) toast('O navegador bloqueou a janela nova. Permita pop-ups para este site, ou abra o endereço do site em outra aba e vá em Consultar › Escudo de lore.', { tipo: 'ruim', tempo: 8000 }); };
@@ -275,7 +309,7 @@ ACT['el-ir-rapido'] = () => { EL.aba = 'rapido'; App.ir('escudolore'); };
 
 /* leva só as anotações do mestre para outro chat (lore, GPT…), em texto simples */
 ACT['el-copiar-notas'] = () => {
-  const L = window.LORE || {}, s = elEstado(), grupos = {};
+  const L = elLore(), s = elEstado(), grupos = {};
   const add = (arco, l) => { const k = arco || 'Sem arco'; (grupos[k] = grupos[k] || []).push(l); };
   const um = t => String(t || '').replace(/\s*\n+\s*/g, ' ').trim();
   Object.entries(s.extras || {}).filter(([, x]) => x).sort((a, b) => (a[1].em || 0) - (b[1].em || 0))
