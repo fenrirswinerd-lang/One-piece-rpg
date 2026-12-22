@@ -4,7 +4,7 @@
    · Estaleiro: comprar, construir, obras e peças. · Diário: anotações e o que já mudou nele. */
 VIEWS.navio.chaves = ['navio', 'navioLog', 'trip', 'banco', 'jogadores', 'estado'];
 VIEWS.navio.aba = lembrar('aba-navio') || 'navio';
-/* mudança de jogador (vida, golpe, voto) não redesenha a aba: só quando mexe no banco ou nos objetos do navio */
+/* mudança de jogador (vida, golpe, voto) não redesenha a aba: só quando mexe no cofre ou nos objetos do navio */
 VIEWS.navio.ao = function (ch) { const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && $('#vista').contains(a)) return false;
   if (ch === 'jogadores' || ch === 'estado') { const k = JSON.stringify([(M.jogadoresTodos || []).map(j => [j.uid, j.banco, j.deco, (fichaDe(j) || {}).profissao]), Relogio.agora().min, bancoSaldo()]); if (k === this._k) return false; this._k = k; } };
 ACT['nv-aba'] = el => { VIEWS.navio.aba = el.dataset.a; lembrar('aba-navio', el.dataset.a); App.render(); };

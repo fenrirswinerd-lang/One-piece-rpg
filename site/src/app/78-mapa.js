@@ -51,7 +51,7 @@ const MAPA_PARECIDAS = [
   ['Abas que dividem o menu', 'Inimigos + Encontro, Mundo + Lojas, Tripulação + Navio, Recompensas + Procurados, Viagem + Tesouro. Um item no menu, o outro é botão no topo.'],
   ['Guia de lore × Escudo de lore', 'Guia de lore é para os jogadores lerem. Escudo de lore é só seu: cenas, ideias, pendências.'],
   ['Regras com página × Regras rápidas', 'Mesmas regras. Rápidas cabe numa página; com página tem busca, selos e a página do livro.'],
-  ['Colinha × Barra de Bônus', 'O quadro do XP é o mesmo nas duas. Barra de Bônus é onde você vê a barra de cada um e fecha o arco.'],
+  ['Colinha × Bônus do arco', 'O quadro do XP é o mesmo nas duas. Bônus do arco é onde você vê a barra de cada um e fecha o arco.'],
   ['Teste do mestre × Rolagem do jogador', 'Pedir teste (Painel do mestre › Em cena) manda um cartão para eles. A caixa de dados é para rolar solto, a qualquer hora.'],
   ['Combate × Teste de Guerra × Batalha naval', 'Combate: os jogadores lutam. Batalha naval: navio contra navio. Teste de Guerra: exércitos ou frotas inteiras, uma rolagem resolve.'],
   ['Sorteios', 'Nome, conflito, gancho, encontro no mar, tesouro e ideias do Guia: tudo em Escudo de lore › Rápido. São só faíscas; você decide o resto. Tabelas do Narrador tem as tabelas inteiras.']

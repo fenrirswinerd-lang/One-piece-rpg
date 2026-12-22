@@ -21,7 +21,7 @@
   --hard: 3px 3px 0 rgba(0, 0, 0, .45);
   --display: "Beli Pixel", "Jersey 20", "Pixelify Sans", Impact, "Arial Narrow", sans-serif;
   --rotulo: "Beli Pixel", "Silkscreen", "Pixelify Sans", monospace;
-  --pixel: "Beli Pixel", "Numeros", "Pixelify Sans", "Courier New", monospace;
+  --pixel: "Beli Pixel", "Legenda", "Pixelify Sans", "Courier New", monospace;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --tex-madeira: url(__TEX_MADEIRA__); --tex-papel: url(__TEX_PERGAMINHO__); --tex-mar: url(__TEX_MAR__);
   --fundo: var(--bg) var(--tex-madeira) 0 0 / 512px 512px repeat;

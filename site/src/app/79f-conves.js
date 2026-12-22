@@ -1,18 +1,18 @@
 /* ═══════════ RECURSOS DO CONVÉS (regras da casa que o mestre desbloqueia) ═══════════
    Nada aqui é do livro. São quatro recursos pequenos, na ideia do Black Flag, para a tripulação de figurantes
    ter vida sem ganhar ficha. Cada um começa bloqueado; o mestre desbloqueia em Tripulação quando a história pedir.
-     moral      · marcador 0 a 10 do ânimo dos marujos (todos veem). Dá +1/−1 só nas rolagens que o site faz pela tripulação.
+     moral      · marcador 0 a 10 do ânimo dos marujos (todos veem). Vale de −3 a +4 só nas rolagens que o site faz pela tripulação.
      marcante   · um marujo com rosto ganha feitos (estrelas), escritos pelo mestre.
      abordagem  · na Batalha naval, a luta dos marujos no convés inimigo: um d20 por lado, por rodada.
      rota       · um navio do bando repete a missão sozinho; o que ele traz espera em Frota até o mestre guardar.
    Guardado em mesa/tripulacao (rec, moral, moralPq): só o mestre escreve, todos leem. Os números são um ponto de partida. */
 const CV_REC = [
-  ['moral', 'Moral do convés', 'Marcador de 0 a 10 do ânimo dos marujos. Todos veem. Dá +1 ou −1 só nas rolagens que o site faz pela tripulação (rota fixa e luta no convés).'],
+  ['moral', 'Moral do convés', 'Marcador de 0 a 10 do ânimo dos marujos. Todos veem. O ânimo dos marujos vale de −3 a +4 na abordagem e na rota fixa.'],
   ['marcante', 'Marujo que vira gente', 'Um marujo com rosto pode ganhar feitos (estrelas), escritos por você. Depois de uma abordagem ou missão, o site oferece sortear quem se destacou.'],
   ['abordagem', 'Abordagem', 'Na Batalha naval: a luta dos marujos no convés inimigo, um d20 por lado a cada rodada. Os protagonistas lutam no Combate, como sempre.'],
-  ['rota', 'Rota fixa da frota', 'Um navio do bando repete a missão sozinho. O que ele traz fica esperando em Frota até você guardar no Banco do bando.']
+  ['rota', 'Rota fixa da frota', 'Um navio do bando repete a missão sozinho. O que ele traz fica esperando em Frota até você guardar no Cofre do bando.']
 ];
-const cvRec = k => !!(((M.trip || {}).rec || {})[k]);
+const cvRec = k => !!(((M.trip || {}).rec || {})[k]) && !(k !== 'rota' && qfSoNos());   // no jeito "só nós" não há marujo: moral e abordagem automática ficam guardadas
 const cvMoral = () => { const v = (M.trip || {}).moral; return v == null ? 5 : clamp(Math.round(+v || 0), 0, 10); };
 const cvMoralMod = () => { if (!cvRec('moral')) return 0; const v = cvMoral(); return v >= 10 ? 4 : v === 9 ? 3 : v === 8 ? 2 : v === 7 ? 1 : v <= 0 ? -3 : v === 1 ? -2 : v === 2 ? -1 : 0; };   /* vontade pesa: moral 10 vale tanto quanto ter o triplo de gente */
 const cvMoralT = v => v <= 1 ? 'Motim no ar' : v <= 3 ? 'Resmungando' : v <= 6 ? 'Firme' : v <= 8 ? 'Animada' : 'Cantando no convés';
@@ -32,16 +32,16 @@ function cvMoralHTML() {
 }
 /* seção em Tripulação: o mestre vê as quatro chaves; os jogadores veem só o que está desbloqueado */
 function cvHTML() {
-  const m = souMestre(), on = CV_REC.filter(([k]) => cvRec(k)); if (!m && !on.length) return '';
-  return `<section class="pap trip-cv"><h2>${ic('mesa:tripulacao', 32)} Recursos do convés <small>regras da casa</small></h2>
-    ${m ? `<p class="nota">Não são regras do livro. Cada recurso começa bloqueado: desbloqueie quando a história pedir. Bloquear de novo não apaga nada.</p>
-      <ul class="cv-recs">${CV_REC.map(([k, n, d]) => `<li class="${cvRec(k) ? 'on' : ''}"><div><b>${n}</b><small>${d}</small></div><button class="bt fino ${cvRec(k) ? '' : 'ouro'}" data-act="cv-rec" data-k="${k}" aria-pressed="${cvRec(k)}">${cvRec(k) ? 'Bloquear' : 'Desbloquear'}</button></li>`).join('')}</ul>`
+  const m = souMestre(), so = qfSoNos(), R = CV_REC.filter(([k]) => !so || k === 'rota'), on = R.filter(([k]) => cvRec(k)); if (!m && !on.length) return '';
+  return `<section class="pap trip-cv"><h2>${ic('mesa:tripulacao', 32)} Regras do convés <small>regras da casa</small> ${hbAjuda('Moral do convés')}</h2>
+    ${m ? `<p class="nota">Não são do livro. Cada uma começa bloqueada: desbloqueie quando a história pedir. Bloquear de novo não apaga nada.${so ? ' <b>Como o bando é “só nós”</b>, a moral, os marujos e a abordagem automática estão guardados.' : ''}</p>
+      <ul class="cv-recs">${R.map(([k, n, d]) => `<li class="${cvRec(k) ? 'on' : ''}"><div><b>${n}</b><small>${d}</small></div><button class="bt fino ${cvRec(k) ? '' : 'ouro'}" data-act="cv-rec" data-k="${k}" aria-pressed="${cvRec(k)}">${cvRec(k) ? 'Bloquear' : 'Desbloquear'}</button></li>`).join('')}</ul>`
       : `<p class="chips">${on.map(([, n]) => `<span class="tag">${n}</span>`).join('')}</p>`}
     ${cvMoralHTML()}</section>`;
 }
 
 /* ───── marujo que vira gente: feitos nos rostos do convés ───── */
-ACT['mj-feito'] = el => { const t = String(el.value || '').trim().slice(0, 90); if (!t || !souMestre()) return; el.value = ''; el.blur();   /* sem foco, a lista de feitos redesenha quando o banco responder */
+ACT['mj-feito'] = el => { const t = String(el.value || '').trim().slice(0, 90); if (!t || !souMestre()) return; el.value = ''; el.blur();   /* sem foco, a lista de feitos redesenha quando o cofre responder */
   mjGravaRostos(mjRostos().map(r => r.id === el.dataset.id ? Object.assign({}, r, { feitos: [...(r.feitos || []), t].slice(-6) }) : r)); };
 ACT['mj-feito-tirar'] = el => { if (!souMestre()) return; mjGravaRostos(mjRostos().map(r => r.id === el.dataset.id ? Object.assign({}, r, { feitos: (r.feitos || []).filter((_, i) => i !== +el.dataset.i) }) : r)); };
 function mjFeitosHTML(r, m) {
@@ -64,7 +64,7 @@ const abDe = b => (b || {}).abord || null;
 const abPerto = (b, a, d) => a && d && (bnDist(a, d) <= 12 || a.preso === d.id || d.preso === a.id);
 function abBotaoHTML(b, n, alvo) {
   if (!souMestre() || !cvRec('abordagem') || !alvo || abDe(b)) return ''; const perto = abPerto(b, n, alvo);
-  return `<button class="bt fino ${perto ? 'ouro' : ''}" data-act="ab-abrir" title="${perto ? 'Os marujos invadem o convés do alvo' : 'Estão longe: chegue a 12 m ou prenda o alvo com o arpão. Dá para abordar mesmo assim, se a cena pedir.'}">${ic('mesa:tripulacao', 32)} Abordar${perto ? '' : ` <small>(${Math.round(bnDist(n, alvo))} m)</small>`}</button>`;
+  return `<button class="bt fino ${perto ? 'ouro' : ''}" data-act="ab-abrir" title="${perto ? 'Os marujos invadem o convés do alvo' : 'Estão longe: chegue a 12 m ou prenda o alvo com o arpão. Dá para abordar mesmo assim, se a cena pedir.'}">${ic('mesa:tripulacao', 32)} Abordar${perto ? '' : ` <small>(${Math.round(bnDist(n, alvo))} m)</small>`}</button>${perto ? '<p class="nota ab-lembra">Aqui rolam os <b>marujos</b>. Os duelos continuam em Combate.</p>' : ''}`;
 }
 ACT['ab-abrir'] = () => { if (!souMestre()) return; const b = bn(), n = bnSel(b), alvo = n && bnAlvoDe(b, n); if (!n || !alvo) return;
   const e = mjEfe(), nJog = (M.jogadores || []).length, meu = n.lado === 'bando' ? n : alvo, outro = meu === n ? alvo : n;
@@ -113,8 +113,8 @@ ACT['ab-tomar'] = () => { if (!souMestre()) return; const b = bn(), A = abDe(b),
   bnMuda(x => { const n = bnNav(x, d.id); if (n) { n.lado = 'bando'; n.frotaId = id; } if (x.abord) x.abord.tomado = true; bnLog(x, `${bnNome(d)} agora navega com o bando.`, 'abord'); });
   frPublicar(); toast(`<b>${esc(d.nome)}</b> entrou na frota do bando. Escolha um comandante em Frota.`, { tipo: 'bom', tempo: 7000 }); };
 ACT['ab-saque'] = () => { if (!souMestre()) return; const A = abDe(bn()), v = Math.max(0, Math.round(num(($('#ab-saque-v') || {}).value) || 0)); if (!A || A.fim !== 'vitoria' || A.saque || !v) return;
-  bnMuda(x => { if (x.abord) x.abord.saque = v; bnLog(x, `Saque do convés: ${nvB(v)} para o Banco do bando.`, 'abord'); });
-  bancoMov(v, 'Saque de abordagem', 'Abordagem'); toastBeli(v, 'Saque para o Banco do bando'); };
+  bnMuda(x => { if (x.abord) x.abord.saque = v; bnLog(x, `Saque do convés: ${nvB(v)} para o Cofre do bando.`, 'abord'); });
+  bancoMov(v, 'Saque de abordagem', 'Abordagem'); toastBeli(v, 'Saque para o Cofre do bando'); };
 function abPainelHTML(b, mestre) {
   const A = abDe(b); if (!A) return ''; const a = bnNav(b, A.a), d = bnNav(b, A.d), u = A.ult;
   const barra = (n, n0, cls) => `<div class="ab-barra ${cls}"><i style="width:${n0 ? Math.round(100 * n / n0) : 0}%"></i></div>`;
@@ -145,7 +145,7 @@ function frRotaAnda() {
       const v = f.viagem, r = FR_RISCO[v.risco] || FR_RISCO.calma, d = rnd(20), dm = clamp(d + cvMoralMod(), 1, 20), tipo = d === 20 ? 'otimo' : dm <= r.ruim ? 'ruim' : 'bom', base = frGanho(c, v.risco, v.dias);
       const ganho = tipo === 'otimo' ? base * 2 : tipo === 'ruim' ? Math.round(base / 2) : base, dano = tipo === 'ruim' ? Math.round(c.pvMax * r.dano) : 0;
       if (dano) f.pv = Math.max(0, (f.pv ?? c.pvMax) - dano);
-      frCaixa(s).unshift({ id: uid(), nome: f.nome, d, tipo, v: ganho, dano, dia: frDiaDe(v.ate), rota: r.n }); novas++;
+      frCaixa(s).unshift({ id: uid(), nome: f.nome, d, dm, mor: cvRec('moral') ? cvMoral() : null, tipo, v: ganho, dano, dia: frDiaDe(v.ate), rota: r.n }); novas++;
       if ((f.pv ?? c.pvMax) <= c.pvMax * 0.25) { f.viagem = null; f.missao = 'avariado: esperando conserto'; parou.push(f.nome); }
       else f.viagem = { risco: v.risco, dias: v.dias, ini: v.ate, ate: v.ate + v.dias * 1440, rep: true };
     } }); s.frotaCaixa = frCaixa(s).slice(0, 60); }, null, { semDesfazer: true });
@@ -153,13 +153,13 @@ function frRotaAnda() {
 }
 Mesa.on(ch => { if (ch === 'estado') frRotaAnda(); });
 ACT['fr-caixa-ok'] = () => { if (!souMestre()) return; const L = frCaixa(), tot = L.reduce((a, x) => a + nvN(x.v), 0), n = L.length; if (!n) return;
-  Store.set(s => { s.frotaCaixa = []; }, null, { semDesfazer: true }); if (tot) { bancoMov(tot, `Frota: ${n} viagem${n > 1 ? 'ns' : ''} de rota fixa`, 'Frota'); toastBeli(tot, 'A frota trouxe para o Banco do bando'); } App.render(); };
-ACT['fr-caixa-fora'] = () => { if (!souMestre()) return; confirmar('Descartar o que a frota trouxe, sem guardar no Banco?', () => { Store.set(s => { s.frotaCaixa = []; }, null, { semDesfazer: true }); App.render(); }, { ok: 'Descartar' }); };
+  Store.set(s => { s.frotaCaixa = []; }, null, { semDesfazer: true }); if (tot) { bancoMov(tot, `Frota: ${n} viagem${n > 1 ? 'ns' : ''} de rota fixa`, 'Frota'); toastBeli(tot, 'A frota trouxe para o Cofre do bando'); } App.render(); };
+ACT['fr-caixa-fora'] = () => { if (!souMestre()) return; confirmar('Descartar o que a frota trouxe, sem guardar no Cofre?', () => { Store.set(s => { s.frotaCaixa = []; }, null, { semDesfazer: true }); App.render(); }, { ok: 'Descartar' }); };
 function frCaixaHTML() {
   const L = frCaixa(); if (!L.length) return ''; const tot = L.reduce((a, x) => a + nvN(x.v), 0);
   return `<section class="pap fr-caixa"><h2>${ic('itensop:beli_moedas', 32)} A frota trouxe <small>esperando você guardar</small></h2>
-    <ul>${L.slice(0, 12).map(x => `<li class="fr-res-${x.tipo}"><b>${esc(x.nome)}</b> · dia ${x.dia} · ${esc(x.rota || '')} · d20 ${x.d}: ${x.tipo === 'otimo' ? 'deu muito certo' : x.tipo === 'ruim' ? `deu problema${x.dano ? ` (−${x.dano} PV)` : ''}` : 'deu certo'} · <b>${nvB(x.v)}</b></li>`).join('')}${L.length > 12 ? `<li class="nota">e mais ${L.length - 12} viagem(ns)</li>` : ''}</ul>
-    <div class="linha-bts"><button class="bt bom" data-act="fr-caixa-ok">Guardar ${nvB(tot)} no Banco do bando</button><button class="bt fino" data-act="fr-caixa-fora">Descartar</button>${cvRec('marcante') ? `<button class="bt fino" data-act="mj-destaque" data-feito="Viagem da frota, dia ${L[0].dia}">Alguém se destacou?</button>` : ''}</div></section>`;
+    <ul>${L.slice(0, 12).map(x => `<li class="fr-res-${x.tipo}"><b>${esc(x.nome)}</b> · dia ${x.dia} · ${esc(x.rota || '')} · ${x.dm != null && x.dm !== x.d ? `dado ${x.d} ${x.dm > x.d ? '+' : '−'} ${Math.abs(x.dm - x.d)} da moral ${x.mor} = <b>${x.dm}</b>` : `dado ${x.d}`}: ${x.tipo === 'otimo' ? 'deu muito certo' : x.tipo === 'ruim' ? `deu problema${x.dano ? ` (−${x.dano} PV)` : ''}` : 'deu certo'} · <b>${nvB(x.v)}</b></li>`).join('')}${L.length > 12 ? `<li class="nota">e mais ${L.length - 12} viagem(ns)</li>` : ''}</ul>
+    <div class="linha-bts"><button class="bt bom" data-act="fr-caixa-ok">Guardar ${nvB(tot)} no Cofre do bando</button><button class="bt fino" data-act="fr-caixa-fora">Descartar</button>${cvRec('marcante') ? `<button class="bt fino" data-act="mj-destaque" data-feito="Viagem da frota, dia ${L[0].dia}">Alguém se destacou?</button>` : ''}</div></section>`;
 }
 (() => { const v = VIEWS.frota; if (!v) return; const orig = v.render; v.render = function () { const h = orig.apply(this, arguments); if (typeof h !== 'string' || !souMestre()) return h;
   setTimeout(frRotaAnda, 0); const c = frCaixaHTML(); return c ? h.replace('</h1>', '</h1>' + c) : h; }; })();

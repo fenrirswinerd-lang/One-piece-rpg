@@ -79,8 +79,8 @@ def fontes(embutir):
             shutil.copy(A / 'fonts' / arq, SITE / 'fonts' / arq)
             src = f'fonts/{arq}?v={h(b)}'
         out += f"@font-face{{font-family:'{fam}';src:url({src}) format('woff2');font-weight:{peso};font-style:{estilo};font-display:swap}}\n"
-        if fam == 'Jersey 20':   # os números da Pixelify confundem (7 parece 1, 5 parece S): só os algarismos vêm da Jersey, no mesmo tamanho
-            out += f"@font-face{{font-family:'Numeros';src:url({src}) format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+30-39;size-adjust:132%}}\n"
+        if fam == 'Jersey 20':   # botões, menus e legendas: a Pixelify confundia (C parece O cortado, Z parece 2, 7 parece 1). A Jersey, um pouco maior, lê bem no mesmo espaço
+            out += f"@font-face{{font-family:'Legenda';src:url({src}) format('woff2');font-weight:400 700;font-style:normal;font-display:swap;size-adjust:126%}}\n"
     return out
 
 def css(embutir):

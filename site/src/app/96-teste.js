@@ -150,7 +150,7 @@ const ONDE_ANIM = [
   ['bandeira', 'Topo do site, quando a sessão não tem ícone, e tela de entrada'], ['baleia', 'Evento do mar (Comando)'], ['tentaculos', 'Evento do mar (Comando)'], ['redemoinho', 'Evento do mar (Comando)'],
   ['reimares', 'Evento do mar (Comando)'], ['marinha', 'Evento do mar (Comando)'], ['raio', 'Evento do mar (Comando)'], ['onda', 'Evento do mar (Comando)'], ['farol', 'Evento do mar (Comando)'],
   ['garrafa', 'Evento do mar (Comando)'], ['cardume', 'Evento do mar (Comando)'], ['bolhas', 'Evento do mar (Comando)'],
-  ['canhao', 'Começo do combate (Combate)'], ['soco', 'Ataques no combate (Combate)'], ['caveira', 'Aviso de personagem morto (Grupo)'], ['nivel', 'Subir de nível (Barra de Bônus)'],
+  ['canhao', 'Começo do combate (Combate)'], ['soco', 'Ataques no combate (Combate)'], ['caveira', 'Aviso de personagem morto (Grupo)'], ['nivel', 'Subir de nível (Bônus do arco)'],
   ['bau', 'Tesouro e viagem'], ['bussola', 'Teste de navegação (Viagem)'], ['rei', 'Rei dos Mares na viagem'], ['lampiao', 'Tela dos jogadores do Controle (segundo monitor)'], ['gaivota', 'Gaivota que cruza a tela de vez em quando']];
 function animsHTML() {
   return `<section class="pap animacoes"><h2>${ic('modos:selo', 32)} Onde aparece cada animação</h2>

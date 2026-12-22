@@ -2,7 +2,7 @@
    Cada peça tem preço de compra, custo de construção e tempo. O site soma tudo e calcula CR, BR, PV e velocidade.
    Tabelas: Características Gerais (LJ p. 308), Quantidades Mínimas, Madeiras e Fortificações (p. 309), Kairoseki, Âncoras, Mastros e Lemes (p. 310),
    Motores (p. 311), Cômodos (p. 312–313), Canhões (p. 315–316), Navio Danificado (p. 317 e Carpinteiro p. 140), Modelos (p. 320–321), Resumo (p. 322).
-   Quem paga é o Banco do bando (71c-banco.js). O jogador pede; o mestre aprova.
+   Quem paga é o Cofre do bando (71c-banco.js). O jogador pede; o mestre aprova.
    Nada disso mexe nas regras do Firebase: o navio continua em mesa/navio; os pedidos ficam no documento de cada jogador. */
 const NV_ORD = ['Pequeno', 'Médio', 'Grande', 'Enorme', 'Colossal'];   // os cinco do livro; os da mesa entram em 71c-tamanhos.js
 const NV = {
@@ -180,10 +180,10 @@ document.addEventListener('toggle', e => { const d = e.target; if (d && d.datase
 /* ───── comprar, construir, pedir ───── */
 const nvCobrar = () => lembrar('est-cobrar') !== '0';
 const nvAjud = () => clamp(nvN(lembrar('est-ajud')), 0, 5);
-/* faz a compra de verdade (mestre): desconta do banco e instala, ou põe na fila de obras */
+/* faz a compra de verdade (mestre): desconta do cofre e instala, ou põe na fila de obras */
 async function nvFechar(o, modo, quem, semCobrar) {
   const valor = modo === 'c' ? o.c : o.p, tempo = modo === 'c' ? Math.round(o.t * (1 - nvAjud() * 0.1)) : 0, cobra = !semCobrar && nvCobrar() && valor > 0;
-  if (cobra && bancoSaldo() < valor) { toast(`O banco do bando tem ${nvB(bancoSaldo())}. Faltam <b>${nvB(valor - bancoSaldo())}</b> para ${esc(o.n)}.`, { tipo: 'ruim', tempo: 6000 }); return false; }
+  if (cobra && bancoSaldo() < valor) { toast(`O cofre do bando tem ${nvB(bancoSaldo())}. Faltam <b>${nvB(valor - bancoSaldo())}</b> para ${esc(o.n)}.`, { tipo: 'ruim', tempo: 6000 }); return false; }
   if (cobra) await bancoMov(-valor, `Navio: ${o.n}${modo === 'c' ? ' (construção)' : ''}`, quem);
   const por = quem ? ` (pedido de ${quem})` : '';
   if (modo === 'c' && tempo > 0) { const fim = Relogio.agora().min + tempo;
@@ -199,11 +199,11 @@ ACT['est-comprar'] = el => {
   if (gratis) return confirmar(`Pôr o <b>${esc(o.n)}</b> como navio do bando, sem cobrar? O navio atual é trocado por este (nome, arte e anotações ficam).`, () => nvFechar(o, 'p', null, true), { ok: 'Pôr' });
   const tempo = modo === 'c' ? Math.round(o.t * (1 - nvAjud() * 0.1)) : 0;
   const extra = o.troca ? '<br><b>O navio atual é trocado por este</b> (nome, arte e anotações ficam).' : modo === 'c' ? `<br>Fica pronto em <b>${nvTempo(tempo)}</b>. Quem faz: ${o.eng ? 'Engenheiro' : 'Carpinteiro'}${o.cd ? ` (teste CD ${o.cd})` : ''}.` : '';
-  if (souMestre()) return confirmar(`${modo === 'c' ? 'Construir' : 'Comprar'} <b>${esc(o.n)}</b> por <b>${nvB(valor)}</b>?${nvCobrar() ? ' Sai do banco do bando.' : ' Sem cobrar do banco.'}${extra}`, () => nvFechar(o, modo), { ok: modo === 'c' ? 'Construir' : 'Comprar' });
+  if (souMestre()) return confirmar(`${modo === 'c' ? 'Construir' : 'Comprar'} <b>${esc(o.n)}</b> por <b>${nvB(valor)}</b>?${nvCobrar() ? ' Sai do cofre do bando.' : ' Sem cobrar do cofre.'}${extra}`, () => nvFechar(o, modo), { ok: modo === 'c' ? 'Construir' : 'Comprar' });
   if (o.soMestre) return toast('Só o mestre põe esse navio.', { tipo: 'ruim' });
   const meus = ((eu().banco || {}).ped || []);
   if (meus.length >= 8) return toast('Você já tem 8 pedidos esperando o mestre.', { tipo: 'ruim' });
-  confirmar(`Pedir ao mestre: ${modo === 'c' ? 'construir' : 'comprar'} <b>${esc(o.n)}</b> por <b>${nvB(valor)}</b> do banco do bando?${extra}`, () =>
+  confirmar(`Pedir ao mestre: ${modo === 'c' ? 'construir' : 'comprar'} <b>${esc(o.n)}</b> por <b>${nvB(valor)}</b> do cofre do bando?${extra}`, () =>
     gravarEu({ banco: { ped: [...meus, { id: novoId(), tipo: 'navio', k: o.k, m: modo, nome: o.n, v: valor, em: Date.now() }] } }).then(() => toast('Pedido enviado. O mestre aprova ou recusa.', { tipo: 'bom' })), { ok: 'Pedir' });
 };
 ACT['est-cobrar'] = el => { lembrar('est-cobrar', el.checked ? '1' : '0'); App.render(); };
@@ -228,12 +228,12 @@ ACT['est-obra-fim'] = el => { if (!souMestre()) return; const n = navio(), o = (
   const falta = o.fim - Relogio.agora().min, fazer = () => nvGravar(v => { v.obras = (v.obras || []).filter(x => x.id !== o.id); nvAplica(v, o.ac); }, `terminou a obra: ${o.nome}`).then(() => { toast(`Obra pronta: <b>${esc(o.nome)}</b>.`, { tipo: 'bom' }); Som.tocar('moeda'); });
   falta > 0 ? confirmar(`<b>${esc(o.nome)}</b> ainda leva ${nvTempo(falta)}. Terminar agora mesmo assim?`, fazer, { ok: 'Terminar agora' }) : fazer(); };
 ACT['est-obra-cancelar'] = el => { if (!souMestre()) return; const n = navio(), o = (n.obras || []).find(x => x.id === el.dataset.id); if (!o) return;
-  confirmar(`Cancelar a obra <b>${esc(o.nome)}</b>?${o.custo ? ` Os ${nvB(o.custo)} voltam para o banco.` : ''}`, async () => { if (o.custo) await bancoMov(o.custo, `Obra cancelada: ${o.nome}`); nvGravar(v => { v.obras = (v.obras || []).filter(x => x.id !== o.id); }, `cancelou a obra: ${o.nome}`); }, { ok: 'Cancelar a obra' }); };
+  confirmar(`Cancelar a obra <b>${esc(o.nome)}</b>?${o.custo ? ` Os ${nvB(o.custo)} voltam para o cofre.` : ''}`, async () => { if (o.custo) await bancoMov(o.custo, `Obra cancelada: ${o.nome}`); nvGravar(v => { v.obras = (v.obras || []).filter(x => x.id !== o.id); }, `cancelou a obra: ${o.nome}`); }, { ok: 'Cancelar a obra' }); };
 /* despesas da semana (LJ p. 312): sem pagar, o cômodo não dá benefício */
 const nvDespAtrasada = n => nvDespesa(n) > 0 && !!(n.desp && n.desp.ate) && Relogio.agora().dia > n.desp.ate;
 ACT['est-semana'] = () => { if (!souMestre()) return; const n = navio(), v = nvDespesa(n), hoje = Relogio.agora().dia; if (!v) return;
-  if (nvCobrar() && bancoSaldo() < v) return toast(`O banco tem ${nvB(bancoSaldo())}. Faltam ${nvB(v - bancoSaldo())} para a semana.`, { tipo: 'ruim' });
-  confirmar(`Pagar a semana dos cômodos: <b>${nvB(v)}</b>?${nvCobrar() ? ' Sai do banco do bando.' : ''}`, async () => { if (nvCobrar()) await bancoMov(-v, 'Despesas da semana dos cômodos');
+  if (nvCobrar() && bancoSaldo() < v) return toast(`O cofre tem ${nvB(bancoSaldo())}. Faltam ${nvB(v - bancoSaldo())} para a semana.`, { tipo: 'ruim' });
+  confirmar(`Pagar a semana dos cômodos: <b>${nvB(v)}</b>?${nvCobrar() ? ' Sai do cofre do bando.' : ''}`, async () => { if (nvCobrar()) await bancoMov(-v, 'Despesas da semana dos cômodos');
     gravarNavio({ desp: { ate: Math.max(hoje, nvN((n.desp || {}).ate)) + 7 } }, `pagou a semana dos cômodos (${nvB(v)})`); }, { ok: 'Pagar' }); };
 /* conserto (LJ p. 140 e 317) */
 function nvConserto(n) {
@@ -243,8 +243,8 @@ function nvConserto(n) {
 }
 ACT['est-conserto'] = el => { if (!souMestre()) return; const n = navio(), k = nvConserto(n); if (!k || k.irrep) return; const carp = el.dataset.q === 'carp';
   const dias = carp ? rolar(k.carp.dado).total : k.fora.dias, custo = carp ? k.carp.custo : k.fora.custo;
-  if (nvCobrar() && bancoSaldo() < custo) return toast(`O banco tem ${nvB(bancoSaldo())}. Faltam ${nvB(custo - bancoSaldo())} para o conserto.`, { tipo: 'ruim', tempo: 6000 });
-  confirmar(`Consertar ${k.falta} PV ${carp ? 'com o Carpinteiro do bando' : 'num estaleiro contratado'}: <b>${nvB(custo)}</b>, pronto em <b>${dias} dia${dias > 1 ? 's' : ''}</b>${carp ? ` (rolei ${k.carp.dado})` : ''}.${nvCobrar() ? ' Sai do banco.' : ''}`, async () => {
+  if (nvCobrar() && bancoSaldo() < custo) return toast(`O cofre tem ${nvB(bancoSaldo())}. Faltam ${nvB(custo - bancoSaldo())} para o conserto.`, { tipo: 'ruim', tempo: 6000 });
+  confirmar(`Consertar ${k.falta} PV ${carp ? 'com o Carpinteiro do bando' : 'num estaleiro contratado'}: <b>${nvB(custo)}</b>, pronto em <b>${dias} dia${dias > 1 ? 's' : ''}</b>${carp ? ` (rolei ${k.carp.dado})` : ''}.${nvCobrar() ? ' Sai do cofre.' : ''}`, async () => {
     if (nvCobrar()) await bancoMov(-custo, `Conserto do navio (${k.falta} PV)`);
     nvGravar(v => { v.obras = [...(v.obras || []), { id: novoId(), nome: `Conserto de ${k.falta} PV`, ac: { t: 'conserto', v: k.falta }, ini: Relogio.agora().min, fim: Relogio.agora().min + dias * 1440, custo: nvCobrar() ? custo : 0 }]; }, `mandou consertar ${k.falta} PV (${dias} dias)`); }, { ok: 'Consertar' }); };
 /* Reparo Emergencial do Carpinteiro (LJ p. 140): PV paralelos que apanham primeiro e somem em 2d6 dias */
@@ -268,10 +268,14 @@ ACT['nv-dano'] = () => { const n = navio(), d = num($('#nv-val').value) || 0; if
    Os números por função em mesa/tripulacao.efe passam a ser SÓ de marujos; efe.tot continua sendo todo mundo a bordo. */
 const NV_FUN = [['nav', 'Navegação'], ['limp', 'Limpeza'], ['vig', 'Vigilância'], ['art', 'Artilheiros'], ['polv', 'Rapazes da pólvora'], ['coz', 'Cozinha']];
 const nvProfFun = j => { const p = (fichaDe(j) || {}).profissao || '', r = []; if (/navegador|timoneiro/i.test(p)) r.push('nav'); if (/cozinheir/i.test(p)) r.push('coz'); return r; };
-const nvFunJ = j => { const o = ((M.trip || {}).funJ || {})[j.uid]; return (Array.isArray(o) ? o : nvProfFun(j)).filter(k => NV_FUN.some(f => f[0] === k)).slice(0, 3); };
-const nvProts = () => (M.jogadores || []).map(j => ({ uid: j.uid, nome: nomeJ(j), fun: nvFunJ(j), prof: String((fichaDe(j) || {}).profissao || '').trim(), manual: Array.isArray(((M.trip || {}).funJ || {})[j.uid]) }));
+/* o que cada um faz: 1) o que a própria pessoa (ou o mestre) escolheu, em jogadores/uid.bordo; 2) o jeito antigo (trip.funJ); 3) a profissão da ficha */
+const nvFunJ = j => { const o = Array.isArray(j.bordo) ? j.bordo : ((M.trip || {}).funJ || {})[j.uid]; return (Array.isArray(o) ? o : nvProfFun(j)).filter(k => NV_FUN.some(f => f[0] === k)).slice(0, 3); };
+/* NPC importante que mora no navio (trip.npcs = [{ id, nome, ret, prof, fun }]) trabalha como protagonista: tem nome e ocupa lugar */
+const nvNpcs = () => Array.isArray((M.trip || {}).npcs) ? M.trip.npcs : [];
+const nvProts = () => [...(M.jogadores || []).filter(j => j.estilo && !j.mestre).map(j => ({ uid: j.uid, nome: nomeJ(j), fun: nvFunJ(j), prof: String((fichaDe(j) || {}).profissao || '').trim(), foto: j.foto || null, manual: Array.isArray(j.bordo) || Array.isArray(((M.trip || {}).funJ || {})[j.uid]) })),
+  ...nvNpcs().map(x => ({ uid: 'npc:' + x.id, nome: x.nome || 'NPC', fun: (Array.isArray(x.fun) ? x.fun : []).slice(0, 3), prof: x.prof || '', foto: x.ret || 'mesa:npc', npc: true }))];
 function nvEfetivo() {
-  const n = navio(), e = (M.trip || {}).efe; if (!e) return null;
+  const n = navio(), so = qfSoNos(); let e = (M.trip || {}).efe; if (!e && !qfJeito()) return null; if (!e || so) e = { nav: 0, limp: 0, vig: 0, art: 0, polv: 0, coz: 0, tot: nvProts().length };
   const T = NV.efe[n.tamanho] || NV.efe.Pequeno, can = nvCanhoes(n), vigia = nvTem(n, 'vigia'), tot = nvN(e.tot), lot = (NV.tam[n.tamanho] || NV.tam.Pequeno).trip + (nvTem(n, 'cozinha') ? 5 : 0);
   const P = nvProts(), est = (tem, min, nec) => tem < min ? 'sem' : tem < nec ? 'min' : 'ok';
   /* LJ p. 300: um cozinheiro (de profissão) alimenta 50; cada ajudante, mais 25. Dois cozinheiros de profissão alimentam 100 */
@@ -295,55 +299,24 @@ ACT['tp-efe'] = el => { if (!souMestre()) return; DB.gravar('mesa/tripulacao', {
 ACT['tp-resp'] = el => { if (!souMestre()) return; const v = el.value.trim().slice(0, 40); DB.gravar('mesa/tripulacao', { resp: { [el.dataset.k]: v || APAGAR } }); };
 ACT['tp-efe-ligar'] = () => souMestre() && DB.gravar('mesa/tripulacao', { efe: { nav: 0, limp: 0, vig: 0, art: 0, polv: 0, coz: 0, tot: (M.jogadores || []).length } }).then(() => toast('Efetivo ligado. Os protagonistas já entram pela profissão; preencha os marujos de cada função.', { tipo: 'bom' }));
 ACT['tp-efe-fim'] = () => souMestre() && confirmar('Desligar o controle de efetivo?', () => DB.gravar('mesa/tripulacao', { efe: APAGAR }));
-ACT['tp-fun'] = el => { if (!souMestre()) return; const p = nvProts().find(x => x.uid === el.dataset.u); if (!p) return; const k = el.dataset.k; let L = p.fun.slice();
-  if (L.includes(k)) L = L.filter(x => x !== k); else { if (L.length >= 3) return toast(`<b>${esc(p.nome)}</b> já faz 3 funções. O livro não deixa mais (LJ p. 299).`, { tipo: 'ruim' }); L.push(k); }
-  DB.gravar('mesa/tripulacao', { funJ: { [p.uid]: L } }); };
-ACT['tp-fun-auto'] = el => souMestre() && DB.gravar('mesa/tripulacao', { funJ: { [el.dataset.u]: APAGAR } }).then(() => toast('Voltou a seguir a profissão da ficha.'));
 /* completar o que falta com marujos de uma vez (o mestre escolhe: só o mínimo, ou até ficar completo) */
 ACT['tp-completar'] = () => { if (!souMestre()) return; const E = nvEfetivo(); if (!E) return;
   const dMin = x => Math.max(0, x.min - x.tem), dNec = x => Math.max(0, x.nec - x.tem);
-  Modal.abrir(`<h2>${ic('mesa:tripulacao', 32)} Completar o efetivo com marujos</h2>
+  Modal.abrir(`<h2>${ic('mesa:tripulacao', 32)} Completar com marujos</h2>
     <p class="nota">Os protagonistas já foram contados. Aqui entram só marujos (sem ficha) para o que ainda falta, pelo tamanho do navio (${esc(navio().tamanho)}).</p>
-    <table class="tab efe-tab"><thead><tr><th>Função</th><th>Falta p/ mínimo</th><th>Falta p/ completo</th><th>Recrutar</th></tr></thead><tbody>${E.L.map(x => `<tr><td>${x.n}</td><td>${dMin(x)}</td><td>${dNec(x)}</td><td><input type="number" min="0" max="200" id="tpc-${x.k}" data-min="${dMin(x)}" data-nec="${dNec(x)}" value="${dMin(x)}" style="width:4.5em" aria-label="${x.n}"></td></tr>`).join('')}</tbody></table>
+    <table class="tab efe-tab"><thead><tr><th>Trabalho</th><th>Falta p/ mínimo</th><th>Falta p/ completo</th><th>Recrutar</th></tr></thead><tbody>${E.L.map(x => `<tr><td>${x.n}</td><td>${dMin(x)}</td><td>${dNec(x)}</td><td><input type="number" min="0" max="200" id="tpc-${x.k}" data-min="${dMin(x)}" data-nec="${dNec(x)}" value="${dMin(x)}" style="width:4.5em" aria-label="${x.n}"></td></tr>`).join('')}</tbody></table>
     <div class="linha-bts"><button class="bt fino" data-act="tp-completar-pre" data-m="min">Só o mínimo</button><button class="bt fino" data-act="tp-completar-pre" data-m="nec">Até completo</button></div>
     <label class="campo-inline">Custo total ฿ <input id="tpc-custo" type="number" min="0" value="0" style="width:9em"></label>
-    <p class="nota">O livro não dá preço para contratar. Se você cobrar, sai do Banco do bando (saldo: ${nvB(bancoSaldo())}). A bordo agora: ${E.tot} de ${E.lot} que cabem.</p>
+    <p class="nota">O livro não dá preço para contratar. Se você cobrar, sai do Cofre do bando (saldo: ${nvB(bancoSaldo())}). A bordo agora: ${E.tot} de ${E.lot} que cabem.</p>
     <div class="linha-bts"><button class="bt bom" data-act="tp-completar-ok">Recrutar</button><button class="bt" data-act="modal-fechar">Cancelar</button></div>`, { classe: 'larga' }); };
 ACT['tp-completar-pre'] = el => $$('[id^="tpc-"][data-min]').forEach(i => { i.value = i.dataset[el.dataset.m]; });
 ACT['tp-completar-ok'] = () => { if (!souMestre()) return; const e = Object.assign(mjZero(), mjEfe() || {}), patch = {}; let q = 0;
   NV_FUN.forEach(([k]) => { const v = clamp(Math.round(num(($('#tpc-' + k) || {}).value) || 0), 0, 200); if (v) { patch[k] = nvN(e[k]) + v; q += v; } });
   const c = Math.max(0, Math.round(num(($('#tpc-custo') || {}).value) || 0)); if (!q) return Modal.fechar();
-  if (c > bancoSaldo()) return toast(`O Banco do bando só tem ${nvB(bancoSaldo())}. Faltam ${nvB(c - bancoSaldo())}.`, { tipo: 'ruim', tempo: 6000 });
+  if (c > bancoSaldo()) return toast(`O Cofre do bando só tem ${nvB(bancoSaldo())}. Faltam ${nvB(c - bancoSaldo())}.`, { tipo: 'ruim', tempo: 6000 });
   patch.tot = nvN(e.tot) + q; Modal.fechar();
-  DB.gravar('mesa/tripulacao', { efe: patch }).then(() => { if (c) bancoMov(-c, `Recrutou ${q} marujo${q > 1 ? 's' : ''} para completar o efetivo`); const E = nvEfetivo();
+  DB.gravar('mesa/tripulacao', { efe: patch }).then(() => { if (c) bancoMov(-c, `Recrutou ${q} marujo${q > 1 ? 's' : ''} para completar o navio`); const E = nvEfetivo();
     toast(`<b>+${q} marujo${q > 1 ? 's' : ''}</b> nas funções.${E && E.cheio ? ` <b>Passou da lotação</b> (${E.tot} de ${E.lot}).` : ''}`, { tipo: E && E.cheio ? '' : 'bom', tempo: 6000 }); }); };
-const NV_FUN_NOME = Object.fromEntries(NV_FUN);
-function nvEfetivoHTML() {
-  const m = souMestre(), E = nvEfetivo(), n = navio();
-  if (!E) return m ? `<section class="pap trip-efe"><h2>${ic('mesa:tripulacao', 32)} Funções e efetivo</h2><p class="nota">O livro pede um número mínimo de tripulantes por função, pelo tamanho do navio (LJ p. 300). Ligue para o site conferir e avisar. Os protagonistas entram pela profissão da ficha; os marujos completam o que faltar.</p><button class="bt" data-act="tp-efe-ligar">Controlar o efetivo</button></section>` : '';
-  const linhaP = p => { const nf = p.fun.length, aviso = nf === 2 ? 'não treina na viagem' : nf >= 3 ? (p.prof ? 'não exerce a profissão' : 'sem tempo para treinar') : '';
-    return `<li class="efe-p"><div class="efe-pn"><b>${esc(p.nome)}</b>${p.prof ? `<small>${esc(p.prof)}</small>` : ''}</div>
-      <div class="efe-chips">${NV_FUN.map(([k, t]) => `<button class="chip ${p.fun.includes(k) ? 'on' : ''}" ${m ? `data-act="tp-fun" data-u="${p.uid}" data-k="${k}" aria-pressed="${p.fun.includes(k)}"` : 'disabled'}>${t.split(' ')[0]}</button>`).join('')}</div>
-      <small class="efe-av ${aviso ? 'ruim' : ''}">${nf ? `${nf === 1 ? '1 função' : nf + ' funções'}${aviso ? ': ' + aviso : ': exerce a função e a profissão'}` : 'sem função fixa'}${m && p.manual ? ` · <button class="link" data-act="tp-fun-auto" data-u="${p.uid}">voltar à profissão</button>` : ''}</small></li>`; };
-  const quem = x => { const ps = x.prot.map(p => `<span class="efe-prot" title="Protagonista">★ ${esc(p.nome)}</span>`).join(''), mm = m ? `<input type="number" min="0" value="${x.mar}" data-chg="tp-efe" data-k="${x.k}" style="width:4.2em" aria-label="Marujos em ${x.n}">` : `<b>${x.mar}</b>`;
-    const nomes = mjRostos().filter(r => r.of === x.k).concat(mjRostos().filter(r => r.of !== x.k)).map(r => r.nome), rs = x.prot.length || !x.mar ? '' : m ? `<label class="efe-resp">quem responde? <input data-chg="tp-resp" data-k="${x.k}" value="${esc(x.resp)}" maxlength="40" list="efe-nomes-${x.k}" placeholder="nome de um marujo"><datalist id="efe-nomes-${x.k}">${nomes.map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>` : x.resp ? `<span class="efe-resp">responde: <b>${esc(x.resp)}</b></span>` : '';
-    return `${ps}<span class="efe-mar">${m ? '' : '+ '}${mm}${m ? '' : ' marujo' + (x.mar === 1 ? '' : 's')}</span>${rs}`; };
-  /* equipe pronta e cômodo faltando são coisas diferentes: aparecem juntas (LJ p. 300 e 312) */
-  const cozinha = x => x.k !== 'coz' ? '' : `${E.tot && x.tem ? ` <small>Alimenta até ${E.alimenta} pessoas.</small>` : ''}${E.semCozinha ? `<br><b class="ruim">Falta o cômodo Cozinha no navio</b>: a equipe existe, mas não tem onde preparar a comida.${m ? ' <button class="link" data-rota="navio">ver no Estaleiro</button>' : ''}` : ''}`;
-  const guardado = lembrar('trip-efe'), aberto = guardado == null ? m && (E.falta > 0 || E.cheio) : guardado === '1';   // o jogador abre se quiser; para o mestre abre sozinho quando falta gente
-  return `<details class="pap trip-efe" data-tog="trip-efe" ${aberto ? 'open' : ''}><summary><h2>${ic('mesa:tripulacao', 32)} Funções e efetivo <small>${E.falta ? `falta${E.falta > 1 ? 'm' : ''} ${E.falta} vaga${E.falta > 1 ? 's' : ''} para o mínimo` : 'o mínimo do navio está coberto'}${E.semCozinha ? ' · sem Cozinha' : ''}</small></h2></summary>
-    <p class="nota">Navio ${esc(n.tamanho)} · ${NV_MESA.includes(n.tamanho) ? 'tamanho da nossa mesa, no meio dos números do livro' : 'LJ p. 300'}</p>
-    <p class="efe-tot">A bordo: ${m ? `<input type="number" min="0" value="${E.tot}" data-chg="tp-efe" data-k="tot" style="width:5em">` : `<b>${E.tot}</b>`} de ${E.lot} que cabem (${E.P.length} protagonista${E.P.length === 1 ? '' : 's'} + ${E.nMar} marujo${E.nMar === 1 ? '' : 's'})${E.cheio ? ' <b class="ruim">(lotação estourada)</b>' : ''}${E.semCozinha ? ' · <b class="ruim">sem Cozinha: não dá para preparar comida</b>' : ''}</p>
-    <div class="efe-resumo ${E.falta ? 'falta' : 'ok'}"><b>${E.falta ? `Falta${E.falta > 1 ? 'm' : ''} ${E.falta} vaga${E.falta > 1 ? 's' : ''} para o mínimo do navio.` : 'O mínimo do navio está coberto.'}</b>
-      Com 1 função cada, os protagonistas cobrem <b>${E.porProt} de ${E.vagas}</b> vagas mínimas${E.vagas > E.porProt ? `; as outras ${E.vagas - E.porProt} ficam para os marujos (quanto maior o navio, mais gente ele pede)` : ' e os marujos ficam de reforço'}.
-      ${m && E.falta ? ' <button class="bt fino ouro" data-act="tp-completar">Completar com marujos</button>' : ''}</div>
-    <h3 class="efe-h">Quem faz o quê <small>protagonistas</small></h3>
-    ${E.P.length ? `<ul class="efe-ps">${E.P.map(linhaP).join('')}</ul>` : '<p class="nota">Nenhum jogador na mesa ainda.</p>'}
-    <table class="tab efe-tab"><thead><tr><th>Função</th><th>Quem faz</th><th>Tem</th><th>Mínimo</th><th>Necessário</th><th>Como está</th></tr></thead><tbody>${E.L.map(x => `<tr class="efe-${x.est}"><td class="efe-fn">${x.n}</td>
-      <td class="efe-q">${quem(x)}</td><td data-l="Tem"><b>${x.tem}</b></td><td data-l="Mínimo">${x.min}</td><td data-l="Necessário">${x.nec}</td>
-      <td class="efe-co">${x.est === 'ok' ? `${x.k === 'coz' && E.semCozinha ? 'Equipe suficiente' : 'Completo'}${x.folga ? ` <small>(+${x.folga} de folga para baixas)</small>` : ''}` : `<b>${x.est === 'sem' ? 'Abaixo do mínimo' : 'Só o mínimo'}.</b> ${x.est === 'sem' ? x.sem : x.mn}`}${x.soProt ? ' <small>Só com protagonistas já basta.</small>' : ''}${cozinha(x)}</td></tr>`).join('')}</tbody></table>
-    <p class="nota">Cada pessoa faz até 3 funções e só 1 de comando. Com 2 funções não treina na viagem; com 3, não exerce a profissão (LJ p. 299). Marujo completa o número que o navio pede, mas quem tem a profissão (cozinheiro, navegador) continua sendo o mestre da função: o teste dela é dele. Homem das Armas dá +3 nos tiros de canhão.${m ? ' <button class="link" data-act="tp-efe-fim">Desligar</button>' : ''}</p></details>`;
-}
 /* ───── a aba Navio ───── */
 function nvEstaleiroHTML(n, c, m) {
   const O = nvOfertas(n), saldo = bancoSaldo(), ajud = nvAjud();
@@ -352,11 +325,11 @@ function nvEstaleiroHTML(n, c, m) {
     if (o.soMestre && !m) return '';
     return `<li class="est-it ${o.tem ? 'tem' : ''} ${o.blq ? 'blq' : ''}"><div class="est-nome"><b>${esc(o.n)}</b>${o.tem ? '<span class="tag bom">instalado</span>' : ''}${o.obs ? `<small>${esc(o.obs)}</small>` : ''}<small class="est-pag">${o.pag}</small></div>
       <p class="est-det">${esc(o.det)}${o.sem ? ` <b>Despesa: ${nvB(o.sem)} por semana.</b>` : ''}${o.esp > 1 ? ` Ocupa ${o.esp} cômodos.` : ''}${o.cd ? ` Construir: teste CD ${o.cd}.` : ''}</p>
-      ${o.blq ? `<p class="est-blq">${esc(o.blq)}</p>` : o.tem && !o.varios ? '' : `<div class="est-bts">${o.soMestre ? `<button class="bt fino" data-act="est-comprar" data-k="${esc(o.k)}" data-m="p" data-free="1">Pôr este navio</button>` : bt('p', o.p, 'Comprar')}${bt('c', o.c, 'Construir')}</div>`}</li>`; };
-  return `<section class="painel-cat est"><h2>${ic('prof:carpinteiro', 32) || ic('navios:canhao', 32)} Estaleiro <small>peças do Livro do Jogador, cap. 14</small></h2>
-    <div class="est-topo"><span class="est-saldo">${ic('itensop:beli_moedas', 32)} Banco do bando: <b>${nvB(saldo)}</b></span>
-      ${m ? `<label class="check"><input type="checkbox" data-chg="est-cobrar" ${nvCobrar() ? 'checked' : ''}> Cobrar do banco</label><label class="campo-inline">Ajudantes na obra <select data-chg="est-ajud">${[0, 1, 2, 3, 4, 5].map(k => `<option ${k === ajud ? 'selected' : ''}>${k}</option>`).join('')}</select></label>` : `<button class="bt fino" data-rota="banco">Abrir o banco</button>`}</div>
-    <p class="nota"><b>Comprar</b> fica pronto na hora. <b>Construir</b> custa menos, leva dias e precisa de um Carpinteiro ou Engenheiro no bando. ${m ? 'Cada ajudante tira 10% do tempo (até 50%).' : 'Você pede; o mestre aprova e o dinheiro sai do banco.'}</p>
+      ${o.blq ? `<p class="est-blq">${esc(o.blq)}</p>` : o.tem && !o.varios ? '' : `<div class="est-bts">${o.soMestre ? `<button class="bt fino" data-act="est-comprar" data-k="${esc(o.k)}" data-m="p" data-free="1">Pôr este navio</button>` : bt('p', o.p, 'Comprar')}${bt('c', o.c, 'Construir')}${!o.soMestre && nvCobrar() && (o.p || o.c) > saldo ? `<button class="link" data-act="bc-vaquinha" data-k="${esc(o.k)}" data-m="${o.p == null ? 'c' : 'p'}">${m ? 'fazer vaquinha' : 'propor vaquinha'}</button>` : ''}</div>`}</li>`; };
+  return `<section class="painel-cat est"><h2>${ic('prof:carpinteiro', 32) || ic('navios:canhao', 32)} Estaleiro <small>peças do Livro do Jogador, cap. 14</small> ${hbAjuda('Comprar, construir e esperar')}</h2>
+    <div class="est-topo"><span class="est-saldo">${ic('itensop:beli_moedas', 32)} Cofre do bando: <b>${nvB(saldo)}</b></span>${vaquinhaHTML(true)}
+      ${m ? `<label class="check"><input type="checkbox" data-chg="est-cobrar" ${nvCobrar() ? 'checked' : ''}> Cobrar do cofre</label><label class="campo-inline">Ajudantes na obra <select data-chg="est-ajud">${[0, 1, 2, 3, 4, 5].map(k => `<option ${k === ajud ? 'selected' : ''}>${k}</option>`).join('')}</select></label>` : `<button class="bt fino" data-rota="banco">Abrir o cofre</button>`}</div>
+    <p class="nota"><b>Comprar</b> fica pronto na hora. <b>Construir</b> custa menos, leva dias e precisa de um Carpinteiro ou Engenheiro no bando. ${m ? 'Cada ajudante tira 10% do tempo (até 50%).' : 'Você pede; o mestre aprova e o dinheiro sai do cofre.'}</p>
     ${nvTabelaTam(n)}
     ${NV_GRUPOS.map(g => { const its = O.filter(o => o.g === g).map(linha).join(''); return its ? `<details class="est-g" data-est-det="${g}" ${NVUI.det[g] ? 'open' : ''}><summary>${g}${g === 'Canhões' ? ` <small>${c.can} de ${c.canMax}</small>` : g === 'Cômodos' ? ` <small>${c.com} de ${c.comMax}</small>` : ''}</summary><ul class="est-l">${its}</ul></details>` : ''; }).join('')}</section>`;
 }

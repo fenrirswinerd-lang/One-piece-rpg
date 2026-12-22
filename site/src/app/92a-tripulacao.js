@@ -36,13 +36,14 @@ ACT['tp-lem'] = el => { VIEWS.tripulacao.lem = (VIEWS.tripulacao.lem || 0) + +el
 VIEWS.tripulacao = {
   titulo: 'Tripulação', icone: 'mesa:tripulacao', chaves: ['trip', 'jogadores', 'recompensas', 'estado', 'navio'],
   /* a vida muda o tempo todo: só o convés redesenha. O resto da aba só quando entra gente, muda profissão ou o texto */
-  chave() { const c = capitaoOficial(); return JSON.stringify([tpGente().map(j => [j.uid, nomeJ(j), (fichaDe(j) || {}).profissao, (M.recompensas || {})[j.uid]]), c && [c.tipo, c.nome, c.uid]]); },
-  ao(ch) {
+  chave() { const c = capitaoOficial(); return JSON.stringify([tpGente().map(j => [j.uid, nomeJ(j), (fichaDe(j) || {}).profissao, (M.recompensas || {})[j.uid], j.bordo || 0, j.capi || 0]), c && [c.tipo, c.nome, c.uid]]); },
+  ao(ch) { this.ch = ch;
     if (ch === 'estado') { const d = plaDeck(); if (d === this.deck0) return false; }
     if (ch === 'jogadores') { const g = $('.tb-gente'); if (g && this.k0 === this.chave()) { const h = tpGenteHTML(); if (h !== this.h0) { this.h0 = h; g.innerHTML = h; carregarArquivos(g); } return false; } }
     const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && $('#vista').contains(a)) { this.pendente = true; return false; }
   },
-  fora() { if (this.deck0 !== plaDeck()) return; return this.ao('jogadores'); },
+  /* v34 tinha um erro aqui: mexer na moral, nos textos ou nas funções não aparecia até sair da aba. Agora só o que é de jogador (vida) atualiza um pedaço; o resto redesenha */
+  fora() { const ch = this.ch; if ((ch && !/^(jogadores|estado)$/.test(ch)) || this.deck0 !== plaDeck()) return; const r = this.ao('jogadores'); this.ch = ''; return r; },
   render() {
     Roda.css(); this.deck0 = plaDeck(); this.k0 = this.chave(); this.h0 = tpGenteHTML();
     const t = M.trip || {}, tot = recompensaTotal(), m = souMestre(), js = tpGente(), cap = capitaoOficial(), sel = (k, v) => ((t.capitao || {}).tipo === k && (k === 'npc' || t.capitao.uid === v) ? 'selected' : '');

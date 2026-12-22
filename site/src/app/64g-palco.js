@@ -29,15 +29,15 @@ const Palco = {
     const agora = Date.now(); let max = this.vistoG; const L = [];
     const olha = (g, quem) => { if (g && g.t && g.em > this.vistoG && agora - g.em < 9000) { L.push({ g, quem }); max = Math.max(max, g.em); } };
     (M.jogadoresTodos || M.jogadores || []).forEach(j => olha(j.golpe, j)); olha((M.estado || {}).golpe, null); this.vistoG = max;
-    L.sort((a, b) => a.g.em - b.g.em).forEach(x => this.golpe({ t: x.g.t, m: x.g.m, c: x.g.c, nome: x.quem ? nomeJ(x.quem) : x.g.nome, foto: x.quem ? plFoto(x.quem) : fotoCartaz(plJ(x.g.retj), x.g.nome) }));
+    L.sort((a, b) => a.g.em - b.g.em).forEach(x => this.golpe({ t: x.g.t, m: x.g.m, c: x.g.c, sub: x.g.sub, nome: x.quem ? nomeJ(x.quem) : x.g.nome, foto: x.quem ? plFoto(x.quem) : fotoCartaz(plJ(x.g.retj), x.g.nome) }));
   },
   golpe(o) { if (!cnFxLigado()) return toast(`<b>${esc(o.nome || '')}</b>: ${esc(o.t)}!`); this.fila.push(o); this.fila = this.fila.slice(-4); this.prox(); },
   prox() {
     if (this.tocando || !this.fila.length) return; this.tocando = true;
-    const o = this.fila.shift(), M_ = MARCAS[o.m] || MARCAS.impacto, cor = o.c || M_.cor, C = mcCores(cor), menos = cnMenos(), dur = menos ? 1.9 : 2.55, L = this.camada('fx-tela'), el = document.createElement('div'), escura = mcLuz(cor) < .5, ls = plLinhas(o.t), n = Math.max(...ls.map(x => x.length), 6);
+    const o = this.fila.shift(), M_ = MARCAS[o.m] || MARCAS.impacto, cor = o.c || M_.cor, C = mcCores(cor), menos = cnMenos(), dur = (menos ? 1.9 : 2.55) + (o.sub ? 1.4 : 0), L = this.camada('fx-tela'), el = document.createElement('div'), escura = mcLuz(cor) < .5, ls = plLinhas(o.t), n = Math.max(...ls.map(x => x.length), 6);
     L.className = 'fx-tela'; el.className = `gp gp-${o.m} ${menos ? 'menos' : ''} ${escura ? 'escura' : ''}`; el.style.cssText = `--c:${mcCss(C.b)};--cl:${mcCss(C.cl)};--br:${mcCss(C.br)};--es:${mcCss(C.es)};--pr:${mcCss(C.pr)};--n:${n};--dur:${dur}s`;
     let i = 0; const letras = t => [...t].map(x => x === ' ' ? ' ' : `<i style="--i:${i++}">${esc(x)}</i>`).join('');
-    el.innerHTML = `<div class="gp-veu"></div><div class="gp-faixa gp-f1"><div class="gp-riscos"></div></div><canvas class="gp-cv"></canvas><div class="gp-faixa gp-f2"><div class="gp-ret">${o.foto || ''}</div><div class="gp-tx"><small>${esc(o.nome || '')}</small><b class="${ls.length > 1 ? 'duas' : ''}">${ls.map(x => `<span>${letras(x)}</span>`).join('')}</b></div></div>`;
+    el.innerHTML = `<div class="gp-veu"></div><div class="gp-faixa gp-f1"><div class="gp-riscos"></div></div><canvas class="gp-cv"></canvas><div class="gp-faixa gp-f2"><div class="gp-ret">${o.foto || ''}</div><div class="gp-tx"><small>${esc(o.nome || '')}</small><b class="${ls.length > 1 ? 'duas' : ''}">${ls.map(x => `<span>${letras(x)}</span>`).join('')}</b>${o.sub ? `<em>${esc(o.sub)}</em>` : ''}</div></div>`;
     L.appendChild(el); carregarArquivos(el); const parar = mcRodar(el.querySelector('.gp-cv'), o.m, cor, dur, menos);
     Sons.tocar(M_.som, { folga: 60 }); Sons.tocar('don', { v: .75, atraso: .12, folga: 60 });
     if (!menos) { const r = document.getElementById('raiz'); try { r && r.animate([0, 7, -6, 5, -3, 2, 0].map(x => ({ transform: `translate(${x}px, ${-x / 2}px)` })), { duration: 340, delay: 190 }); } catch (e) { /* sem animação */ } }
@@ -115,11 +115,11 @@ const CENAS_ESPERA = {
   voto: { nome: 'Decisão do bando', ic: 'trip:rumores', fim: 'Encerrar',
     chave: (p, d) => (d.rev ? 'rev' : 'vota') + (plResp(eu0(), p) || {}).v + (d.rev ? '' : plGente().filter(j => plResp(j, p)).length),
     html(p, d) { const js = plGente(), meu = plResp(eu0(), p), O = d.ops || [], todos = (M.jogadores || []).filter(j => plResp(j, p)), cont = O.map((_, i) => todos.filter(j => plResp(j, p).v === i)), mx = Math.max(...cont.map(x => x.length), 1);
-      return `<div class="vt2 ${d.rev ? 'rev' : ''}"><p class="vt2-t">${esc(d.perg || 'O que o bando faz?')}</p><div class="vt2-l">${O.map((o, i) => `<button class="vt2-o ${meu && meu.v === i ? 'on' : ''} ${d.rev && cont[i].length === mx && cont[i].length ? 'ven' : ''}" data-act="pl-votar" data-i="${i}" ${d.rev || souMestre() ? 'disabled' : ''} style="--i:${i}"><b>${esc(o)}</b>${d.rev ? `<span class="vt2-r">${plRostos(cont[i])}</span>` : ''}</button>`).join('')}</div>
+      return `<div class="vt2 ${d.rev ? 'rev' : ''}"><p class="vt2-t">${esc(d.perg || 'O que o bando faz?')}</p><div class="vt2-l">${O.map((o, i) => `<button class="vt2-o ${meu && meu.v === i ? 'on' : ''} ${d.rev && cont[i].length === mx && cont[i].length ? 'ven' : ''}" data-act="pl-votar" data-i="${i}" ${d.rev || souMestre() ? 'disabled' : ''} style="--i:${i}"><b>${esc(o)}</b>${d.det && d.det[i] && !d.rev ? `<small>${esc(d.det[i])}</small>` : ''}${d.rev ? `<span class="vt2-r">${plRostos(cont[i])}</span>` : ''}</button>`).join('')}</div>
         <p class="vt2-n">${d.rev ? (cont.filter(x => x.length === mx).length > 1 ? 'Deu empate. E agora?' : 'O bando decidiu.') : meu ? 'Guardado. Dá pra trocar até o mestre revelar.' : 'Ninguém vê a escolha do outro até o mestre revelar.'}</p>${d.rev ? '<button class="bt fino" data-act="pl-fechar">Fechar</button>' : ''}</div>`; },
     pronto(el, p, d, novo, mesma) { if (d.rev && mesma) { Sons.tocar('don'); } else if (novo) Sons.tocar('sino', { v: .5 }); },
     estado(p, d) { const js = plGente(), q = js.filter(j => plResp(j, p)); if (d.rev) return 'escolhas na tela'; const O = d.ops || []; return `${q.length} de ${js.length} escolheram${q.length ? `. Só você vê: ${O.map((o, i) => { const n = q.filter(j => plResp(j, p).v === i).length; return n ? `${esc(o)} ${n}` : ''; }).filter(Boolean).join(', ')}` : ''}`; },
-    botoes: (p, d) => d.rev ? '' : '<button class="bt fino ouro" data-act="pl-revelar">Revelar as escolhas</button>' },
+    botoes: (p, d) => d.rev ? (d.uso === 'jeito' ? ['nos', 'cheio'].map((k, i) => `<button class="bt fino ouro" data-act="qf-vale" data-k="${k}">Vale: ${esc(d.ops[i])}</button>`).join('') : '') : '<button class="bt fino ouro" data-act="pl-revelar">Revelar as escolhas</button>' },
 
   pausa: { nome: 'Intervalo', ic: 'modos:ampulheta', fim: 'Voltar pra mesa',
     chave: () => Palco.mini ? 'mini' : 'cheio',

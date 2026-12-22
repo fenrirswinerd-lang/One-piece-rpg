@@ -1,6 +1,6 @@
 /* ═══════════ XP EM TRÊS PERGUNTAS, FIM DE ARCO PARA TODOS ═══════════
    A regra da mesa é curta, mas o Fenrir esquece entre uma sessão e outra. Aqui ela vira três perguntas e uma conta
-   com o grupo dele de agora. O mesmo quadro aparece na Barra de Bônus e na Colinha.
+   com o grupo dele de agora. O mesmo quadro aparece no Bônus do arco e na Colinha.
    Fechou o arco: cada jogador recebe na tela dele de que nível para que nível vai, com o guia do que ganha. */
 function xpExemplo(s) {
   const achar = n => MON().find(m => m.nome === n), a = achar('Cabo'), b = achar('Soldado de 1ª Classe'), xa = a ? a.xp : 200, xb = b ? b.xp : 100;   // Manual dos Inimigos p. 2
@@ -16,7 +16,7 @@ function xpExplicaHTML(s) {
       <p class="xp-linha"><span>${fmt(x.tot)} XP</span><i>÷ ${x.n}</i><span>${fmt(x.cada)} para cada</span><i>de</i><span>${fmt(x.tam)} da barra</span></p>
       <div class="barra xp"><i style="width:${Math.min(100, x.pc)}%"></i></div><p class="nota">Enche ${x.pc}% da barra. O site faz essa conta: na aba <b>Encontro</b>, deixe marcado “Encontro improvisado”, marque quem lutou e toque em <b>Registrar vitória</b>.</p></div></section>`;
 }
-/* na Barra de Bônus: o quadro logo no topo; dá para fechar depois que decorar */
+/* no Bônus do arco: o quadro logo no topo; dá para fechar depois que decorar */
 (() => { const orig = VIEWS.barra.render; VIEWS.barra.render = function () {
   const ab = lembrar('xp-ex') !== '0', h = orig.apply(this, arguments);
   return h.replace('<div class="bx-pcs">', `<details class="xp-det" ${ab ? 'open' : ''} data-tog="xp-ex"><summary>Como o XP funciona</summary>${xpExplicaHTML(S())}</details><div class="bx-pcs">`); }; })();

@@ -93,10 +93,11 @@ VIEWS.encontro = {
       <ul class="enc-itens">${itens.length ? itens.map(i => `<li>${ic(i.m.retrato || retratoInimigo(i.m), 64)}<span><b>${esc(i.m.nome)}</b><small>ND ${esc(i.m.nd)} · ${fmt(i.m.xp)} XP cada · CR ${i.m.cr}</small></span>
         <span class="qtd"><button class="bt fino" data-act="enc-q" data-id="${i.id}" data-d="-1" aria-label="Menos">−</button><b>${i.qtd}</b><button class="bt fino" data-act="enc-q" data-id="${i.id}" data-d="1" aria-label="Mais">+</button></span>
         <b class="xp">${fmt(i.m.xp * i.qtd)}</b></li>`).join('') : '<li class="vazio-li">Nenhum inimigo ainda. Use “Pôr inimigo” ou a aba Inimigos.</li>'}</ul>
-      <label class="check grande-check" for="enc-imp"><input id="enc-imp" type="checkbox" ${e.improvisado ? 'checked' : ''} data-chg="enc-imp"> Encontro improvisado (dá XP para a Barra de Bônus)</label>
+      <label class="check grande-check" for="enc-imp"><input id="enc-imp" type="checkbox" ${e.improvisado ? 'checked' : ''} data-chg="enc-imp"> Encontro improvisado (dá XP para o Bônus do arco)</label>
       <div class="linha-bts"><button class="bt bom grande" data-act="enc-luta" ${itens.length ? '' : 'disabled'}>${ic('tesouro:espada', 32)}Levar para a luta</button>
         <button class="bt ouro" data-act="enc-vitoria" ${itens.length ? '' : 'disabled'}>${ic('poderes:subir_nivel', 32)}Registrar vitória</button>
-        <button class="bt fino" data-act="enc-limpar" ${itens.length ? '' : 'disabled'}>Limpar</button></div></div>
+        <button class="bt fino" data-act="enc-limpar" ${itens.length ? '' : 'disabled'}>Limpar</button></div>
+      ${itens.length ? encContaHTML(s, e, d) : ''}</div>
       <div class="enc-col resultado ${cor}">
         <h2>${d.qtd ? esc(d.nivel) : 'Sem inimigos'}</h2>
         ${d.lim.some(l => l > 0) ? `<div class="medidor" aria-hidden="true"><i style="width:${pct(d.ajustado)}%"></i>${d.lim.map((l, k) => {
@@ -111,6 +112,12 @@ VIEWS.encontro = {
       </div></section>`;
   }
 };
+/* o lembrete na hora certa: o que esta vitória vale, antes de registrar */
+const encQuem = s => s.party.filter(p => p.sheet && participaEnc(s, p) && !p.aliado && !p.pdm).map(p => nomePC(p));
+function encContaHTML(s, e, d) {
+  if (!e.improvisado) return `<p class="enc-conta">${ic('modos:selo', 32)}<span><b>Luta planejada:</b> conta pro marco do arco. Não dá XP agora.</span></p>`;
+  const q = encQuem(s), partes = Math.max(1, niveisGrupo(s).length); return `<p class="enc-conta imp">${ic('poderes:subir_nivel', 32)}<span><b>Improviso:</b> ${fmt(d.total)} XP ÷ ${partes} = <b>${fmt(d.xpCada)} pra cada</b>${q.length ? ` (${q.map(esc).join(' e ')})` : ''}. Quem não lutou, desmarque ao lado.</span></p>`;
+}
 ACT['enc-add'] = () => abrirBiblioteca('encontro');
 ACT['enc-q'] = el => Store.set(s => { const i = s.encontro.itens.find(x => x.id === el.dataset.id); i.qtd += +el.dataset.d; if (String(i.id).startsWith('pdm:')) i.qtd = Math.min(1, i.qtd); if (i.qtd <= 0) s.encontro.itens = s.encontro.itens.filter(x => x !== i); }, null);
 ACT['enc-imp'] = el => Store.set(s => { s.encontro.improvisado = el.checked; }, null);
@@ -125,9 +132,9 @@ ACT['enc-vitoria'] = () => {
   const s = S(), itens = s.encontro.itens.map(i => ({ m: monPorId(i.id), qtd: i.qtd })).filter(i => i.m);
   const d = dificuldade(niveisGrupo(s), itens.map(i => ({ xp: i.m.xp, qtd: i.qtd })));
   const desc = itens.map(i => `${i.qtd}× ${i.m.nome}`).join(', ');
-  if (!s.encontro.improvisado) return confirmar(`Encontro planejado não dá XP pela regra da mesa. Só limpar o encontro?`, () => Store.set(x => { x.encontro.itens = []; }, `Vitória: ${desc}`));
+  if (!s.encontro.improvisado) return confirmar(`<b>Conta pro marco do arco.</b> Luta planejada não dá XP agora: o nível dela está guardado no fim do arco. Limpar o encontro?`, () => Store.set(x => { x.encontro.itens = []; }, `Vitória: ${desc}`));
   const quem = s.party.filter(p => p.sheet && participaEnc(s, p) && !p.aliado && !p.pdm).map(p => esc(nomePC(p)));   // regra da mesa: XP só de quem participou
-  confirmar(`Registrar <b>${fmt(d.total)} XP</b> (${fmt(d.xpCada)} para cada um) na Barra de Bônus do arco <b>${esc(s.xp.arco)}</b>?<br>Quem entra: <b>${quem.join(', ') || 'ninguém marcado'}</b>. Quem não lutou, desmarque em “Quem está neste encontro”.`, () => {
+  confirmar(`Registrar <b>${fmt(d.total)} XP</b> (${fmt(d.xpCada)} para cada um) no Bônus do arco <b>${esc(s.xp.arco)}</b>?<br>Quem entra: <b>${quem.join(', ') || 'ninguém marcado'}</b>. Quem não lutou, desmarque em “Quem está neste encontro”.`, () => {
     Store.set(x => { x.xp.registros.push({ id: uid(), arco: x.xp.arco, desc, xp: d.total, partes: Math.max(1, niveisGrupo(x).length), jogadores: x.party.filter(p => p.sheet && participaEnc(x, p) && !p.aliado && !p.pdm).map(p => p.id), t: Date.now() }); x.encontro.itens = []; }, `Vitória em encontro improvisado: ${desc} (${d.total} XP)`);
     Som.tocar('nivel'); App.ir('barra');
   }, { ok: 'Registrar' });

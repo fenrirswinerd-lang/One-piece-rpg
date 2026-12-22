@@ -31,10 +31,10 @@ ACT['mj-recrutar'] = () => { if (!souMestre()) return; const E = nvEfetivo();
     <label class="campo-inline">Quantos <input id="mj-q" type="number" min="1" max="200" value="5" style="width:5em"></label>
     <label class="campo-inline">Para <select id="mj-f">${MJ_FUN.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}<option value="">Sem função fixa</option></select></label>
     <label class="campo-inline">Custo total ฿ <input id="mj-c" type="number" min="0" value="0" style="width:9em"></label>
-    <p class="nota">O livro não dá preço para contratar tripulante. Se você cobrar, o valor sai do Banco do bando (saldo: ${nvB(bancoSaldo())}).</p>
+    <p class="nota">O livro não dá preço para contratar tripulante. Se você cobrar, o valor sai do Cofre do bando (saldo: ${nvB(bancoSaldo())}).</p>
     <div class="linha-bts"><button class="bt bom" data-act="mj-recrutar-ok">Recrutar</button><button class="bt" data-act="modal-fechar">Cancelar</button></div>`); };
 ACT['mj-recrutar-ok'] = () => { const q = clamp(Math.round(num(($('#mj-q') || {}).value) || 0), 0, 200), k = ($('#mj-f') || {}).value || '', c = Math.max(0, Math.round(num(($('#mj-c') || {}).value) || 0)); if (!q) return;
-  if (c > bancoSaldo()) return toast(`O Banco do bando só tem ${nvB(bancoSaldo())}. Faltam ${nvB(c - bancoSaldo())}.`, { tipo: 'ruim', tempo: 6000 });
+  if (c > bancoSaldo()) return toast(`O Cofre do bando só tem ${nvB(bancoSaldo())}. Faltam ${nvB(c - bancoSaldo())}.`, { tipo: 'ruim', tempo: 6000 });
   const e = Object.assign(mjZero(), mjEfe() || {}), patch = { tot: nvN(e.tot) + q }; if (k) patch[k] = nvN(e[k]) + q; Modal.fechar();
   DB.gravar('mesa/tripulacao', { efe: Object.assign(mjEfe() ? {} : mjZero(), patch) }).then(() => { if (c) bancoMov(-c, `Recrutou ${q} marujo${q > 1 ? 's' : ''}${k ? ' (' + mjFun(k)[1] + ')' : ''}`);
     const E = nvEfetivo(); toast(`<b>+${q} marujo${q > 1 ? 's' : ''}</b>${k ? ' em ' + mjFun(k)[1] : ''}.${E && E.cheio ? ` <b>Passou da lotação</b> (${E.tot} de ${E.lot}).` : ''}`, { tipo: E && E.cheio ? '' : 'bom', tempo: 5000 }); }); };

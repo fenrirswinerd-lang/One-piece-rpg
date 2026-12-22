@@ -35,7 +35,7 @@ VIEWS.pdm = {
       <div class="chips" role="group" aria-label="Filtrar">${Object.entries(F).map(([k, [n, f]]) => `<button class="chip ${pdmFiltro === k ? 'on' : ''}" data-act="pdm-filtro" data-k="${k}">${n} <small>${todos.filter(f).length}</small></button>`).join('')}</div>
       ${lista.length ? `<div class="pdm-lista">${lista.map(cartaPdm).join('')}</div>` : `<p class="vazio-li">${todos.length ? 'Nenhuma ficha neste filtro.' : 'Nenhuma ficha ainda. Use “Nova ficha” e conecte o link ou o .xlsx da ficha 2.0 do personagem.'}</p>`}
       <details class="caixa"><summary>Como funciona</summary><ul class="lista">
-        <li><b>No Grupo</b>: aparece em Grupo junto com os jogadores, como aliado. Não conta na média de nível, no XP nem na Barra de Bônus. No Encontro, só entra na conta se você marcar a caixa dele.</li>
+        <li><b>No Grupo</b>: aparece em Grupo junto com os jogadores, como aliado. Não conta na média de nível, no XP nem no Bônus do arco. No Encontro, só entra na conta se você marcar a caixa dele.</li>
         <li><b>Vilão</b>: aparece no Encontro em “Vilões das suas fichas”. O XP dele vem do ND que você escolher aqui (GN p. 45–46). Na luta, os jogadores só veem o estado dele (Inteiro, Ferido…), não os PV.</li>
         <li>Pode ser os dois, ou nenhum (guardada para depois). Dá para mudar a qualquer hora.</li>
         <li>Ficha pelo link: relê junto com as dos jogadores (Ler fichas, e sozinho a cada 5 minutos).</li>

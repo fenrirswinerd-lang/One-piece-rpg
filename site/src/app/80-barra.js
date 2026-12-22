@@ -4,10 +4,10 @@ function xpNoArco(s, pid) {
 }
 function tamBarra(s, nivel) { const t = (LIM[clamp(nivel || 1, 1, 20)] || LIM[1])[4]; return s.xp.metade ? Math.round(t / 2) : t; }
 VIEWS.barra = {
-  titulo: 'Barra de Bônus', icone: 'poderes:subir_nivel',
+  titulo: 'Bônus do arco', icone: 'poderes:subir_nivel',
   render() {
     const s = S(), pcs = pcsMesa(s), regs = s.xp.registros.filter(r => r.arco === s.xp.arco);
-    return `<section class="barra-xp"><div class="bx-cab"><div><h1>${ic('poderes:subir_nivel', 64)}Barra de Bônus</h1>
+    return `<section class="barra-xp"><div class="bx-cab"><div><h1>${ic('poderes:subir_nivel', 64)}Bônus do arco</h1>
         <p class="nota">O tamanho da barra é o XP que falta para o próximo nível (LJ p. 13). Cheia, dá +1 nível no fim do arco.</p></div>
       <div class="form-grade"><label>Arco atual<input value="${esc(s.xp.arco)}" data-chg="bx-arco"></label>
         <label class="check"><input type="checkbox" data-chg="bx-metade" ${s.xp.metade ? 'checked' : ''}> Barra pela metade (se estiver lenta)</label></div></div>

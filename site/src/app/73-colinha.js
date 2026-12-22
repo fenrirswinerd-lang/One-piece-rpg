@@ -25,7 +25,7 @@ VIEWS.colinha = {
         <p class="nota"><b>Cumpriram uma etapa</b> (objetivo, lugar, segredo, destino)? Dê um prêmio que não é nível: descanso curto na hora, 1 Dado de Vida, alguns PP ou recuperar usos. <small>GN p. 120–121</small></p>
         <p class="nota">Quanto rende uma luta, por jogador (grupo de 4, nível 3): fácil ~75 · média ~150 · difícil ~225 · mortal ~400 XP. <small>GN p. 45</small></p>
         <div class="col-status"><b>Arco atual:</b> ${esc(s.xp.arco)}${barras.length ? ` · ${barras.map(x => `<span class="${x.cheia ? 'cheia' : ''}">${esc(x.nome)} ${Math.min(100, Math.round(100 * x.xp / Math.max(1, x.tam)))}%</span>`).join(' · ')}` : ' · conecte as fichas na Mesa para ver as barras'}</div>
-        <div class="linha-bts"><button class="bt" data-rota="barra">${ic('poderes:subir_nivel', 32)} Barra de Bônus</button><button class="bt" data-rota="encontro">${ic('mesa:d20', 32)} Montar encontro</button><button class="bt" data-rota="recompensas">${ic('trip:manchetes', 32)} Recompensa e renome</button></div>
+        <div class="linha-bts"><button class="bt" data-rota="barra">${ic('poderes:subir_nivel', 32)} Bônus do arco</button><button class="bt" data-rota="encontro">${ic('mesa:d20', 32)} Montar encontro</button><button class="bt" data-rota="recompensas">${ic('trip:manchetes', 32)} Recompensa e renome</button></div>
       </article>
 
       ${homebrewHTML()}
@@ -69,7 +69,7 @@ const ROTEIRO = {
     ['viagem', 'No mar: um Teste de Navegação por dia de viagem'], ['combate', 'Luta: Combate › rolar iniciativa'],
     ['encontro', 'Venceram algo improvisado: Encontro › Registrar vitória'], ['tesouro', 'Achou tesouro: Tesouro › mostrar e entregar para alguém']]],
   depois: ['Depois', [
-    ['barra', 'Conferir a Barra de Bônus de cada um'], ['barra', 'Acabou o arco? Fechar o arco (todos sobem de nível)'],
+    ['barra', 'Conferir o Bônus do arco de cada um'], ['barra', 'Acabou o arco? Fechar o arco (todos sobem de nível)'],
     ['bordo', 'Resumir a sessão no Diário de bordo'], ['recompensas', 'Atualizar os cartazes de procurado'],
     ['mesa', 'Clicar no título lá em cima e começar a próxima sessão']]]
 };

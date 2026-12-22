@@ -14,7 +14,7 @@ IRMAS.forEach(par => par.forEach(r => {
 
 /* ───── v30 · jogador: menu enxuto com abas irmãs ─────
    O menu do jogador tinha 12 abas. As que repetem assunto saem do menu e abrem pelos botões no topo da aba "mãe":
-   Tripulação → Navio, Banco do bando · Jornal → Procurados · Pergunte ao livro → Catálogo.
+   Tripulação → Navio, Cofre do bando · Jornal → Procurados · Pergunte ao livro → Catálogo.
    Só saem quando dá para chegar nelas: se o mestre ainda trancou a aba mãe, a irmã continua no menu.
    No menu da conta, "Abas do menu: Todas" volta o menu completo (vale só para quem escolheu). Nada foi apagado. */
 const IRMAS_JOG = [['tripulacao', 'navio', 'banco'], ['jornal', 'mural'], ['oraculo', 'catalogo']];

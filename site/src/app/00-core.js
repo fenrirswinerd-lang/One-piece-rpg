@@ -29,7 +29,7 @@ function estadoInicial() {
     tela: { cena: 'conves', mostrar: null },
     config: { som: true, tema: 'auto', autoSync: true, casa: [
       'Nível por marco: +1 nível por arco, mini-arco ou grande feito.',
-      'XP só de encontro improvisado: enche a Barra de Bônus. Barra cheia = +1 nível extra no próximo marco (no máximo 1 por arco).',
+      'XP só de encontro improvisado: enche o Bônus do arco. Barra cheia = +1 nível extra no próximo marco (no máximo 1 por arco).',
       'Kits de profissão: com 1 kit já dá para usar.',
       'Haki do Rei: só desperta por atitude.'] }
   };

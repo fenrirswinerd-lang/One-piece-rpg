@@ -353,7 +353,7 @@ function resumoFicha(sh) {
 }
 
 /* ───── NPC aliado e quem participa do encontro (Bloco 2) ─────
-   pc.aliado = alguém com ficha que não é jogador. Fica no Grupo, mas não entra na média de nível, no XP nem na Barra de Bônus.
+   pc.aliado = alguém com ficha que não é jogador. Fica no Grupo, mas não entra na média de nível, no XP nem no Bônus do arco.
    No Encontro, cada pessoa tem uma caixa "participa": se o mestre marca, ela entra naquela conta. */
 function pcsMesa(s) { return s.party.filter(p => p.sheet && !p.aliado && !p.pdm); }
 function participaEnc(s, p) { if (!naMesa(p)) return false; const v = ((s.encontro || {}).participa || {})[p.id]; return v !== undefined ? !!v : !p.aliado && !p.pdm; }

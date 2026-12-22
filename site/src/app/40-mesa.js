@@ -168,6 +168,7 @@ ACT['pc-longo'] = el => { const p = pcPorId(el.dataset.id); confirmar(`Descanso 
   let m = []; Store.set(s => { m = descansoLongo(s.party.find(x => x.id === p.id)); }, `${nomePC(p)} fez descanso longo`); Som.tocar('cura'); toast(`<b>${esc(nomePC(p))}</b>: ${m.map(esc).join(' · ')}`, { tempo: 5000 }); }); };
 ACT['grupo-longo'] = () => confirmar('Descanso longo para o grupo todo? (8 horas: PV cheios, PP, metade dos Dados de Vida, −1 de exaustão.) Quem está com 0 PV não descansa.', () => {
   const res = []; Store.set(s => { s.party.filter(p => p.sheet && naMesa(p)).forEach(p => res.push(`${esc(nomePC(p))}: ${descansoLongo(p).map(esc).join(', ')}`)); }, 'Descanso longo do grupo');
+  cpDescanso();   // o capitão recupera o Peso do Mundo e a Ordem do Capitão fica um descanso mais perto (LJ p. 298)
   Som.tocar('cura'); toast(res.join('<br>'), { tempo: 7000 }); });
 ACT['pc-curto'] = el => {
   const p = pcPorId(el.dataset.id), dv = p.sheet.dadosVida || [];
@@ -224,7 +225,7 @@ ACT['pc-editar'] = el => {
       ${IN_CLAUDE ? '<p class="nota" id="pe-aviso">Aqui dentro do Claude o Google é bloqueado: use o arquivo .xlsx. No arquivo baixado (fora do Claude), o link funciona.</p>' : '<p class="nota">O link só funciona se a ficha estiver como “Qualquer pessoa com o link: leitor”.</p>'}
       <p class="nota">Arquivo: na ficha, Arquivo › Fazer download › Microsoft Excel (.xlsx).</p>
       <p id="pe-status" class="nota" aria-live="polite">${p.lidoEm ? `Última leitura: ${hora(p.lidoEm)} (${p.origem}).` : ''}</p></fieldset>
-    ${pdm ? '<p class="nota">Ficha do mestre: no Grupo ou como vilão você escolhe na aba <b>Fichas do mestre</b>. A ficha pode ser a mesma do jogador (2.0), pelo link ou .xlsx.</p>' : `<label class="check" for="pe-aliado"><input id="pe-aliado" type="checkbox" ${p.aliado ? 'checked' : ''}> <b>NPC aliado</b> <small>(fica no Grupo, mas não conta na média de nível, no XP nem na Barra de Bônus. Para personagens seus, use a aba Fichas do mestre.)</small></label>`}
+    ${pdm ? '<p class="nota">Ficha do mestre: no Grupo ou como vilão você escolhe na aba <b>Fichas do mestre</b>. A ficha pode ser a mesma do jogador (2.0), pelo link ou .xlsx.</p>' : `<label class="check" for="pe-aliado"><input id="pe-aliado" type="checkbox" ${p.aliado ? 'checked' : ''}> <b>NPC aliado</b> <small>(fica no Grupo, mas não conta na média de nível, no XP nem no Bônus do arco. Para personagens seus, use a aba Fichas do mestre.)</small></label>`}
     <fieldset class="caixa"><legend>Retrato</legend>
       <div class="ret-up">${retratoPropioHTML(p)}<div><div class="linha-bts"><button class="bt bom fino" data-act="pe-ret-up" data-id="${p.id}">${ic('mesa:imagem', 32)} ${retratoProprio(p) ? 'Trocar a imagem' : 'Enviar minha imagem'}</button>${retratoProprio(p) ? `<button class="bt fino" data-act="pe-ret-tirar" data-id="${p.id}">Tirar a imagem</button>` : ''}</div>
         <p class="nota">PNG, JPG ou WEBP. Fica guardada na mesa e aparece no Grupo, no combate e no cartaz. Ou escolha um dos retratos prontos abaixo.</p></div></div>

@@ -3,7 +3,7 @@
    Cada navio: nome · modelo do livro (LJ p. 320–321) · lado · comandante · um traço · missão. Os números saem do modelo.
    "Pôr na batalha" leva o navio para a Batalha naval com esses números (o "zoom"); lá, "Agir sozinho" faz o turno dele.
    Fica no Controle do mestre (Store.s.frota). Só os navios do lado do bando aparecem para os jogadores, em Tripulação (mesa/tripulacao.frota).
-   MISSÃO (regra da casa, não é do livro): um navio do bando sai por alguns dias e volta com Berries para o Banco do bando.
+   MISSÃO (regra da casa, não é do livro): um navio do bando sai por alguns dias e volta com Berries para o Cofre do bando.
    O mestre escolhe a rota (calma, arriscada, perigosa) e os dias. Na volta, um d20 diz se deu certo. O mestre pode trocar o valor antes de guardar. */
 const FR_RISCO = { calma: { n: 'Rota calma', mult: 1, ruim: 1, dano: 0.1 }, arriscada: { n: 'Rota arriscada', mult: 2, ruim: 5, dano: 0.25 }, perigosa: { n: 'Rota perigosa', mult: 4, ruim: 9, dano: 0.5 } };
 const FR_TAXA = { Pequeno: 30000, 'Médio': 60000, Grande: 120000, Enorme: 200000, Colossal: 300000, Bote: 15000, Caravela: 45000, Brigue: 90000, 'Galeão': 160000, 'Capitânia': 250000, 'Titã': 450000 };   // Berries por dia de missão, na rota calma
@@ -48,7 +48,7 @@ ACT['fr-guardar'] = el => { const f = frota().find(x => x.id === el.dataset.id),
 ACT['fr-missao'] = el => { const f = frota().find(x => x.id === el.dataset.id), c = f && frNums(f); if (!f || !c) return;
   if (frNaBatalha(f)) return toast('Este navio está na Batalha naval. Tire de lá antes de mandar em missão.', { tipo: 'ruim' });
   Modal.abrir(`<h2>${ic('navios:galeao', 32)} Mandar ${esc(f.nome)} em missão</h2>
-    <p class="nota">Regra da casa. O navio some por alguns dias do relógio da Mesa e volta com Berries para o Banco do bando. Na volta, um d20 diz se deu certo. A gente do navio da frota é dele: não sai do efetivo do navio principal, e quem rende é o tamanho do navio.</p>
+    <p class="nota">Regra da casa. O navio some por alguns dias do relógio da Mesa e volta com Berries para o Cofre do bando. Na volta, um d20 diz se deu certo. A gente do navio da frota é dele: não sai do efetivo do navio principal, e quem rende é o tamanho do navio.</p>
     <label class="campo-inline">O que vai fazer <input id="frm-oque" maxlength="60" placeholder="uma frase sua: comércio, escolta, recado..." style="width:min(100%,22em)"></label>
     <label class="campo-inline">Dias fora <input id="frm-dias" type="number" min="1" max="60" value="7" style="width:5em"></label>
     <table class="tab fr-rotas"><thead><tr><th></th><th>Rota</th><th>Rende por dia</th><th>Dá problema com</th><th>Se der problema</th></tr></thead><tbody>${Object.entries(FR_RISCO).map(([k, r], i) => `<tr><td><input type="radio" name="frm-risco" value="${k}" id="frm-${k}" ${i === 0 ? 'checked' : ''}></td><td><label for="frm-${k}"><b>${r.n}</b></label></td><td>${nvB(frGanho(c, k, 1))}</td><td>${r.ruim === 1 ? '1 no d20' : `1 a ${r.ruim} no d20`}</td><td>metade dos Berries e −${Math.round(r.dano * 100)}% do PV</td></tr>`).join('')}</tbody></table>
@@ -68,9 +68,9 @@ ACT['fr-missao-fim'] = el => { const f = frota().find(x => x.id === el.dataset.i
     <p><i>${frSorteia(FR_VOLTA[tipo])}</i> <small class="nota">(só uma faísca: conte do seu jeito)</small></p>
     ${dano ? `<p>O navio perde <b>${dano} PV</b>: fica com ${fica}/${c.pvMax}.${fica <= 0 ? ' <b class="ruim">Com PV 0 ele não navega mais: você decide o que foi feito dele.</b>' : ''}</p>` : ''}
     <label class="campo-inline">Berries que trouxe ฿ <input id="frm-v" type="number" min="0" value="${ganho}" style="width:10em"></label>
-    <div class="linha-bts"><button class="bt bom" data-act="fr-missao-ok">Guardar no Banco do bando</button><button class="bt fino" data-act="fr-missao-ok" data-sem="1">Encerrar sem guardar</button></div>`); };
+    <div class="linha-bts"><button class="bt bom" data-act="fr-missao-ok">Guardar no Cofre do bando</button><button class="bt fino" data-act="fr-missao-ok" data-sem="1">Encerrar sem guardar</button></div>`); };
 ACT['fr-missao-ok'] = el => { const R = FR.res; if (!R) return Modal.fechar(); const f = frota().find(x => x.id === R.id), c = f && frNums(f), v = el.dataset.sem ? 0 : Math.max(0, Math.round(num(($('#frm-v') || {}).value) || 0)); FR.res = null; Modal.fechar(); if (!f || !c) return;
-  if (v) { bancoMov(v, `Frota: ${f.nome} voltou da missão`, 'Frota'); toastBeli(v, `${f.nome} trouxe para o Banco do bando`); }
+  if (v) { bancoMov(v, `Frota: ${f.nome} voltou da missão`, 'Frota'); toastBeli(v, `${f.nome} trouxe para o Cofre do bando`); }
   frMuda(L => { const x = L.find(y => y.id === f.id); if (!x) return; if (R.dano) x.pv = Math.max(0, (x.pv ?? c.pvMax) - R.dano); x.viagem = null; x.missao = ''; }); };
 VIEWS.frota = {
   titulo: 'Frota', icone: 'navios:galeao', cena: 'cat_viagem', chaves: ['estado'],
@@ -83,7 +83,7 @@ VIEWS.frota = {
         <div class="linha-bts"><label class="campo-inline">Modelo <select id="fr-modelo">${Object.keys(NV.modelo).map(m => `<option>${m}</option>`).join('')}</select></label>
           <label class="campo-inline">Lado <select id="fr-lado">${FR_LADOS.map(([k, t]) => `<option value="${k}" ${k === 'inimigo' ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
           <button class="bt ouro" data-act="fr-add">+ Navio de figurante</button></div>
-        <p class="nota">O nome do navio e do comandante vêm sorteados só para você não parar a sessão. Troque à vontade. Navio <b>do bando</b> pode sair em missão e trazer Berries para o Banco do bando.</p></section>
+        <p class="nota">O nome do navio e do comandante vêm sorteados só para você não parar a sessão. Troque à vontade. Navio <b>do bando</b> pode sair em missão e trazer Berries para o Cofre do bando.</p></section>
       ${L.length ? `<ul class="fr-l">${L.map(f => { const c = frNums(f), nb = frNaBatalha(f), pv = f.pv ?? (c ? c.pvMax : 0), fora = frFora(f), voltou = fora && R.min >= fora.ate, falta = fora ? Math.max(0, Math.ceil((fora.ate - R.min) / 1440)) : 0;
         return `<li class="fr-it fr-${f.lado}"><button class="fr-rosto" data-act="fr-rosto" data-id="${f.id}" title="Trocar o rosto do comandante">${iconeHTML(f.rosto || 'retratos:capitao', 64)}</button>
           <div class="fr-c"><div class="fr-linha">${inp(f, 'nome', 'Nome do navio', 'flex:2 1 150px;font-weight:700')}
@@ -93,7 +93,7 @@ VIEWS.frota = {
             <p class="fr-nums">${c ? `CR <b>${c.cr}</b> · BR <b>${c.br}</b> · PV <input type="number" min="0" value="${pv}" data-chg="fr-campo" data-id="${f.id}" data-k="pv" style="width:5em" aria-label="PV">/${c.pvMax} · <b>${c.vel}</b> nós · ${c.m.armas.map(a => `${a.q}× ${esc(a.n)}`).join(', ')}` : ''}${nb ? ` · <b class="bom">na batalha: PV ${nb.pv}/${nb.pvMax}</b>` : ''}</p>
             ${fora ? `<p class="fr-fora ${voltou ? 'voltou' : ''}">${ic('mar:luneta', 32)} ${voltou ? `<b>Voltou da missão.</b> Veja como foi.` : `<b>${fora.rep ? 'Rota fixa' : 'Em missão'}</b> (${FR_RISCO[fora.risco].n.toLowerCase()}): ${fora.rep ? 'próxima volta' : 'volta'} no dia ${frDiaDe(fora.ate)}, ${falta > 1 ? `faltam ${falta} dias` : 'falta menos de 1 dia'}. Hoje é dia ${R.dia}.`}</p>` : ''}</div>
           <div class="fr-bts">${fora ? (voltou ? `<button class="bt bom fino" data-act="fr-missao-fim" data-id="${f.id}">Ver como foi</button>` : `<button class="bt fino" data-act="fr-missao-volta" data-id="${f.id}">Chamar de volta</button>`)
-              : `<button class="bt fino ${nb ? '' : 'ouro'}" data-act="fr-batalha" data-id="${f.id}">${nb ? 'Ver na batalha' : 'Pôr na batalha'}</button>${nb ? `<button class="bt fino" data-act="fr-guardar" data-id="${f.id}">Guardar o PV</button>` : f.lado === 'bando' ? `<button class="bt fino" data-act="fr-missao" data-id="${f.id}" title="O navio sai por uns dias e volta com Berries para o Banco do bando">Mandar em missão</button>` : ''}`}
+              : `<button class="bt fino ${nb ? '' : 'ouro'}" data-act="fr-batalha" data-id="${f.id}">${nb ? 'Ver na batalha' : 'Pôr na batalha'}</button>${nb ? `<button class="bt fino" data-act="fr-guardar" data-id="${f.id}">Guardar o PV</button>` : f.lado === 'bando' ? `<button class="bt fino" data-act="fr-missao" data-id="${f.id}" title="O navio sai por uns dias e volta com Berries para o Cofre do bando">Mandar em missão</button>` : ''}`}
             <button class="bt fino" data-act="fr-sortear" data-id="${f.id}" title="Sortear outro nome e comandante">Sortear</button><button class="bt-ic mini" data-act="fr-tirar" data-id="${f.id}" title="Tirar da frota">✕</button></div></li>`; }).join('')}</ul>` : '<p class="nota">Nenhum navio na frota ainda.</p>'}
     </div>`;
   }
