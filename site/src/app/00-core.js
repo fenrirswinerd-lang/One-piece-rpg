@@ -95,7 +95,7 @@ const Modal = {
     document.body.appendChild(w);
     w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-act="modal-fechar"]')) this.fechar(); });
     if (opts.onBind) opts.onBind(w.querySelector('.modal'));
-    const f = w.querySelector('[autofocus], input, button:not(.x)'); if (f) f.focus();
+    const f = w.querySelector('[autofocus], input, button:not(.x)'); if (f) f.focus({ preventScroll: true });   // sem isto, janela comprida abria rolada até o botão do fim
     return w.querySelector('.modal');
   },
   fechar() { const m = $('#modal'); if (m) m.remove(); },

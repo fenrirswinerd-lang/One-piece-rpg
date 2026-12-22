@@ -8,7 +8,7 @@ VIEWS.barra = {
   render() {
     const s = S(), pcs = pcsMesa(s), regs = s.xp.registros.filter(r => r.arco === s.xp.arco);
     return `<section class="barra-xp"><div class="bx-cab"><div><h1>${ic('poderes:subir_nivel', 64)}Barra de Bônus</h1>
-        <p class="nota">Regra da mesa: só encontro <b>não planejado</b> dá XP. Barra cheia = +1 nível extra no próximo marco (no máximo 1 por arco). O tamanho da barra é o XP que falta para o próximo nível na tabela do LJ (p. 13).</p></div>
+        <p class="nota">O tamanho da barra é o XP que falta para o próximo nível (LJ p. 13). Cheia, dá +1 nível no fim do arco.</p></div>
       <div class="form-grade"><label>Arco atual<input value="${esc(s.xp.arco)}" data-chg="bx-arco"></label>
         <label class="check"><input type="checkbox" data-chg="bx-metade" ${s.xp.metade ? 'checked' : ''}> Barra pela metade (se estiver lenta)</label></div></div>
       <div class="bx-pcs">${pcs.map(p => { const xp = xpNoArco(s, p.id), tam = tamBarra(s, p.sheet.nivel), cheia = xp >= tam;

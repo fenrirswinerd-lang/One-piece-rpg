@@ -6,26 +6,47 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 
 ## Versão 34 · A mesa ganhou voz
 
-> Agora a cena acontece na tela de todo mundo: tela tremendo, Haki do Rei, chuva no Quadro. E subir de nível ficou mais fácil: o site mostra o que você ganha, sem caçar no Docs.
+> Agora a cena acontece na tela de todo mundo, o jornal chega voando e dá para ver o bando inteiro no convés. E subir de nível ficou mais fácil: o site mostra o que você ganha, sem caçar no Docs.
+
+**👥 Tripulação**
+- [novo] **O bando no convés**: todos de pé no navio, cada um com a vida embaixo do nome. O capitão usa o chapéu. Quem caiu aparece cinza e enfaixado. O número da vida só você e o mestre veem.
+- [novo] **Para lembrar**: os feitos dos marujos aparecem um de cada vez.
+- [ajuste] A aba ficou mais limpa: quadro vazio some e as funções do navio ficam recolhidas.
 
 **🎭 Na tela de todos**
-- [novo] **Efeitos de cena**: a tela pode **tremer**, sentir a pressão do **Haki do Rei**, dar um **clarão**, mostrar uma **palavra gigante** (DON!, BOOM...) ou **escurecer**. Não curtiu? Desligue só no seu aparelho: Mesa › janela **Música** › ⚙ Ajustes deste aparelho › **Efeitos na tela**.
-- [novo] **Cenário no Quadro**: o Quadro da Mesa pode mostrar onde a cena está (no mar, no navio, em terra) com o tempo junto: chuva, tempestade, neve, neblina e a luz da hora do dia.
-- [novo] **Teste de Guerra**: em batalha grande, entre exércitos ou frotas, o resultado aparece numa faixa com o mar ou a muralha ao fundo: os dados de cada lado, o total e o resultado, de Grande Vitória a Grande Derrota. Regra do livro (LJ p. 301–305).
+- [novo] **Efeitos de cena**: a tela pode **tremer**, sentir o **Haki do Rei**, levar uma **rajada** de vento, dar um **clarão**, mostrar uma **palavra gigante** ou **escurecer**. Não curtiu? Desligue só no seu aparelho: Mesa › janela **Música** › ⚙ Ajustes deste aparelho › **Efeitos na tela**.
+- [novo] **O tempo passa**: quando as horas correm, o céu e o mar mudam na frente de vocês.
+- [novo] **Log Pose** travando num rumo e **Vivre Card** andando ou queimando.
+- [novo] **Foco**: o mestre pode apontar um ponto da imagem, e todo mundo olha para o mesmo lugar.
+- [novo] **Cenário no Quadro**, com chuva, neve, neblina e a luz da hora do dia.
+- [novo] **Teste de Guerra**: em batalha enorme, o resultado aparece numa faixa para todos (LJ p. 301–305).
 
-**🎲 Testes**
-- [novo] **O mestre pede, você rola**: quando o mestre pedir um teste (Percepção, Furtividade, uma Salvaguarda...), aparece um cartão com o bônus da sua ficha. Toque em **Rolar** ou digite o que tirou no dado físico em **Rolei na mão**.
-- [novo] **Teste em grupo**: se pelo menos metade do grupo passar, o grupo todo passa (LJ p. 261).
+**📰 Jornal**
+- [novo] A **News Coo** passa e o jornal cai na tela. A página se ajeita conforme a foto e o texto, como jornal de verdade. As edições antigas ficam guardadas.
+
+**🎲 Dados e testes**
+- [novo] **O mestre pede, você rola**: aparece um cartão com o bônus da sua ficha. Toque em **Rolar** ou digite o que tirou no dado físico.
+- [novo] **Teste em grupo**: se pelo menos metade passar, o grupo todo passa (LJ p. 261).
+- [novo] **Ataque e dano pela ficha**: em **Rolar pela ficha**, a sua arma e as suas Técnicas já vêm com o bônus.
+- [novo] **Os três modos ficaram diferentes de verdade.** Timão: a conta é sua. Log Pose: se uma condição mexe na rolagem, ele pergunta. Engrenagem: aplica sozinho e lembra condição, exaustão, peso e descanso. Troque no seu retrato, lá no topo.
+- [corrigido] Vantagem e desvantagem na mesma rolagem agora se anulam (LJ p. 258).
 
 **⭐ Subir de nível**
-- [novo] **O que o nível me dá**: quando você atualiza a ficha e o nível subiu, aparece um cartão. Ele mostra o que você ganha e o que pode escolher: o que o seu estilo dá, as **Técnicas** (com a do livro para ler ali mesmo), a **Akuma no Mi**, o Dado de Vida, os Pontos de Poder e de Treinamento. Cada item tem **Ler tudo**, com o texto do livro.
-- [novo] Na aba **Ficha** tem o botão para ver qualquer nível, o seu e os próximos. O site **não muda a sua ficha**: você decide e anota no Docs.
+- [novo] **Fim do arco**: todo mundo vê quem subiu e para que nível foi.
+- [novo] **O que o nível me dá**: o que o seu estilo dá, as **Técnicas**, a **Akuma no Mi**, o Dado de Vida, os Pontos de Poder e de Treinamento. Cada item tem **Ler tudo**, com o texto do livro.
+- [novo] **O que falta anotar**: uma listinha diz em que aba e em que célula da planilha mexer. O que você já fez ganha ✓.
+- [novo] **A planilha do lado**: abra a sua ficha do Google dentro do site, sem trocar de janela.
+- [novo] **O PDF da sua fruta**: envie uma vez, e a Técnica de cada nível aparece na hora certa. Só você e o mestre leem.
+- [novo] Depois de Atualizar ficha, o site mostra **o que mudou** desde a última leitura. Ele **não mexe na sua ficha**.
 
 **👀 Voltou para a aba?**
-- [novo] Se você sair da aba do site e voltar depois de um tempo, aparece um resumo do que rolou: efeitos, rolagens e quanto tempo passou no relógio da mesa.
+- [novo] Se você sair e voltar depois de um tempo, aparece um resumo do que rolou.
 
 **🛠️ Ajustes**
-- [ajuste] Cenários novos em pixel art.
+- [corrigido] Números dos botões mais fáceis de ler: o 7 parecia 1 e o 5 parecia S.
+- [corrigido] Os Gastos e ganhos mostram o valor das compras na loja.
+- [ajuste] Na loja, os modos Timão e Log Pose confirmam antes de gastar.
+- [ajuste] O menu cabe inteiro na tela do notebook.
 
 ---
 

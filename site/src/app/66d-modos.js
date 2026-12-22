@@ -54,4 +54,4 @@ function avisosModoHTML(semCond) {
   const l = avisosDoModo().filter(x => !semCond || !x.cond).slice(0, 5); if (!l.length) return '';
   return `<ul class="md-av" aria-label="Avisos do seu modo">${l.map(x => `<li class="${x.c || ''}" ${x.n ? `role="button" tabindex="0" data-act="cond-info" data-n="${esc(x.n)}"` : ''}>${ic(x.i, 32)}<span><b>${esc(x.t)}</b> ${esc(x.d)}</span></li>`).join('')}</ul>`;
 }
-if (window.__expor) Object.assign(window, { juntaModo, ajusteRolagem, avisosDoModo, danoExpr, eu, meuVivo });
+if (window.__expor) Object.assign(window, { juntaModo, ajusteRolagem, avisosDoModo, danoExpr, eu, meuVivo, Sessao, ESTILOS });

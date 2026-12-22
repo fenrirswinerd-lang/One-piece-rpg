@@ -132,8 +132,16 @@ function montarNav() {
     return `<div class="nav-g ${fechado ? 'fechado' : ''}">${g ? `<button class="nav-t" data-act="nav-grupo" data-g="${esc(g)}" aria-expanded="${!fechado}" title="${lado ? 'Recolher ou abrir este grupo' : ''}">${g}${lado ? `<i class="nav-seta">${fechado ? '▸' : '▾'}</i>` : ''}</button>` : ''}${links}</div>`;
   }).join('');
   $$('#nav [data-rota]').forEach(a => a.setAttribute('aria-current', a.dataset.rota === App.rota ? 'page' : 'false'));
+  navCaber();
   if (typeof medirTopo === 'function') requestAnimationFrame(medirTopo);
 }
+/* menu de cima: quando as abas não cabem, aperta aos poucos (espaço, depois letra) antes de deixar rolar */
+function navCaber() {
+  const n = $('#nav'); if (!n) return; n.classList.remove('ap1', 'ap2', 'ap3'); if (PrefNav.lado() || innerWidth < 1000) return;
+  for (const c of ['ap1', 'ap2', 'ap3']) { if (n.scrollWidth <= n.clientWidth + 1) return; n.classList.add(c); }
+}
+window.addEventListener('resize', () => { clearTimeout(navCaber.t); navCaber.t = setTimeout(navCaber, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => navCaber());
 ACT['nav-grupo'] = el => {
   if (!PrefNav.lado()) return;
   const f = PrefNav.fechados(), g = el.dataset.g;
@@ -190,7 +198,7 @@ ACT['eu-menu'] = () => {
   const j = eu();
   Modal.abrir(`<h2>${esc(Eu.nome)}</h2><p class="nota">${esc(Eu.email)} · entrou como <b>${souMestre() ? 'mestre' : 'jogador'}</b>${TESTE ? ' · modo de teste' : ''}</p>
     ${!souMestre() ? `<h3>Seu estilo de jogo</h3><div class="estilos mini">${Object.entries(ESTILOS).map(([k, e]) => `<button class="estilo-c ${(j.estilo || Eu.estilo) === k ? 'on' : ''}" data-act="eu-estilo" data-e="${k}">${ic(e.icone, 64)}<b>${e.nome}</b><small>${e.sub}</small></button>`).join('')}</div>
-      <p class="nota" id="estilo-expl">${ESTILOS[j.estilo || Eu.estilo].muda.join(' ')}</p>` : ''}
+      <p class="nota" id="estilo-expl">${ESTILOS[j.estilo || Eu.estilo].muda.join(' ')}</p><div class="est-lado"><p class="pm-sub">A mesma rolagem nos três: Percepção +4, envenenado</p>${Object.values(ESTILOS).map(e => `<p>${ic(e.icone, 32)}<span><b>${e.nome}</b> ${e.ex}</span></p>`).join('')}</div>` : ''}
     <h3>Menu das categorias</h3><div class="pref-nav linha-bts">
       <button class="bt fino ${PrefNav.lado() ? '' : 'on'}" data-act="nav-lado" data-v="0">Em cima</button>
       <button class="bt fino ${PrefNav.lado() ? 'on' : ''}" data-act="nav-lado" data-v="1">Do lado</button></div>

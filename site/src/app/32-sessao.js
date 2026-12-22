@@ -2,11 +2,14 @@
 const Eu = { uid: null, email: '', nome: '', foto: '', mestre: false, papel: null, membro: false, estilo: 'logpose' };
 const ESTILOS = {
   timao: { nome: 'Timão', sub: 'manual', icone: 'modos:timao',
-    muda: ['Você rola e soma os modificadores. A ficha fica só de consulta.', 'Sem avisos automáticos, a não ser o que é muito complicado (0 PV, morte, Sobrecarga).', 'Inventário e diário livres, do seu jeito.'] },
+    muda: ['Você rola e soma os modificadores. A ficha fica só de consulta.', 'Sem avisos automáticos, a não ser o que é muito complicado (0 PV, morte, Sobrecarga).', 'Inventário e diário livres, do seu jeito.'],
+    ex: 'Você joga o d20, soma +4 e lembra sozinho da desvantagem.' },
   logpose: { nome: 'Log Pose', sub: 'padrão', icone: 'modos:logpose',
-    muda: ['Botões de ataque e teste já com o bônus da ficha. Se uma condição mexe na rolagem, ele pergunta antes.', 'Avisos só do importante: PV baixo, sem PP, peso demais.', 'Usar técnica e gastar Beli pedem sua confirmação.'] },
+    muda: ['Botões de ataque e teste já com o bônus da ficha. Se uma condição mexe na rolagem, ele pergunta antes.', 'Avisos só do importante: PV baixo, sem PP, peso demais.', 'Usar técnica e gastar Beli pedem sua confirmação.'],
+    ex: 'Você toca em Percepção +4. O site avisa que o veneno dá desvantagem e você decide.' },
   engrenagem: { nome: 'Engrenagem', sub: 'automático', icone: 'modos:engrenagem',
-    muda: ['Tudo do Log Pose, mais vantagem e desvantagem das condições aplicadas sozinhas.', 'Usar técnica desconta PP e comprar desconta Beli na hora.', 'Lembretes de condição, exaustão, peso e descanso aparecem sem você pedir.'] }
+    muda: ['Tudo do Log Pose, mais vantagem e desvantagem das condições aplicadas sozinhas.', 'Usar técnica desconta PP e comprar desconta Beli na hora.', 'Lembretes de condição, exaustão, peso e descanso aparecem sem você pedir.'],
+    ex: 'Você toca em Percepção +4. O site já rola com desvantagem.' }
 };
 const TESTE_PESSOAS = [
   { uid: 'mestre-teste', email: MESTRE_EMAIL, nome: 'Mestre (Fenrir)' },
@@ -73,9 +76,9 @@ const Sessao = {
       ${!Eu.membro ? `<p class="fora-aviso">${ic('mesa:cadeado', 32)}<span>Peça ao mestre para liberar este e-mail: <b class="copiar" data-act="s-copiar" data-t="${esc(Eu.email)}">${esc(Eu.email)}</b>. Depois toque em <button class="link" data-act="s-recarregar">tentar de novo</button>.</span></p>` : ''}
       <p class="fora-rodape">Entrou como ${esc(Eu.email)} · <button class="link" data-act="s-sair">trocar de conta</button></p>`);
     if (qual === 'estilo') r.innerHTML = caixa(`${marca}
-      <h2 class="fora-tit">Escolha seu estilo de jogo</h2><p class="fora-txt">Dá para trocar depois, na sua aba.</p>
+      <h2 class="fora-tit">Escolha seu estilo de jogo</h2><p class="fora-txt">Dá para trocar quando quiser: toque no seu retrato, lá no topo.</p>
       <div class="estilos">${Object.entries(ESTILOS).map(([k, e]) => `<button class="estilo-c ${k === 'logpose' ? 'on' : ''}" data-act="s-estilo" data-e="${k}">
-        ${ic(e.icone, 96)}<b>${e.nome}</b><small>${e.sub}</small><ul>${e.muda.map(m => `<li>${m}</li>`).join('')}</ul></button>`).join('')}</div>`);
+        ${ic(e.icone, 96)}<b>${e.nome}</b><small>${e.sub}</small><ul>${e.muda.map(m => `<li>${m}</li>`).join('')}</ul><p class="est-ex"><b>Rolar Percepção envenenado:</b> ${e.ex}</p></button>`).join('')}</div>`);
   }
 };
 
