@@ -18,11 +18,11 @@ function nvPorte(t) { return NV_PORTE[t] ?? 0; }
   NV.tam['Titã'].mast = [3, 4];
   const M_ = NV.modelo, novos = {
     Bote: { p: 5e6, mad: 'Cedro', mastros: ['simples'], leme: 'tora', ancora: 'normal', armas: [] },
-    Caravela: { p: 20e6, mad: 'Carvalho', mastros: ['composto', 'simples'], leme: 'tora', ancora: 'normal', armas: [['Canhão Comum', 2]] },
-    Brigue: { p: 65e6, mad: 'Carvalho', fort: 'aco', mastros: ['multiplo', 'composto'], leme: 'circular', ancora: 'normal', armas: [['Canhão Comum', 4]] },
+    Caravela: { p: 25e6, mad: 'Carvalho', mastros: ['composto', 'simples'], leme: 'tora', ancora: 'normal', armas: [['Canhão Comum', 2]] },
+    Brigue: { p: 45e6, mad: 'Carvalho', mastros: ['multiplo', 'composto'], leme: 'circular', ancora: 'normal', armas: [['Canhão Comum', 4]] },
     Galeão: { p: 125e6, mad: 'Cerejeira', mastros: ['multiplo', 'multiplo', 'composto'], leme: 'circular', ancora: 'robusta', armas: [['Canhão Aprimorado', 6]] },
     Capitânia: { p: 175e6, mad: 'Cerejeira', mastros: ['multiplo', 'multiplo', 'multiplo'], leme: 'circular', ancora: 'robusta', motor: 'vapor', armas: [['Canhão Aprimorado', 10]] },
-    Titã: { p: 300e6, mad: 'Cerejeira', fort: 'aco', mastros: ['multiplo', 'multiplo', 'multiplo', 'multiplo'], leme: 'circular', ancora: 'robusta', motor: 'combustao', armas: [['Canhão Aprimorado', 18]] } };
+    Titã: { p: 280e6, mad: 'Cerejeira', fort: 'aco', mastros: ['multiplo', 'multiplo', 'multiplo', 'multiplo'], leme: 'circular', ancora: 'robusta', motor: 'combustao', armas: [['Canhão Aprimorado', 18]] } };
   const velho = { ...M_ }; Object.keys(M_).forEach(k => delete M_[k]);
   NV_TAMS.forEach(t => { M_[t] = velho[t] || { ...novos[t], mesa: true }; }); Object.keys(velho).forEach(k => { if (!M_[k]) M_[k] = velho[k]; });
   const T = { ...TAM_NAVIO }; Object.keys(TAM_NAVIO).forEach(k => delete TAM_NAVIO[k]);
@@ -47,8 +47,8 @@ function nvAmpliar(n, T) {
 /* a tabela que responde "quanta gente precisa para navegar?" */
 function nvTabelaTam(n) {
   return `<details class="est-g nv-cmp" data-est-det="tam" ${NVUI.det.tam ? 'open' : ''}><summary>Comparar tamanhos <small>quanta gente cada navio pede</small></summary>
-    <div class="nv-cmp-r"><table class="tab"><thead><tr><th>Tamanho</th><th>Para navegar</th><th>Bem tocado</th><th>Cabem</th><th>PV</th><th>Canhões</th><th>Cômodos</th><th>Pronto por</th></tr></thead><tbody>
-    ${NV_TAMS.map(t => { const T = NV.tam[t], m = NV.modelo[t], g = nvGente(t, m.armas.reduce((a, [, q]) => a + q, 0)); return `<tr class="${t === n.tamanho ? 'on' : ''}"><td><b>${t}</b>${NV_MESA.includes(t) ? '<small>da mesa</small>' : ''}${t === n.tamanho ? '<small class="aqui">o de vocês</small>' : ''}</td><td><b>${g.nav[0]}</b> <small>sem aperto: ${g.nav[1]}</small></td><td>${g.nec}</td><td>${g.cabe}</td><td>${T.pv}</td><td>até ${T.can}</td><td>${T.com}</td><td>${nvB(m.p)}</td></tr>`; }).join('')}</tbody></table></div>
-    <p class="nota"><b>Para navegar</b>: só o leme e as velas. Com o mínimo o navio anda, mas sem manobra e com desvantagem. <b>Bem tocado</b>: leme, limpeza, vigia, cozinha e gente para os canhões do modelo pronto. O protagonista conta. Os tamanhos “da mesa” ficam no meio dos dois vizinhos do livro (LJ p. 300 e 320).</p></details>`;
+    <div class="nv-cmp-r"><table class="tab"><thead><tr><th>Tamanho</th><th>Para navegar</th><th>Bem tocado</th><th>Cabem</th><th>PV</th><th>Canhões</th><th>Cômodos</th><th>Navio pronto</th><th>Peça por peça</th></tr></thead><tbody>
+    ${NV_TAMS.map(t => { const T = NV.tam[t], m = NV.modelo[t], g = nvGente(t, m.armas.reduce((a, [, q]) => a + q, 0)); return `<tr class="${t === n.tamanho ? 'on' : ''}"><td><b>${t}</b>${NV_MESA.includes(t) ? '<small>da mesa</small>' : ''}${t === n.tamanho ? '<small class="aqui">o de vocês</small>' : ''}</td><td><b>${g.nav[0]}</b> <small>sem aperto: ${g.nav[1]}</small></td><td>${g.nec}</td><td>${g.cabe}</td><td>${T.pv}</td><td>até ${T.can}</td><td>${T.com}</td><td><b>${nvB(m.p)}</b></td><td>${nvB(Math.round(nvCalc(nvDeModelo(t)).valor / 1e4) * 1e4)}</td></tr>`; }).join('')}</tbody></table></div>
+    <p class="nota"><b>Para navegar</b>: só o leme e as velas. Com o mínimo o navio anda, mas sem manobra e com desvantagem. <b>Bem tocado</b>: leme, limpeza, vigia, cozinha e gente para os canhões do modelo pronto. O protagonista conta. <b>Navio pronto</b> é o preço do modelo fechado, como o livro cobra. <b>Peça por peça</b> é a soma do que vem nele. Os tamanhos “da mesa” ficam no meio dos dois vizinhos do livro (LJ p. 300, 309 e 320).</p></details>`;
 }
 if (window.__expor) Object.assign(window, { NV, NV_TAMS, NV_PORTE, TAM_NAVIO, nvGente, nvCalc, nvDeModelo, nvAmpliar, nvPorte, nvOfertas, nvGravar, nvAplica });

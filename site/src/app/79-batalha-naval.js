@@ -31,8 +31,8 @@ const BN_EVENTOS = [['Evento Inesperado', 'Um dos Encontros Marítimos (maremoto
   ['Visão Obstruída', 'Neblina densa ou chuva forte tapa a visão: do ambiente todo ou só de um lado.'],
   ['Perigo Constante', 'O campo de batalha fica ainda mais perigoso: uma nuvem carregada bombardeia todos com raios, ou um navio submerso espalha bombas ou ácido pelo mar.']];
 /* aparência (sprite) de cada navio: 0 inteiro, 1 danificado, 2 mastro destruído, 3 afundando; 'mercante' é o provisório do bando */
-const BN_SPR = { marinha: 'Marinha', pirata: 'Pirata', mercante: 'Mercante / genérico' };
-const bnSprDe = n => BN_SPR[n.sprite] ? n.sprite : n.lado === 'inimigo' ? 'pirata' : 'mercante';
+const BN_SPR = { marinha: 'Marinha', pirata: 'Pirata', mercante: 'Mercante / genérico', bando: 'Navio do bando' };
+const bnSprDe = n => n.bando && (!n.sprite || n.sprite === 'mercante') && plaDeck() !== 't_conves' ? 'bando' : BN_SPR[n.sprite] ? n.sprite : n.lado === 'inimigo' ? 'pirata' : 'mercante';
 const bnSprEstado = n => n.pv <= 0 ? 3 : !n.mastro ? 2 : n.pv <= n.pvMax * 0.5 ? 1 : 0;
 const bnImg = nome => { try { return img(nome) || ''; } catch (e) { return ''; } };
 const BN_EFX = { flash: 0, bala: 1, respingo: 2, explosao: 3, fogo: 4, arpao: 5, corrente: 6, esteira: 7 };   // quadros de efx_naval_N
@@ -224,7 +224,7 @@ function bnPainelNavio(b, n) {
 
     <details class="caixa" data-bn-det="ficha" ${BN.det.ficha ? 'open' : ''}><summary>Ficha do navio, armas e posição</summary>
       <div class="bn-ficha"><label>Lado <select data-chg="bn-campo" data-k="lado" data-t="texto">${[['bando', 'Bando'], ['inimigo', 'Inimigo'], ['neutro', 'Neutro']].map(([k, v]) => `<option value="${k}" ${n.lado === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-        <label>Aparência <select data-chg="bn-campo" data-k="sprite" data-t="texto">${Object.entries(BN_SPR).map(([k, v]) => `<option value="${k}" ${bnSprDe(n) === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label>Aparência <select data-chg="bn-campo" data-k="sprite" data-t="texto">${Object.entries(BN_SPR).filter(([k]) => k !== 'bando' || plaN().rev || bnSprDe(n) === 'bando').map(([k, v]) => `<option value="${k}" ${bnSprDe(n) === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
         ${[['cr', 'CR'], ['br', 'BR'], ['pvMax', 'PV máx.'], ['velMax', 'Vel. máx. (nós)'], ['vel', 'Vel. agora (nós)'], ['pre', 'Presença do capitão'], ['des', 'Destreza do atirador'], ['von', 'Vontade (salvaguarda)']]
           .map(([k, r]) => `<label>${r} <input type="number" value="${n[k]}" data-chg="bn-campo" data-k="${k}" style="width:5em"></label>`).join('')}
         <label>Protegendo <select data-chg="bn-campo" data-k="protege">${[0, 1, 2, 3].map(v => `<option ${v === (n.protege || 0) ? 'selected' : ''}>+${v}</option>`).join('')}</select></label></div>

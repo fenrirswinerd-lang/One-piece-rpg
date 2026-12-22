@@ -34,18 +34,19 @@ function tpLembrancaHTML() {
 }
 ACT['tp-lem'] = el => { VIEWS.tripulacao.lem = (VIEWS.tripulacao.lem || 0) + +el.dataset.d; const q = $('.tb-lem'); if (q) q.outerHTML = tpLembrancaHTML(); carregarArquivos($('#vista')); };
 VIEWS.tripulacao = {
-  titulo: 'Tripulação', icone: 'mesa:tripulacao', chaves: ['trip', 'jogadores', 'recompensas'],
+  titulo: 'Tripulação', icone: 'mesa:tripulacao', chaves: ['trip', 'jogadores', 'recompensas', 'estado', 'navio'],
   /* a vida muda o tempo todo: só o convés redesenha. O resto da aba só quando entra gente, muda profissão ou o texto */
   chave() { const c = capitaoOficial(); return JSON.stringify([tpGente().map(j => [j.uid, nomeJ(j), (fichaDe(j) || {}).profissao, (M.recompensas || {})[j.uid]]), c && [c.tipo, c.nome, c.uid]]); },
   ao(ch) {
+    if (ch === 'estado') { const d = plaDeck(); if (d === this.deck0) return false; }
     if (ch === 'jogadores') { const g = $('.tb-gente'); if (g && this.k0 === this.chave()) { const h = tpGenteHTML(); if (h !== this.h0) { this.h0 = h; g.innerHTML = h; carregarArquivos(g); } return false; } }
     const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && $('#vista').contains(a)) { this.pendente = true; return false; }
   },
-  fora() { return this.ao('jogadores'); },
+  fora() { if (this.deck0 !== plaDeck()) return; return this.ao('jogadores'); },
   render() {
-    Roda.css(); this.k0 = this.chave(); this.h0 = tpGenteHTML();
+    Roda.css(); this.deck0 = plaDeck(); this.k0 = this.chave(); this.h0 = tpGenteHTML();
     const t = M.trip || {}, tot = recompensaTotal(), m = souMestre(), js = tpGente(), cap = capitaoOficial(), sel = (k, v) => ((t.capitao || {}).tipo === k && (k === 'npc' || t.capitao.uid === v) ? 'selected' : '');
-    const cena = `<section class="tb-cena" style="--fundo:url('${img('t_conves')}')"><header class="tb-topo"><span class="tb-jolly">${t.jolly ? iconeHTML(t.jolly, 96) : anim('bandeira', 1.4)}</span>
+    const cena = `<section class="tb-cena ${plaDeck() === 't_conves' ? '' : 'nosso'}" style="--fundo:url('${img(plaDeck())}')"><header class="tb-topo"><span class="tb-jolly">${t.jolly ? iconeHTML(t.jolly, 96) : anim('bandeira', 1.4)}</span>
         <div class="tb-nome"><h1>${esc(t.nome || 'Bando ainda sem nome')}</h1></div>
         <div class="tb-rec"><small>Recompensa<br>total</small><b>฿ ${fmt(tot)}</b></div></header><ul class="tb-gente">${this.h0}</ul></section>`;
     const txts = TP_TXT.filter(([k]) => m || String(t[k] || '').trim()), resumo = String(t.resumo || '').trim();

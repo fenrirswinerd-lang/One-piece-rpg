@@ -187,7 +187,7 @@ async function nvFechar(o, modo, quem, semCobrar) {
   if (cobra) await bancoMov(-valor, `Navio: ${o.n}${modo === 'c' ? ' (construção)' : ''}`, quem);
   const por = quem ? ` (pedido de ${quem})` : '';
   if (modo === 'c' && tempo > 0) { const fim = Relogio.agora().min + tempo;
-    await nvGravar(n => { n.obras = [...(n.obras || []), { id: novoId(), nome: o.n, ac: o.ac, fim, custo: cobra ? valor : 0, eng: !!o.eng, cd: o.cd || 0 }]; }, `começou a obra: ${o.n}, pronta em ${nvTempo(tempo)}${por}`);
+    await nvGravar(n => { n.obras = [...(n.obras || []), { id: novoId(), nome: o.n, ac: o.ac, ini: Relogio.agora().min, fim, custo: cobra ? valor : 0, eng: !!o.eng, cd: o.cd || 0 }]; }, `começou a obra: ${o.n}, pronta em ${nvTempo(tempo)}${por}`);
     toast(`Obra começada: <b>${esc(o.n)}</b>. Fica pronta em ${nvTempo(tempo)}.`, { tipo: 'bom', tempo: 5000 });
   } else { await nvGravar(n => nvAplica(n, o.ac), `${o.troca ? 'trocou de navio' : 'instalou'}: ${o.n}${cobra ? ` por ${nvB(valor)}` : ''}${por}`); toast(`<b>${esc(o.n)}</b> ${o.troca ? 'é o navio do bando agora' : 'instalado'}.`, { tipo: 'bom' }); Som.tocar('moeda'); }
   return true;
@@ -246,7 +246,7 @@ ACT['est-conserto'] = el => { if (!souMestre()) return; const n = navio(), k = n
   if (nvCobrar() && bancoSaldo() < custo) return toast(`O banco tem ${nvB(bancoSaldo())}. Faltam ${nvB(custo - bancoSaldo())} para o conserto.`, { tipo: 'ruim', tempo: 6000 });
   confirmar(`Consertar ${k.falta} PV ${carp ? 'com o Carpinteiro do bando' : 'num estaleiro contratado'}: <b>${nvB(custo)}</b>, pronto em <b>${dias} dia${dias > 1 ? 's' : ''}</b>${carp ? ` (rolei ${k.carp.dado})` : ''}.${nvCobrar() ? ' Sai do banco.' : ''}`, async () => {
     if (nvCobrar()) await bancoMov(-custo, `Conserto do navio (${k.falta} PV)`);
-    nvGravar(v => { v.obras = [...(v.obras || []), { id: novoId(), nome: `Conserto de ${k.falta} PV`, ac: { t: 'conserto', v: k.falta }, fim: Relogio.agora().min + dias * 1440, custo: nvCobrar() ? custo : 0 }]; }, `mandou consertar ${k.falta} PV (${dias} dias)`); }, { ok: 'Consertar' }); };
+    nvGravar(v => { v.obras = [...(v.obras || []), { id: novoId(), nome: `Conserto de ${k.falta} PV`, ac: { t: 'conserto', v: k.falta }, ini: Relogio.agora().min, fim: Relogio.agora().min + dias * 1440, custo: nvCobrar() ? custo : 0 }]; }, `mandou consertar ${k.falta} PV (${dias} dias)`); }, { ok: 'Consertar' }); };
 /* Reparo Emergencial do Carpinteiro (LJ p. 140): PV paralelos que apanham primeiro e somem em 2d6 dias */
 const nvPar = n => n.par && n.par.v > 0 && Relogio.agora().dia <= n.par.ate ? n.par.v : 0;
 ACT['est-emergencia'] = () => { if (!souMestre()) return; const r = rolar('30d10'), dias = rolar('2d6').total, v = r.total + 50;
@@ -379,65 +379,5 @@ function nvPecasHTML(n, c, m) {
       <label class="check"><input type="checkbox" data-chg="est-flag" data-k="klab" ${P.klab ? 'checked' : ''}> O navio tem um Klabautermann (LJ p. 313)</label>
       <p class="nota">O "±" soma ou tira do número calculado (um presente, uma avaria, uma regra da casa). <button class="link" data-act="est-desligar">Voltar ao navio digitado à mão</button></p></details>` : ''}</section>`;
 }
-VIEWS.navio.chaves = ['navio', 'navioLog', 'trip', 'banco', 'jogadores', 'estado'];
-VIEWS.navio.render = function () {
-  const n = navio(), m = souMestre(), pode = podeMexerNavio(), st = estadoNavio(n.pv, n.pvMax), tam = TAM_NAVIO[n.tamanho] || TAM_NAVIO.Pequeno, c = nvCalc(n);
-  const velReal = st.vel == null ? 0 : Math.max(8, n.vel + st.vel), L = M.navioLog || [], jolly = (M.trip || {}).jolly, par = nvPar(n), R = Relogio.agora(), K = nvConserto(n), E = nvEfetivo();
-  const campo = (k, v, tipo = 'number', extra = '') => pode && !c ? `<input type="${tipo}" value="${esc(v)}" data-chg="nv-campo" data-k="${k}" ${extra}>` : `<b>${esc(v)}</b>`;
-  const desp = nvDespesa(n), atras = nvDespAtrasada(n), obras = n.obras || [];
-  const efeRuim = E ? E.L.filter(x => x.est !== 'ok') : [];
-  return `<div class="navio-v"><h1>${ic('mar:navio_pirata', 64)}Navio</h1>
-    ${m ? `<section class="painel-cat nv-chave"><label class="ck"><input type="checkbox" data-chg="nv-editavel" ${n.editavel ? 'checked' : ''}> <b>Os jogadores podem mexer no navio</b></label>
-      <p class="nota">Desligado, eles só olham e pedem compras. Ligado, eles também mudam PV, nome e anotações, e tudo fica no histórico.</p></section>`
-      : `<p class="nota nv-aviso">${pode ? 'O mestre liberou: vocês podem atualizar o navio. Tudo fica registrado no histórico.' : 'Vocês podem pedir compras no Estaleiro. O resto só o mestre mexe.'}</p>`}
-    <section class="painel-cat nv-cab">
-      <div class="nv-img">${n.img ? iconeHTML(n.img, 160) : ic('mar:navio_pirata', 128)}${pode ? `<div class="linha-bts"><button class="bt fino" data-act="nv-img">Ícone</button><button class="bt fino" data-act="nv-img-up">Enviar arte</button></div>` : ''}</div>
-      <div class="nv-id">${pode ? `<input class="nv-nome" value="${esc(n.nome)}" data-chg="nv-campo" data-k="nome" data-t="texto" aria-label="Nome do navio">` : `<h2>${esc(n.nome)}</h2>`}
-        <p class="nv-tags"><span class="tag">${esc(n.tamanho)}</span><span class="tag">${esc(n.madeira)}</span><span class="tag ${st.cls}">${st.t}</span>${c && n.pecas.klab ? '<span class="tag bom">Klabautermann</span>' : ''}${jolly ? `<span class="nv-jolly">${iconeHTML(jolly, 32)}</span>` : ''}</p>
-        ${pode && !c ? `<div class="linha-bts"><label class="campo-inline">Tamanho <select data-chg="nv-tam">${nvTamOpts(n.tamanho)}</select></label>
-          <label class="campo-inline">Madeira <select data-chg="nv-mad">${Object.keys(MADEIRA).map(t => `<option ${t === n.madeira ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
-          <p class="nota">Trocar o tamanho preenche PV, velocidade e canhões pela tabela do livro (LJ p. 320). Trocar a madeira preenche CR e BR (LJ p. 316). Depois dá para ajustar à mão.</p>` : ''}
-        ${!c && m ? `<div class="est-convite"><b>Estaleiro:</b> monte o navio por peças (mastros, leme, motor, canhões, cômodos) e o site calcula CR, PV e velocidade sozinho. <button class="bt ouro" data-act="est-ligar">Montar por peças</button></div>` : ''}
-      </div></section>
-    <section class="painel-cat nv-vida"><div class="vt"><b><i class="at-ic pv"></i>PV</b>${blocos(n.pv, n.pvMax, 'pv', pode ? { act: 'nv-pv-set', variante: 'navio' } : { variante: 'navio' })}<span>${n.pv}/${n.pvMax}</span>
-      ${pode ? `<input id="nv-val" type="number" inputmode="numeric" placeholder="0" aria-label="Valor" style="width:5em"><button class="bt ruim fino" data-act="nv-dano">Dano</button><button class="bt bom fino" data-act="nv-conserto">Conserto</button>` : ''}</div>
-      ${par ? `<p class="nv-par">${ic('status:defesa', 32)} <b>${par} PV paralelos</b> do Reparo Emergencial: apanham primeiro e somem no dia ${n.par.ate} (hoje é dia ${R.dia}).${m ? ' <button class="link" data-act="est-par-fim">tirar</button>' : ''}</p>` : ''}
-      <p class="nota">${st.nota}${st.vel ? ` Velocidade ${st.vel} nós.` : ''} ${pode ? `O dano já desconta o BR (${n.br}).` : ''}</p>
-      ${K ? `<div class="nv-cons"><b>Consertar ${K.falta} PV:</b> ${K.irrep ? 'o casco está <b>irreparável</b> (5% ou menos de PV).' : `com o Carpinteiro do bando <b>${nvB(K.carp.custo)}</b> e ${K.carp.dado} dias (LJ p. 140) · em estaleiro contratado até <b>${nvB(K.fora.custo)}</b> (${K.fora.pct}% do valor) e ${K.fora.dias} dias (LJ p. 317).`}
-        ${m && !K.irrep ? `<span class="linha-bts"><button class="bt fino" data-act="est-conserto" data-q="carp">Carpinteiro conserta</button><button class="bt fino" data-act="est-conserto" data-q="fora">Contratar estaleiro</button></span>` : ''}</div>` : ''}
-      ${m ? `<p class="linha-bts"><button class="bt fino" data-act="est-emergencia" title="Carpinteiro, no meio da batalha: 30d10 + 50 PV paralelos">Reparo Emergencial</button></p>` : ''}</section>
-    <ul class="nums nv-nums">
-      <li>${ic('status:defesa', 32)}<span>CR</span>${campo('cr', n.cr, 'number', 'style="width:4em"')}</li>
-      <li><i class="at-ic defesa" style="width:32px;height:32px"></i><span>BR (madeira)</span>${campo('br', n.br, 'number', 'style="width:4em"')}</li>
-      <li>${ic('mar:luneta', 32)}<span>Velocidade</span>${pode && !c ? campo('vel', n.vel, 'number', 'style="width:4em"') : `<b>${velReal} nós</b>`}${st.vel && (c || pode) ? `<small>${c ? `inteiro: ${n.vel} nós` : `agora ${velReal} nós`}</small>` : ''}</li>
-      ${c ? `<li>${ic('navios:canhao', 32)}<span>Canhões</span><b>${c.can} de ${c.canMax}</b></li><li>${ic('itens:mochila', 32)}<span>Cômodos</span><b>${c.com} de ${c.comMax}</b></li>
-        <li>${ic('mesa:tripulacao', 32)}<span>Cabem a bordo</span><b>${c.trip}</b></li>` : `<li>${ic('mesa:tripulacao', 32)}<span>Tripulação mínima</span><small>${tam.trip}</small></li>`}
-    </ul>
-    ${c && c.av.length ? `<ul class="est-avisos">${c.av.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
-    ${efeRuim.length ? `<p class="est-efe"><b>Tripulação:</b> ${efeRuim.map(x => `${x.n} ${x.est === 'sem' ? 'abaixo do mínimo' : 'só no mínimo'} (${x.tem} de ${x.nec})`).join(' · ')}. <button class="link" data-rota="tripulacao">Ver em Tripulação</button></p>` : ''}
-    ${c && desp ? `<section class="painel-cat est-desp ${atras ? 'atras' : ''}"><h2>${ic('itensop:beli_moedas', 32)} Despesas dos cômodos</h2>
-      <p><b>${nvB(desp)} por semana.</b> ${atras ? `<b class="ruim">Atrasado desde o dia ${n.desp.ate}: os cômodos não dão benefício até pagar (LJ p. 312).</b>` : n.desp && n.desp.ate ? `Pago até o dia ${n.desp.ate} (hoje é dia ${R.dia}).` : ''}
-      ${m ? `<button class="bt fino ${atras ? 'ouro' : ''}" data-act="est-semana">Pagar a semana</button>` : ''}</p></section>` : ''}
-    ${obras.length ? `<section class="painel-cat"><h2>${ic('status:turno', 32)} Obras em andamento</h2><ul class="nv-l est-obras">${obras.map(o => { const falta = o.fim - R.min;
-      return `<li class="${falta <= 0 ? 'pronta' : ''}"><b>${esc(o.nome)}</b><small>${falta <= 0 ? 'pronta para instalar' : `faltam ${nvTempo(falta)} (dia ${Math.floor(o.fim / 1440) + 1})`}${o.cd ? ` · teste CD ${o.cd}` : ''}${o.ac && o.ac.t !== 'conserto' ? ` · ${o.eng ? 'Engenheiro' : 'Carpinteiro'}` : ''}</small>
-        ${m ? `<span class="nv-bts"><button class="bt fino ${falta <= 0 ? 'ouro' : ''}" data-act="est-obra-fim" data-id="${o.id}">${falta <= 0 ? 'Instalar' : 'Terminar agora'}</button><button class="bt-ic mini" data-act="est-obra-cancelar" data-id="${o.id}" title="Cancelar a obra">✕</button></span>` : ''}</li>`; }).join('')}</ul>
-      <p class="nota">O tempo anda com o relógio da Mesa (hoje é dia ${R.dia}).</p></section>` : ''}
-    ${typeof bancoPedidosHTML === 'function' ? bancoPedidosHTML('navio') : ''}
-    ${c ? nvEstaleiroHTML(n, c, m) : `<section class="painel-cat est">${nvTabelaTam(n)}</section>`}
-    <div class="nv-grade">
-      ${c ? nvPecasHTML(n, c, m) : ''}
-      <section class="painel-cat"><h2>${ic('navios:canhao', 32)} Armas</h2>
-        ${n.armas.length ? `<ul class="nv-l">${n.armas.map((a, i) => `<li><b>${esc(a.n)}</b>${a.q > 1 ? ` <small>×${a.q}</small>` : ''}${(c ? m : pode) ? `<span class="nv-bts"><button class="bt-ic mini" data-act="nv-arma-q" data-i="${i}" data-d="-1">−</button>${c ? '' : `<button class="bt-ic mini" data-act="nv-arma-q" data-i="${i}" data-d="1">+</button>`}</span>` : ''}</li>`).join('')}</ul>` : '<p class="nota">Nenhuma arma ainda.</p>'}
-        ${pode && !c ? `<div class="linha-bts"><select id="nv-arma">${ARMAS_NAVIO.map(a => `<option>${a}</option>`).join('')}</select><button class="bt fino" data-act="nv-arma-add">+ Arma</button></div>` : ''}
-        <p class="nota"><small>${c ? 'Canhão novo: no Estaleiro, em Canhões. Estilhaços são improviso e não custam nada.' : `Tabela das armas no Escudo › Batalha naval (LJ p. 315–316). Pelo tamanho, cabem até ${(NV.tam[n.tamanho] || NV.tam.Pequeno).can} canhões.`}</small></p></section>
-      <section class="painel-cat"><h2>${ic('itens:mochila', 32)} Cômodos e melhorias</h2>
-        ${n.comodos.length ? `<ul class="nv-l">${n.comodos.map((cm, i) => { const K2 = nvComodo(cm.tipo); return `<li class="${K2 && atras ? 'sem-ben' : ''}"><b>${esc(cm.n)}</b><small>${K2 ? esc(atras ? 'sem benefício: despesa atrasada' : K2.ben) : esc(cm.nota || '')}</small>${(c ? m : pode) ? `<button class="bt-ic mini" data-act="nv-comodo-tirar" data-i="${i}" title="Tirar">✕</button>` : ''}</li>`; }).join('')}</ul>` : '<p class="nota">O navio vem com âncora e cômodos vazios (LJ p. 320).</p>'}
-        ${pode ? `<div class="linha-bts"><input id="nv-comodo" placeholder="${c ? 'Outra melhoria (figura de proa, aquário…)' : 'Ex.: cozinha equipada, enfermaria, figura de proa'}" maxlength="60"><input id="nv-comodo-nota" placeholder="Detalhe (opcional)" maxlength="80"><button class="bt fino" data-act="nv-comodo-add">+ Pôr</button></div>` : ''}</section>
-    </div>
-    <section class="painel-cat"><h2>${ic('tesouro:livro', 32)} Anotações do navio</h2>
-      ${pode ? `<textarea rows="3" data-chg="nv-campo" data-k="notas" data-t="texto" placeholder="História do navio, quem construiu, segredos do porão…">${esc(n.notas)}</textarea>` : `<p class="pre">${esc(n.notas || '—')}</p>`}</section>
-    <section class="painel-cat"><h2>${ic('modos:anotar', 32)} Histórico</h2>
-      ${L.length ? `<ol class="nv-hist">${L.slice(0, 20).map(x => `<li><b>${esc(x.quem || '')}</b> ${esc(x.txt)} <small>${hora(x.em)}</small></li>`).join('')}</ol>` : '<p class="nota">Nada mudou ainda.</p>'}</section>
-  </div>`;
-};
+/* a aba Navio inteira é desenhada em 71e-navio-abas.js */
 if (window.__expor) Object.assign(window, { NV, nvCalc, nvDeModelo, nvOfertas, navio, nvEfetivo, nomeJ, fichaDe, gravarNavio, nvProts });
