@@ -272,7 +272,8 @@ function nvEfetivo() {
   const n = navio(), e = (M.trip || {}).efe; if (!e) return null;
   const T = NV.efe[n.tamanho] || NV.efe.Pequeno, can = nvCanhoes(n), vigia = nvTem(n, 'vigia'), tot = nvN(e.tot), lot = (NV.tam[n.tamanho] || NV.tam.Pequeno).trip + (nvTem(n, 'cozinha') ? 5 : 0);
   const P = nvProts(), est = (tem, min, nec) => tem < min ? 'sem' : tem < nec ? 'min' : 'ok';
-  const cz = tot > 0 ? 1 + Math.max(0, Math.ceil((tot - 50) / 25)) : 0;
+  /* LJ p. 300: um cozinheiro (de profissão) alimenta 50; cada ajudante, mais 25. Dois cozinheiros de profissão alimentam 100 */
+  const chefs = P.filter(p => p.fun.includes('coz') && /cozinheir/i.test(p.prof)).length, cz1 = Math.max(1, chefs), cz = tot > 0 ? (tot <= 50 * cz1 ? Math.ceil(tot / 50) : cz1 + Math.ceil((tot - 50 * cz1) / 25)) : 0;
   const L = [
     { k: 'nav', n: 'Navegação', min: T.nav[0], nec: T.nav[1], sem: 'O navio não navega.', mn: 'Testes de navegação com desvantagem e o navio não faz manobras.' },
     { k: 'limp', n: 'Limpeza', min: T.limp[0], nec: T.limp[1], sem: 'A cada 4 dias, Salvaguarda de Constituição CD 18 ou fica Doente. Andar no navio custa o dobro.', mn: 'Andar no navio custa o dobro.' },
@@ -281,11 +282,15 @@ function nvEfetivo() {
     { k: 'polv', n: 'Rapazes da pólvora', min: 0, nec: can, sem: '', mn: 'Canhão sem rapaz da pólvora não atira 2 turnos seguidos.' },
     { k: 'coz', n: 'Cozinha (cozinheiros e ajudantes)', min: cz, nec: cz, sem: 'Parte da tripulação fica sem comer (1 cozinheiro alimenta 50; cada ajudante, mais 25).', mn: '' }
   ];
-  L.forEach(x => { x.prot = P.filter(p => p.fun.includes(x.k)); x.mar = nvN(e[x.k]); x.tem = x.mar + x.prot.length; x.est = est(x.tem, x.min, x.nec); x.folga = Math.max(0, x.tem - x.nec); x.soProt = x.prot.length >= x.min && x.min > 0; });
+  const resp = (M.trip || {}).resp || {};
+  L.forEach(x => { x.resp = String(resp[x.k] || '').trim(); x.prot = P.filter(p => p.fun.includes(x.k)); x.mar = nvN(e[x.k]); x.tem = x.mar + x.prot.length; x.est = est(x.tem, x.min, x.nec); x.folga = Math.max(0, x.tem - x.nec); x.soProt = x.prot.length >= x.min && x.min > 0; });
   const vagas = L.reduce((a, x) => a + x.min, 0), porProt = L.reduce((a, x) => a + Math.min(x.prot.length, x.min), 0), falta = L.reduce((a, x) => a + Math.max(0, x.min - x.tem), 0);
-  return { L, P, tot, lot, cheio: tot > lot, semCozinha: tot > 0 && !nvTem(n, 'cozinha') && !!n.pecas, vagas, porProt, falta, nMar: Math.max(0, tot - P.length) };
+  const c = L.find(x => x.k === 'coz'), coz1 = Math.min(c.tem, Math.max(1, chefs));
+  return { L, P, tot, lot, alimenta: c.tem ? 50 * coz1 + 25 * Math.max(0, c.tem - coz1) : 0, cheio: tot > lot, semCozinha: tot > 0 && !nvTem(n, 'cozinha') && !!n.pecas, vagas, porProt, falta, nMar: Math.max(0, tot - P.length) };
 }
 ACT['tp-efe'] = el => { if (!souMestre()) return; DB.gravar('mesa/tripulacao', { efe: { [el.dataset.k]: Math.max(0, Math.round(nvN(el.value))) } }); };
+/* só número numa função: quem responde por ela? (um nome para o mestre narrar) */
+ACT['tp-resp'] = el => { if (!souMestre()) return; const v = el.value.trim().slice(0, 40); DB.gravar('mesa/tripulacao', { resp: { [el.dataset.k]: v || APAGAR } }); };
 ACT['tp-efe-ligar'] = () => souMestre() && DB.gravar('mesa/tripulacao', { efe: { nav: 0, limp: 0, vig: 0, art: 0, polv: 0, coz: 0, tot: (M.jogadores || []).length } }).then(() => toast('Efetivo ligado. Os protagonistas já entram pela profissão; preencha os marujos de cada função.', { tipo: 'bom' }));
 ACT['tp-efe-fim'] = () => souMestre() && confirmar('Desligar o controle de efetivo?', () => DB.gravar('mesa/tripulacao', { efe: APAGAR }));
 ACT['tp-fun'] = el => { if (!souMestre()) return; const p = nvProts().find(x => x.uid === el.dataset.u); if (!p) return; const k = el.dataset.k; let L = p.fun.slice();
@@ -319,18 +324,23 @@ function nvEfetivoHTML() {
       <div class="efe-chips">${NV_FUN.map(([k, t]) => `<button class="chip ${p.fun.includes(k) ? 'on' : ''}" ${m ? `data-act="tp-fun" data-u="${p.uid}" data-k="${k}" aria-pressed="${p.fun.includes(k)}"` : 'disabled'}>${t.split(' ')[0]}</button>`).join('')}</div>
       <small class="efe-av ${aviso ? 'ruim' : ''}">${nf ? `${nf === 1 ? '1 função' : nf + ' funções'}${aviso ? ': ' + aviso : ': exerce a função e a profissão'}` : 'sem função fixa'}${m && p.manual ? ` · <button class="link" data-act="tp-fun-auto" data-u="${p.uid}">voltar à profissão</button>` : ''}</small></li>`; };
   const quem = x => { const ps = x.prot.map(p => `<span class="efe-prot" title="Protagonista">★ ${esc(p.nome)}</span>`).join(''), mm = m ? `<input type="number" min="0" value="${x.mar}" data-chg="tp-efe" data-k="${x.k}" style="width:4.2em" aria-label="Marujos em ${x.n}">` : `<b>${x.mar}</b>`;
-    return `${ps}<span class="efe-mar">${m ? '' : '+ '}${mm}${m ? '' : ' marujo' + (x.mar === 1 ? '' : 's')}</span>`; };
-  return `<section class="pap trip-efe"><h2>${ic('mesa:tripulacao', 32)} Funções e efetivo <small>navio ${esc(n.tamanho)} · LJ p. 300</small></h2>
+    const nomes = mjRostos().filter(r => r.of === x.k).concat(mjRostos().filter(r => r.of !== x.k)).map(r => r.nome), rs = x.prot.length || !x.mar ? '' : m ? `<label class="efe-resp">quem responde? <input data-chg="tp-resp" data-k="${x.k}" value="${esc(x.resp)}" maxlength="40" list="efe-nomes-${x.k}" placeholder="nome de um marujo"><datalist id="efe-nomes-${x.k}">${nomes.map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>` : x.resp ? `<span class="efe-resp">responde: <b>${esc(x.resp)}</b></span>` : '';
+    return `${ps}<span class="efe-mar">${m ? '' : '+ '}${mm}${m ? '' : ' marujo' + (x.mar === 1 ? '' : 's')}</span>${rs}`; };
+  /* equipe pronta e cômodo faltando são coisas diferentes: aparecem juntas (LJ p. 300 e 312) */
+  const cozinha = x => x.k !== 'coz' ? '' : `${E.tot && x.tem ? ` <small>Alimenta até ${E.alimenta} pessoas.</small>` : ''}${E.semCozinha ? `<br><b class="ruim">Falta o cômodo Cozinha no navio</b>: a equipe existe, mas não tem onde preparar a comida.${m ? ' <button class="link" data-rota="navio">ver no Estaleiro</button>' : ''}` : ''}`;
+  const guardado = lembrar('trip-efe'), aberto = guardado == null ? m && (E.falta > 0 || E.cheio) : guardado === '1';   // o jogador abre se quiser; para o mestre abre sozinho quando falta gente
+  return `<details class="pap trip-efe" data-tog="trip-efe" ${aberto ? 'open' : ''}><summary><h2>${ic('mesa:tripulacao', 32)} Funções e efetivo <small>${E.falta ? `falta${E.falta > 1 ? 'm' : ''} ${E.falta} vaga${E.falta > 1 ? 's' : ''} para o mínimo` : 'o mínimo do navio está coberto'}${E.semCozinha ? ' · sem Cozinha' : ''}</small></h2></summary>
+    <p class="nota">Navio ${esc(n.tamanho)} · LJ p. 300</p>
     <p class="efe-tot">A bordo: ${m ? `<input type="number" min="0" value="${E.tot}" data-chg="tp-efe" data-k="tot" style="width:5em">` : `<b>${E.tot}</b>`} de ${E.lot} que cabem (${E.P.length} protagonista${E.P.length === 1 ? '' : 's'} + ${E.nMar} marujo${E.nMar === 1 ? '' : 's'})${E.cheio ? ' <b class="ruim">(lotação estourada)</b>' : ''}${E.semCozinha ? ' · <b class="ruim">sem Cozinha: não dá para preparar comida</b>' : ''}</p>
-    <div class="efe-resumo ${E.falta ? 'falta' : 'ok'}"><b>${E.falta ? `Faltam ${E.falta} vaga${E.falta > 1 ? 's' : ''} para o mínimo do navio.` : 'O mínimo do navio está coberto.'}</b>
+    <div class="efe-resumo ${E.falta ? 'falta' : 'ok'}"><b>${E.falta ? `Falta${E.falta > 1 ? 'm' : ''} ${E.falta} vaga${E.falta > 1 ? 's' : ''} para o mínimo do navio.` : 'O mínimo do navio está coberto.'}</b>
       Com 1 função cada, os protagonistas cobrem <b>${E.porProt} de ${E.vagas}</b> vagas mínimas${E.vagas > E.porProt ? `; as outras ${E.vagas - E.porProt} ficam para os marujos (quanto maior o navio, mais gente ele pede)` : ' e os marujos ficam de reforço'}.
       ${m && E.falta ? ' <button class="bt fino ouro" data-act="tp-completar">Completar com marujos</button>' : ''}</div>
     <h3 class="efe-h">Quem faz o quê <small>protagonistas</small></h3>
     ${E.P.length ? `<ul class="efe-ps">${E.P.map(linhaP).join('')}</ul>` : '<p class="nota">Nenhum jogador na mesa ainda.</p>'}
     <table class="tab efe-tab"><thead><tr><th>Função</th><th>Quem faz</th><th>Tem</th><th>Mínimo</th><th>Necessário</th><th>Como está</th></tr></thead><tbody>${E.L.map(x => `<tr class="efe-${x.est}"><td class="efe-fn">${x.n}</td>
       <td class="efe-q">${quem(x)}</td><td data-l="Tem"><b>${x.tem}</b></td><td data-l="Mínimo">${x.min}</td><td data-l="Necessário">${x.nec}</td>
-      <td class="efe-co">${x.est === 'ok' ? `Completo${x.folga ? ` <small>(+${x.folga} de folga para baixas)</small>` : ''}` : `<b>${x.est === 'sem' ? 'Abaixo do mínimo' : 'Só o mínimo'}.</b> ${x.est === 'sem' ? x.sem : x.mn}`}${x.soProt ? ' <small>Só com protagonistas já basta.</small>' : ''}</td></tr>`).join('')}</tbody></table>
-    <p class="nota">Cada pessoa faz até 3 funções e só 1 de comando. Com 2 funções não treina na viagem; com 3, não exerce a profissão (LJ p. 299). Marujo completa o número que o navio pede, mas quem tem a profissão (cozinheiro, navegador) continua sendo o mestre da função: o teste dela é dele. Homem das Armas dá +3 nos tiros de canhão.${m ? ' <button class="link" data-act="tp-efe-fim">Desligar</button>' : ''}</p></section>`;
+      <td class="efe-co">${x.est === 'ok' ? `${x.k === 'coz' && E.semCozinha ? 'Equipe suficiente' : 'Completo'}${x.folga ? ` <small>(+${x.folga} de folga para baixas)</small>` : ''}` : `<b>${x.est === 'sem' ? 'Abaixo do mínimo' : 'Só o mínimo'}.</b> ${x.est === 'sem' ? x.sem : x.mn}`}${x.soProt ? ' <small>Só com protagonistas já basta.</small>' : ''}${cozinha(x)}</td></tr>`).join('')}</tbody></table>
+    <p class="nota">Cada pessoa faz até 3 funções e só 1 de comando. Com 2 funções não treina na viagem; com 3, não exerce a profissão (LJ p. 299). Marujo completa o número que o navio pede, mas quem tem a profissão (cozinheiro, navegador) continua sendo o mestre da função: o teste dela é dele. Homem das Armas dá +3 nos tiros de canhão.${m ? ' <button class="link" data-act="tp-efe-fim">Desligar</button>' : ''}</p></details>`;
 }
 /* ───── a aba Navio ───── */
 function nvEstaleiroHTML(n, c, m) {

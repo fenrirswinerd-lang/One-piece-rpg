@@ -289,7 +289,8 @@ ACT['cn-cen'] = el => {
 };
 ACT['cn-cen-tirar'] = () => gravarEstado({ cenario: APAGAR });
 ACT['cn-cen-clima'] = el => gravarEstado({ cenario: { clima: !!el.checked } });
-document.addEventListener('toggle', ev => { const d = ev.target; if (d && d.dataset && d.dataset.tog) lembrar(d.dataset.tog, d.open ? '1' : '0'); }, true);
+/* só o clique da pessoa conta: abrir porque a tela mandou (faltou gente no navio) não vira gosto dela */
+document.addEventListener('click', ev => { const sm = ev.target.closest && ev.target.closest('summary'), d = sm && sm.parentElement; if (d && d.dataset.tog) setTimeout(() => lembrar(d.dataset.tog, d.open ? '1' : '0'), 0); });
 
 /* ───── ajustes de cada aparelho: desligar os efeitos ───── */
 (() => {
