@@ -69,36 +69,6 @@ ACT['rs-pedido'] = () => {
 };
 ACT['rs-pub'] = async () => { await DB.novo('mesa/bordo/entradas', { titulo: $('#rs-tit').value.trim(), txt: $('#rs-txt').value, em: Date.now(), dia: `Dia ${Relogio.agora().dia}`, sessao: sessaoInfo().n, tipo: 'resumo' }); Modal.fechar(); toast('Resumo publicado.', { tipo: 'bom' }); };
 
-/* ───── jornal (chega pela News Coo) ───── */
-VIEWS.jornal = {
-  titulo: 'Jornal', icone: 'modos:newscoo', chaves: ['jornal'],
-  render() {
-    const L = M.jornal || [];
-    setTimeout(() => pixelarJornal($('#vista')), 60);
-    return `<div class="jornal-v"><h1>${MANIFEST.anims.newscoo ? anim('newscoo', 1) : ic('modos:newscoo', 64)}Jornal da Economia Mundial</h1>
-      ${souMestre() ? `<section class="pap jornal-novo"><input id="jn-tit" placeholder="Manchete" maxlength="90"><textarea id="jn-txt" rows="4" placeholder="Notícia"></textarea>
-        <div class="linha-bts"><label class="campo-inline">Imagem <select id="jn-img"><option value="">Sem imagem</option>${arqs('imagem').map(a => `<option value="${a.id}">${esc(a.nome)}</option>`).join('')}</select></label>
-        <label class="campo-inline">Pixelar <select id="jn-pix"><option value="0">Já é pixel art</option><option value="1" selected>Um pouco</option><option value="2">Bastante</option></select></label>
-        <label class="campo-inline">Onde <select id="jn-lay"><option value="meio" selected>Imagem no meio, texto embaixo</option><option value="c1">Imagem na coluna da esquerda</option><option value="c2">Imagem na coluna do meio</option><option value="c3">Imagem na coluna da direita</option></select></label>
-        <button class="bt fino" data-act="jn-enviar">Enviar imagem nova</button>
-        <button class="bt bom" data-act="jn-pub">${ic('modos:newscoo', 32)} Mandar pela News Coo</button></div>
-        <p class="nota">A imagem entra na moldura do jornal. "Já é pixel art" não mexe no desenho; as outras duas reduzem e ampliam de novo, para casar com o resto do site.</p></section>` : ''}
-      ${L.length ? `<div class="jornal-l">${L.map(n => `<article class="jornal-p" data-lay="${esc(n.img ? (n.lay || 'meio') : 'semfoto')}" style="--pagina:url(${ASSETS[(MANIFEST.images.jornal_pagina || {}).file] || ''})">
-          <h2 class="jn-manchete">${esc(n.titulo)}</h2>
-          ${n.img ? `<div class="jn-foto-cx"><img class="jn-foto" data-arq="${esc(n.img)}" data-pix="${+n.pix || 0}" alt="">
-            ${souMestre() ? `<button class="bt-ic mini jn-tirar-img" data-act="jn-img-tirar" data-id="${n.id}" title="Tirar a imagem desta notícia">✕</button>` : ''}</div>` : ''}
-          <div class="jn-corpo"><p class="jn-dia">${esc(n.dia || '')}</p><p class="pre">${esc(n.txt || '')}</p></div>
-          ${souMestre() ? `<button class="link jn-apagar" data-act="jn-tirar" data-id="${n.id}">apagar notícia</button>` : ''}</article>`).join('')}</div>`
-        : '<p class="nota">Nenhuma notícia chegou ainda.</p>'}</div>`;
-  }
-};
-ACT['jn-pub'] = async () => {
-  const titulo = $('#jn-tit').value.trim(); if (!titulo) return toast('Escreva a manchete.');
-  await DB.novo('mesa/jornal/noticias', { titulo, txt: $('#jn-txt').value.trim(), img: $('#jn-img').value || null, pix: +(($('#jn-pix') || {}).value || 0), lay: (($('#jn-lay') || {}).value || 'meio'), em: Date.now(), dia: `Dia ${Relogio.agora().dia}` });
-  avisar('jornal', titulo); $('#jn-tit').value = ''; $('#jn-txt').value = ''; toast('Notícia enviada.', { tipo: 'bom' });
-};
-ACT['jn-tirar'] = el => confirmar('Apagar esta notícia?', () => DB.apagar('mesa/jornal/noticias/' + el.dataset.id), { perigo: true });
-
 /* ───── tripulação (o mestre libera quando o bando se formar) ───── */
 VIEWS.tripulacao = {
   titulo: 'Tripulação', icone: 'mesa:tripulacao', chaves: ['trip', 'jogadores', 'recompensas'],
@@ -225,8 +195,3 @@ function pixelarJornal(raiz) {
     if (im.complete && im.naturalWidth) faz(); else im.addEventListener('load', faz, { once: true });
   });
 }
-ACT['jn-img-tirar'] = el => confirmar('Tirar a imagem desta notícia? O texto fica.', () => DB.gravar('mesa/jornal/noticias/' + el.dataset.id, { img: APAGAR, pix: 0 }), { perigo: true });
-ACT['jn-enviar'] = () => escolherArquivos('image/*', false, async fs => {
-  const [a] = await enviarArquivos(fs, 'imagem');
-  if (a) { App.render(); setTimeout(() => { const s2 = $('#jn-img'); if (s2) s2.value = a.id; }, 80); toast('Imagem enviada. Já está escolhida.', { tipo: 'bom' }); }
-});

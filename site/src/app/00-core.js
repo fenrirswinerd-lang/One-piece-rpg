@@ -186,20 +186,8 @@ const media = expr => { const r = String(expr || '').replace(/\s/g, ''); let t =
     if (i.fatia) { vars += `--ui-${n}-f:${i.fatia.join(' ')};--ui-${n}-w:${i.fatia.map(v => v + 'px').join(' ')};--ui-${n}-w55:${i.fatia.map(v => Math.max(2, Math.round(v * 0.55)) + 'px').join(' ')};--ui-${n}-f3:0 ${i.fatia[1]} 0 ${i.fatia[3]};--ui-${n}-w3:0 ${i.fatia[1]}px 0 ${i.fatia[3]}px;--ui-${n}-w3h:0 ${Math.max(2, Math.round(i.fatia[1] * 0.55))}px 0 ${Math.max(2, Math.round(i.fatia[3] * 0.55))}px;`; }
   });
   Object.entries(M.tiras || {}).forEach(([n, i]) => { vars += `--tira-${n}:url(${A[i.file]});`; });
-  const jp = (M.images || {}).jornal_pagina;
-  if (jp && jp.manchete) {
-    const m = jp.manchete, f = jp.foto;
-    vars += `--jp-ar:${(jp.w / jp.h).toFixed(4)};--jp-mx:${m.x}%;--jp-my:${m.y}%;--jp-mw:${m.w}%;--jp-mh:${m.h}%;`
-      + `--jp-fx:${f.x}%;--jp-fy:${f.y}%;--jp-fw:${f.w}%;--jp-fh:${f.h}%;`;
-    const co = jp.colunas;
-    if (co) {
-      vars += `--jp-cy:${co.y}%;--jp-ch:${co.h}%;`;
-      co.c.forEach((c, k) => { vars += `--jp-c${k + 1}x:${c.x}%;--jp-c${k + 1}w:${c.w}%;`; });
-      vars += `--jp-ctx:${co.c[0].x}%;--jp-ctw:${(co.c[2].x + co.c[2].w - co.c[0].x).toFixed(2)}%;`;
-    }
-    const pap = (M.images || {}).jornal_papel;
-    if (pap) vars += `--jp-papel:url(${A[pap.file]});`;
-  }
+  const jl = (M.images || {}).jornal_letra;
+  if (jl) vars += `--jn-letra:url(${A[jl.file]});`;
   const rl = ((M.anims || {}).pergaminho || {}).papel;
   if (rl) vars += `--rl-x:${rl.x}%;--rl-y:${rl.y}%;--rl-w:${rl.w}%;--rl-h:${rl.h}%;`;
   const cz = (M.images || {}).cartaz_base;

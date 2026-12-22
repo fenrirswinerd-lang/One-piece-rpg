@@ -179,6 +179,8 @@ const Avisos = {
             <p class="cz-w">WANTED</p><div class="cz-foto">${j ? fotoJ(j, 160) : retratoHTML(null, d.nome, 160)}</div><p class="cz-doa">DEAD OR ALIVE</p>
             <p class="cz-nome">${esc(d.nome || (j ? nomeJ(j) : ''))}</p><p class="cz-valor">฿ ${fmt(d.valor)}</p><p class="cz-m">MARINE</p></div></div>`;
       tempo = 9000; Som2.evento('recompensa', 'nivel');
+    } else if (a.tipo === 'jornal' && d.n) {
+      h = jnChegada(d); tempo = 26000; Som2.evento('jornal', 'sino'); setTimeout(() => jnAjustar(p), 30);
     } else if (a.tipo === 'tesouro') {
       const quem = (M.jogadores || []).find(x => x.tesPego === a.n), meu = d.para === Eu.uid, pego = d.pegoPor || (quem ? nomeJ(quem) : '');
       h = `<div class="aviso-tes">${MANIFEST.anims.bau ? anim('bau', 3, { umaVez: true, dur: 1.1 }) : ic('tesouro:bau', 128)}
@@ -203,7 +205,7 @@ const Avisos = {
         : `<div class="aviso-den"><div class="av-ic">${ico}</div><div><p class="av-t">${tit}</p><p class="av-txt">${esc(a.txt || '')}</p></div></div>`;
       Som2.evento(a.tipo, a.tipo === 'liberado' ? 'nivel' : 'sino');
     }
-    p.innerHTML = `<div class="palco-in ${/aviso-rolo|aviso-cartaz|aviso-tes/.test(h) ? 'sem-caixa' : ''}">${fechar}${h}</div>`; p.classList.add('on');
+    p.innerHTML = `<div class="palco-in ${/aviso-rolo|aviso-cartaz|aviso-tes|jn-chega/.test(h) ? 'sem-caixa' : ''}">${fechar}${h}</div>`; p.classList.add('on');
     carregarArquivos(p);
     clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), tempo);
   }
