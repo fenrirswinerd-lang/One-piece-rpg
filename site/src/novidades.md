@@ -18,6 +18,7 @@ O mais novo fica em cima. Se algo não aparecer para você, o mestre ainda não 
 - [novo] **Decisão do bando**: cada um escolhe em segredo e as escolhas aparecem juntas.
 - [novo] **Brinde**: erga o copo. No último, Kanpai!
 - [novo] Gente importante chega com nome, alcunha e recompensa.
+- [novo] **Título de episódio e de arco** ganharam abertura: a onda passa e o nome fica, ou o mapa se abre e a rota vai até o X.
 
 **👥 Bando e navio**
 - [novo] **Quem faz o quê a bordo**: em Tripulação, escolha o que o seu personagem cuida no navio. Com 2 trabalhos ele não treina na viagem. Com 3, não usa a profissão (LJ p. 299).

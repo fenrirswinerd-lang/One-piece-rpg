@@ -7,6 +7,7 @@ const CINE_TEMPO = 7500;
 function cineHTML(a) {
   const d = a.dados || {}, barra = '<div class="cine-barra" aria-hidden="true"></div>';
   const textos = (sup, t, sub) => `<div class="cine-c">${sup ? `<p class="cine-sup">${esc(sup)}</p>` : ''}<h2 class="cine-t">${esc(t || '')}</h2>${sub ? `<p class="cine-sub">${esc(sub)}</p>` : ''}</div>`;
+  if (a.tipo === 'titulo' && tlEst(d) !== 'preto') return tlHTML(a);
   if (a.tipo === 'titulo') return `<div class="cine cine-tit">${barra}<div class="cine-meio">${textos(d.sup, a.txt, d.sub)}</div>${barra}</div>`;
   const arte = d.arte && d.arq, ico = !arte && d.arte !== false && d.icone;
   return `<div class="cine cine-ilha ${arte ? 'com-arte' : ''}">${barra}<div class="cine-meio">
@@ -20,7 +21,8 @@ function cineHTML(a) {
   if (Array.isArray(d.verem) && d.verem.length && !d.verem.includes(Eu.uid) && !souMestre()) return;
   p.innerHTML = `<div class="palco-in sem-caixa palco-cine"><button class="palco-x" data-act="palco-fechar" aria-label="Fechar">×</button>${cineHTML(a)}</div>`; p.classList.add('on');
   carregarArquivos(p); Som2.evento(a.tipo, a.tipo === 'chegada' ? 'sino' : 'nivel');
-  clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), d.tempo || (a.tipo === 'titulo' ? CINE_TEMPO + 1500 : CINE_TEMPO));
+  if (a.tipo === 'titulo') tlSons(tlEst(d));
+  clearTimeout(this.t); this.t = setTimeout(() => p.classList.remove('on'), d.tempo || (a.tipo === 'titulo' ? TL_TEMPO[tlEst(d)] : CINE_TEMPO));
 }; })();
 
 /* arte da chegada: imagem enviada (id do arquivo) ou arte do site ("img:nome", ex.: as artes de Casca Branca da Leva 4) */

@@ -1892,6 +1892,11 @@
    "file": "caneca.webp",
    "w": 144,
    "h": 144
+  },
+  "mapa_titulo": {
+   "file": "mapa_titulo.webp",
+   "w": 480,
+   "h": 252
   }
  },
  "tex": {
@@ -2433,17 +2438,17 @@
  "tiras": {
   "ondas_fundo": {
    "file": "tira_ondas_fundo.webp",
-   "w": 528,
+   "w": 264,
    "h": 80
   },
   "ondas_frente": {
    "file": "tira_ondas_frente.webp",
-   "w": 578,
+   "w": 289,
    "h": 96
   },
   "nuvens": {
    "file": "tira_nuvens.webp",
-   "w": 537,
+   "w": 268,
    "h": 72
   },
   "viga": {

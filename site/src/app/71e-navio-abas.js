@@ -40,7 +40,7 @@ VIEWS.navio.render = function () {
         <li>${ic('mesa:tripulacao', 32)}<span>Cabem a bordo</span><b>${c.trip}</b></li>` : `<li>${ic('mesa:tripulacao', 32)}<span>Tripulação mínima</span><small>${tam.trip}</small></li>`}
     </ul>${avisos}`;
   const estal = () => `${bancoPedidosHTML('navio')}${obrasHTML}
-    ${!c && m ? `<section class="painel-cat"><div class="est-convite"><b>Montar por peças:</b> mastros, leme, motor, canhões e cômodos. O site calcula CR, PV e velocidade sozinho. <button class="bt ouro" data-act="est-ligar">Montar por peças</button></div>
+    ${!c && m ? `<section class="painel-cat"><div class="est-convite"><b>Montar por peças:</b> mastros, leme, motor, canhões e cômodos. O site calcula CR, PV e velocidade sozinho. ${hbAjuda('Comprar, construir e esperar')} <button class="bt ouro" data-act="est-ligar">Montar por peças</button></div>
       <div class="linha-bts"><label class="campo-inline">Tamanho <select data-chg="nv-tam">${nvTamOpts(n.tamanho)}</select></label><label class="campo-inline">Madeira <select data-chg="nv-mad">${Object.keys(MADEIRA).map(t => `<option ${t === n.madeira ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
       <p class="nota">Enquanto o navio está digitado à mão, trocar o tamanho preenche PV e velocidade pela tabela do livro (LJ p. 320) e trocar a madeira preenche CR e BR (LJ p. 316).</p></section>` : ''}
     ${c && desp ? `<section class="painel-cat est-desp ${atras ? 'atras' : ''}"><h2>${ic('itensop:beli_moedas', 32)} Despesas dos cômodos</h2>
