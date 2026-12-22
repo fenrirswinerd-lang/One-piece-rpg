@@ -1,9 +1,10 @@
 """Monta a Mesa One Piece.
 
-1) dist/site/  -> pasta para a Netlify (index.html + estilo.css + app.js + dados.js + fb.js + config.js + assets/)
-2) dist/previa.html -> corpo para o Artifact (tudo embutido, só modo de teste)
+1) dist/site/   -> pasta para a Netlify (index.html + estilo.css + app.js + dados.js + fb.js + config.js + assets/ + sons/)
+2) dist/previa/ -> a mesma coisa sem o Firebase: é a prévia do Artifact (só modo de teste)
+3) python3 build.py unico -> também monta dist/previa.html, tudo num arquivo só
 """
-import base64, hashlib, json, pathlib, re, shutil
+import base64, hashlib, json, pathlib, re, shutil, sys
 
 R = pathlib.Path(__file__).parent
 A, D, SRC, OUT = R / 'assets', R / 'data', R / 'src', R / 'dist'
@@ -49,6 +50,13 @@ url_prev = {p.name: uri(p) for p in webps}
 for p in (pathlib.Path(__file__).parent / 'modelos').glob('*.xlsx'):
     shutil.copy(p, SITE / 'modelos' / p.name)
 
+# sons do site (originais nossos e do GPT): arquivo solto, baixado só quando toca ou quando a mesa abre
+(SITE / 'sons').mkdir()
+url_sons = {}
+for p in sorted((A / 'sons').glob('*.mp3')):
+    shutil.copy(p, SITE / 'sons' / p.name)
+    url_sons[p.stem] = f'sons/{p.name}?v={h(p.read_bytes())}'
+
 FONTES = [  # (família, arquivo, peso, estilo) — todas SIL OFL
     ('Jersey 20', 'jersey-20-latin-400-normal.woff2', '400', 'normal'),
     ('Silkscreen', 'silkscreen-latin-400-normal.woff2', '400', 'normal'),
@@ -76,7 +84,7 @@ def fontes(embutir):
     return out
 
 def css(embutir):
-    c = fontes(embutir) + (SRC / 'style.css').read_text() + '\n' + (SRC / 'mesa.css').read_text()
+    c = fontes(embutir) + '\n'.join((SRC / n).read_text() for n in ('style.css', 'mesa.css', 'palco.css', 'navio.css'))
     for nome in ('madeira', 'pergaminho', 'mar'):
         f = f'tex_{nome}.webp'
         c = c.replace(f'__TEX_{nome.upper()}__', '"' + (url_prev[f] if embutir else url_site[f].replace('assets/', '')) + '"')
@@ -86,6 +94,7 @@ def css(embutir):
 def dados(assets):
     return '\n'.join([
         'window.ASSETS=' + js(assets) + ';',
+        'window.SONS=' + js(url_sons) + ';',
         'window.MANIFEST=' + js(manifest) + ';',
         'window.MONS=' + js(json.loads((D / 'inimigos.json').read_text())) + ';',
         'window.DEMO=' + js(json.loads((D / 'demo_amy.json').read_text())) + ';',
@@ -150,15 +159,23 @@ index = f'''<!doctype html>
 </html>
 '''
 (SITE / 'index.html').write_text(index)
-(SITE / '_headers').write_text('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.js\n  Cache-Control: public, max-age=0, must-revalidate\n')
+(SITE / '_headers').write_text('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/sons/*\n  Cache-Control: public, max-age=31536000, immutable\n/*.js\n  Cache-Control: public, max-age=0, must-revalidate\n')
 
-# ───── 2) prévia (Artifact): página inteira com tudo embutido; sem Firebase = modo de teste ─────
-# (com <!doctype html>: sem ele o navegador entra no modo antigo e as tabelas não herdam a cor da janela no tema noite)
-previa = ('<!doctype html>\n<html lang="pt-BR">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Mesa One Piece</title>\n<meta name="claude:search" content="Prévia do site Mesa One Piece, a mesa online de RPG de One Piece de uma tripulação de amigos. Modo de teste: abra uma aba como mestre e outra como jogador para ver dados, fichas, Quadro, falas de NPC e efeitos na tela. Visual em pixel art de jogo de piratas.">\n<meta name="claude:viewport-fit-sides" content="cover">\n'
-          f'<style>\n{css(True)}\n</style>\n{tpl}\n<script>\n{dados(url_prev)}\n{catalogo().replace("</", "<\\/")}\n</script>\n<script>\n{DADOFIS.read_text().replace("</script", "<\\/script")}\n</script>\n<script>\n{app.replace("</script", "<\\/script")}\n</script>\n')
-(OUT / 'previa.html').write_text(previa)
-# prévia só para teste local (não vai para o Artifact: passa do limite de tamanho): igual, com o texto do livro embutido
-(OUT / 'previa_livro.html').write_text(previa.replace('<script>\nwindow.ASSETS=', '<script>\n' + livro().replace('</', '<\\/') + '\nwindow.ASSETS=', 1))
+# ───── 2) prévia (Artifact): a mesma pasta, sem o Firebase = modo de teste ─────
+PREVIA = OUT / 'previa'
+if PREVIA.exists():
+    shutil.rmtree(PREVIA)
+shutil.copytree(SITE, PREVIA, ignore=shutil.ignore_patterns('fb.js', 'config.js', '_headers', 'index.html', 'modelos'))
+META = '<meta name="claude:search" content="Prévia do site Mesa One Piece, a mesa online de RPG de One Piece de uma tripulação de amigos. Modo de teste: abra uma aba como mestre e outra como jogador para ver dados, fichas, Quadro, navio e efeitos na tela. Visual em pixel art de jogo de piratas.">\n<meta name="claude:viewport-fit-sides" content="cover">\n'
+prev = re.sub(r'<script src="(config|fb)\.js[^>]*></script>\n', '', index).replace('<link rel="icon"', META + '<link rel="icon"', 1)
+assert 'fb.js' not in prev and 'config.js' not in prev
+(PREVIA / 'index.html').write_text(prev)
+if 'unico' in sys.argv:   # tudo num arquivo só (cuidado: o Artifact aceita até 16 MiB por página)
+    previa = ('<!doctype html>\n<html lang="pt-BR">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Mesa One Piece</title>\n<meta name="claude:search" content="Prévia do site Mesa One Piece, a mesa online de RPG de One Piece de uma tripulação de amigos. Modo de teste: abra uma aba como mestre e outra como jogador para ver dados, fichas, Quadro, falas de NPC e efeitos na tela. Visual em pixel art de jogo de piratas.">\n<meta name="claude:viewport-fit-sides" content="cover">\n'
+              f'<style>\n{css(True)}\n</style>\n{tpl}\n<script>\n{dados(url_prev)}\n{catalogo().replace("</", "<\\/")}\n</script>\n<script>\n{DADOFIS.read_text().replace("</script", "<\\/script")}\n</script>\n<script>\n{app.replace("</script", "<\\/script")}\n</script>\n')
+    (OUT / 'previa.html').write_text(previa)
+    # prévia só para teste local (não vai para o Artifact: passa do limite de tamanho): igual, com o texto do livro embutido
+    (OUT / 'previa_livro.html').write_text(previa.replace('<script>\nwindow.ASSETS=', '<script>\n' + livro().replace('</', '<\\/') + '\nwindow.ASSETS=', 1))
 
 tot = sum(f.stat().st_size for f in SITE.rglob('*') if f.is_file())
-print('site:', len(list(SITE.rglob('*'))), 'arquivos,', round(tot / 1024), 'KB · prévia:', round((OUT / 'previa.html').stat().st_size / 1024), 'KB')
+print('site:', len(list(SITE.rglob('*'))), 'arquivos,', round(tot / 1024), 'KB · prévia:', len([f for f in PREVIA.rglob('*') if f.is_file()]), 'arquivos')

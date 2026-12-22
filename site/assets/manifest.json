@@ -1827,6 +1827,71 @@
    "file": "jornal_letra.webp",
    "w": 176,
    "h": 132
+  },
+  "planta_1": {
+   "file": "planta_1.webp",
+   "w": 1100,
+   "h": 1100
+  },
+  "planta_2": {
+   "file": "planta_2.webp",
+   "w": 960,
+   "h": 1036
+  },
+  "planta_3": {
+   "file": "planta_3.webp",
+   "w": 1400,
+   "h": 668
+  },
+  "planta_4": {
+   "file": "planta_4.webp",
+   "w": 1500,
+   "h": 750
+  },
+  "planta_cor": {
+   "file": "planta_cor.webp",
+   "w": 720,
+   "h": 777
+  },
+  "deck_dia": {
+   "file": "cena_deck_dia.webp",
+   "w": 768,
+   "h": 512
+  },
+  "deck_noite": {
+   "file": "cena_deck_noite.webp",
+   "w": 768,
+   "h": 512
+  },
+  "fim_arco": {
+   "file": "cena_fim_arco.webp",
+   "w": 512,
+   "h": 341
+  },
+  "navio_bando_0": {
+   "file": "navio_bando_0.webp",
+   "w": 256,
+   "h": 256
+  },
+  "navio_bando_1": {
+   "file": "navio_bando_1.webp",
+   "w": 256,
+   "h": 256
+  },
+  "navio_bando_2": {
+   "file": "navio_bando_2.webp",
+   "w": 256,
+   "h": 256
+  },
+  "navio_bando_3": {
+   "file": "navio_bando_3.webp",
+   "w": 256,
+   "h": 256
+  },
+  "caneca": {
+   "file": "caneca.webp",
+   "w": 144,
+   "h": 144
   }
  },
  "tex": {

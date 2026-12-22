@@ -9,6 +9,8 @@ const LIMITE_BANCO = 1024 ** 3;              // 1 GiB no plano grátis
 const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const partes = p => String(p).split('/').filter(Boolean);
 const limpo = d => JSON.parse(JSON.stringify(d ?? null));
+/* só nos testes automáticos: confere cada gravação como o Firestore e as regras dele fariam (campo undefined, lista dentro de lista, documento grande, quem pode escrever) */
+const rigor = (...a) => { if (window.__rigor) window.__rigor(...a); };
 
 /* ───── IndexedDB: cache de arquivos (músicas, imagens) e pedaços do modo de teste ───── */
 const IDB = {
@@ -112,8 +114,8 @@ const Local = {
     return o;
   },
   async ler(p) { return this.get(p); },
-  async gravar(p, d, mescla = true) { this.put(p, mescla ? this.mescla(this.get(p), limpo(d)) : this.mescla({}, limpo(d))); },
-  async apagar(p) { this.put(p, null); },
+  async gravar(p, d, mescla = true) { rigor('gravar', p, d, mescla, this.get(p), Eu); this.put(p, mescla ? this.mescla(this.get(p), limpo(d)) : this.mescla({}, limpo(d))); },
+  async apagar(p) { rigor('apagar', p, null, false, this.get(p), Eu); this.put(p, null); },
   async novo(p, d) { const id = novoId(); await this.gravar(`${p}/${id}`, d, false); return id; },
   ouvir(p, cb) {
     if (!this.docs.has(p)) this.docs.set(p, new Set());
